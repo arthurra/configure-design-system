@@ -1,0 +1,127 @@
+@use "../tokens" as *;
+@use "../tokens/mixins" as *;
+
+// Base font size
+html {
+  font-size: var(--base-fs);
+
+  @include mq(medium) {
+    font-size: 100%;
+  }
+}
+
+// Background
+body {
+  background-color: var(--color-secondary-700);
+  background-image: url("../assets/images/bg-tile.png");
+  background-size: 300px 300px;
+  background-repeat: repeat;
+
+  &.static-layout {
+    display: grid;
+    grid-template-rows: max-content 1fr;
+    height: 100vh;
+  }
+}
+
+main {
+  transform-origin: bottom;
+  transition: all calc(var(--transition-duration) * 5) var(--ease-circ);
+
+  &.loading {
+    scale: 0.98;
+    opacity: 0;
+    transition: all calc(var(--transition-duration) * 2) var(--ease-expo);
+  }
+
+  &:not(.loading) {
+    animation: mainLoading calc(var(--transition-duration) * 5) var(--ease-circ);
+  }
+}
+
+@keyframes mainLoading {
+  0% {
+    scale: 0.98;
+    opacity: 0;
+  }
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+// Colors
+:root {
+  @each $color, $shade in $colors {
+    @each $prop, $value in $shade {
+      --color-#{$color}-#{$prop}: #{$value};
+    }
+  }
+}
+
+// Typogaphy
+:root {
+  --base-fs: 16px;
+
+  @each $scale, $size in $type-scale {
+    --fs-#{$scale}: #{$size};
+  }
+
+  @each $type, $family in $font-families {
+    --ff-#{$type}: #{$family};
+  }
+}
+
+// Spacing
+:root {
+  @each $scale, $size in $space-scale {
+    --space-#{$scale}: #{$size};
+  }
+}
+
+// Border
+:root {
+  --border-width: max(calc(var(--space-025) / 4), 1px);
+  --border-style: solid;
+  --border-color: var(--color-gray-050);
+  --border: var(--border-width) var(--border-style) var(--border-color);
+
+  @each $scale, $size in $radius-scale {
+    --border-radius-#{$scale}: #{$size};
+  }
+}
+
+// Elevation
+:root {
+  @each $scale, $value in $elevations {
+    --elevation-#{$scale}: #{$value};
+  }
+
+  @each $scale, $value in $insets {
+    --inset-shadow-#{$scale}: #{$value};
+  }
+
+  --box-shadow-100: var(--elevation-100);
+  --box-shadow-400: var(--elevation-400);
+  --box-shadow-700: var(--elevation-700);
+
+  --text-shadow-400: var(--elevation-100);
+  --text-shadow-700: var(--elevation-500);
+}
+
+// Timing Functions
+:root {
+  @each $function, $value in $timing-functions {
+    --ease-#{$function}: #{$value};
+  }
+
+  --transition-duration: 150ms;
+  --transition-timing-function: var(--ease-cubic);
+}
+
+// Stacking
+:root {
+  @each $layer, $value in $z-layers {
+    --z-#{$layer}: #{$value};
+  }
+}

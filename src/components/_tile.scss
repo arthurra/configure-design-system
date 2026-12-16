@@ -1,0 +1,94 @@
+@use "../tokens/mixins" as *;
+
+@mixin tile {
+  position: relative;
+  display: flex;
+  justify-content: start;
+  gap: var(--space-050);
+  padding: var(--space-050);
+  background-color: var(--color-gray-010);
+  border: var(--border);
+  border-radius: var(--border-radius-400);
+  transition: all var(--transition-duration) var(--transition-timing-function);
+}
+
+.tile {
+  @include tile;
+
+  &__icon {
+    color: var(--color-text-025);
+  }
+
+  &__segment {
+    margin: 0 calc(var(--space-050) * -1) calc(var(--space-025) * -1);
+    padding: var(--space-050);
+    width: calc(100% + var(--space-100)) !important;
+    border-top: var(--border);
+
+    &[href]:hover {
+      background-color: var(--color-link-025);
+    }
+  }
+}
+
+.tile--dashed {
+  border-style: dashed;
+}
+
+.tile--light {
+  background-color: #fff;
+}
+
+.tile--danger {
+  font-weight: 700;
+  color: var(--color-danger-700);
+  border-color: var(--color-danger-400);
+  background-color: var(--color-danger-025);
+  box-shadow: var(--box-shadow-400);
+  display: inline-flex;
+  width: auto;
+
+  &::before {
+    content: "\f06a";
+    font-family: var(--ff-icon); // was "Font Awesome 6 Pro", blank without a Pro licence
+    font-weight: bold;
+  }
+}
+
+.tile--link {
+  @include focus;
+  @include glow-shadow();
+  flex-wrap: nowrap;
+  align-items: center;
+  border: calc(var(--border-width) * 2) var(--border-style) var(--border-color);
+  cursor: pointer;
+
+  &:hover {
+    @include glow-shadow(link);
+    border-color: var(--color-link-400);
+    translate: 0 calc(var(--button-border-width) * -1);
+    z-index: var(--z-base);
+  }
+
+  &:active {
+    @include glow-shadow();
+    box-shadow: inset 0 0 1px var(--color-link-100), 0 0 0 transparent;
+    translate: 0 var(--button-border-width);
+  }
+}
+
+.tile--info {
+  color: var(--color-info-700);
+  border-color: var(--color-info-100);
+  background-color: var(--color-info-025);
+  box-shadow: var(--box-shadow-400);
+}
+
+button.tile:focus-visible,
+button.tile:target:focus {
+  @include focus;
+}
+
+.tile--dashed {
+  border-width: var(--button-border-width);
+}

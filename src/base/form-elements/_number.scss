@@ -1,0 +1,59 @@
+@use "../../tokens/mixins" as *;
+
+.form-group--number {
+  --input-length: calc(var(--input-height) * 1.5);
+
+  .form-group__input {
+    -moz-appearance: textfield;
+    padding-inline-start: var(--input-height);
+    padding-inline-end: var(--input-height);
+    text-align: center;
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    &[readonly]:hover {
+      border-color: var(--border-color);
+    }
+
+    &:not([readonly]):hover ~ .form-group__button {
+      border-color: var(--color-primary-100);
+    }
+
+    &:focus {
+      @include focus();
+
+      & ~ .form-group__button {
+        border-color: var(--color-primary-400);
+      }
+    }
+  }
+
+  .form-group__button {
+    @include glow-shadow();
+    background-color: var(--color-gray-025);
+    transition: all var(--transition-duration) var(--transition-timing-function);
+
+    &:hover {
+      @include glow-shadow(primary);
+      color: var(--color-text-700);
+      background-color: var(--color-primary-025);
+      border-color: var(--color-primary-400);
+      translate: 0 calc(var(--button-border-width) * -1);
+    }
+
+    &:active {
+      @include glow-shadow();
+      border-top-width: var(--button-border-width);
+      background-color: #fff;
+      translate: 0 var(--button-border-width);
+    }
+
+    &:focus {
+      @include focus();
+    }
+  }
+}

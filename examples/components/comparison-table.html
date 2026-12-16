@@ -1,0 +1,181 @@
+<!--
+  @component Comparison table
+  @group components
+  @source Atlas · components/_comparison-table.css (rebuilt on the canonical .table)
+  @summary Products, quotes or suppliers side by side, one column each, with a row per attribute. Add it to a .table wrapper. The first column stays in place while wide comparisons scroll.
+-->
+<section data-example="Products against a requirement" data-description="Each row header shows the scheduled requirement; cells that miss it get comparison-table__cell--mismatch plus hidden text, so the difference isn't carried by color alone. comparison-table__flag pins a tag to the corner of a column.">
+  <div class="table comparison-table">
+    <table>
+      <caption class="u-sr-only">EF-1 exhaust fan: product comparison</caption>
+      <thead>
+        <tr>
+          <td></td>
+          <th scope="col" class="comparison-table__column-header">
+            <div class="flex flex--column flex--gap-050">
+              <div class="avatar avatar--lg avatar--square"><img src="https://placehold.co/192x192/f5f5f5/53555c?text=SQ-120" alt=""></div>
+              <a href="#northline-sq-120">Northline SQ-120 inline fan</a>
+              <dl class="kvp">
+                <dt class="kvp__key">Product code</dt><dd class="kvp__value">SQ-120-VG-115</dd>
+                <dt class="kvp__key">Supplier</dt><dd class="kvp__value">Midwest Mechanical Supply</dd>
+              </dl>
+            </div>
+          </th>
+          <th scope="col" class="comparison-table__column-header">
+            <span class="tag tag--primary comparison-table__flag">Assembly</span>
+            <div class="flex flex--column flex--gap-050">
+              <div class="avatar avatar--lg avatar--square"><img src="https://placehold.co/192x192/f5f5f5/53555c?text=CF-14" alt=""></div>
+              <a href="#airpro-cf-14">AirPro CF-14 cabinet fan kit</a>
+              <dl class="kvp">
+                <dt class="kvp__key">Product code</dt><dd class="kvp__value">CF-14-DD-277</dd>
+                <dt class="kvp__key">Supplier</dt><dd class="kvp__value">Lakeshore HVAC Distributors</dd>
+              </dl>
+            </div>
+          </th>
+          <th scope="col" class="comparison-table__column-header">
+            <div class="flex flex--column flex--gap-050">
+              <div class="avatar avatar--lg avatar--square"><img src="https://placehold.co/192x192/f5f5f5/53555c?text=IL-200" alt=""></div>
+              <a href="#ventura-il-200">Ventura IL-200 mixed-flow fan</a>
+              <dl class="kvp">
+                <dt class="kvp__key">Product code</dt><dd class="kvp__value">IL-200-EC-115</dd>
+                <dt class="kvp__key">Supplier</dt><dd class="kvp__value">Northwind Electric Supply</dd>
+              </dl>
+            </div>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="comparison-table__features-header">Features</td>
+          <td><span class="u-block u-color-text-050">Unit price</span><span class="u-text-h3">$1,284.00</span></td>
+          <td><span class="u-block u-color-text-050">Unit price</span><span class="u-text-h3">$1,412.50</span></td>
+          <td><span class="u-block u-color-text-050">Unit price</span><span class="u-text-h3">$1,196.00</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Voltage <span class="comparison-table__requirement">Required: 115V</span></th>
+          <td>115V</td>
+          <td class="comparison-table__cell--mismatch">277V <span class="u-sr-only">(doesn't match the requirement)</span></td>
+          <td>115V</td>
+        </tr>
+        <tr>
+          <th scope="row">Airflow <span class="comparison-table__requirement">Required: 1,200 CFM</span></th>
+          <td>1,250 CFM</td>
+          <td>1,310 CFM</td>
+          <td class="comparison-table__cell--mismatch">1,050 CFM <span class="u-sr-only">(doesn't match the requirement)</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Static pressure <span class="comparison-table__requirement">Required: 0.5 in. wg</span></th>
+          <td>0.5 in. wg</td>
+          <td>0.625 in. wg</td>
+          <td>0.5 in. wg</td>
+        </tr>
+        <tr>
+          <th scope="row">Sound <span class="comparison-table__requirement">Required: 8 sones or less</span></th>
+          <td>7.2 sones</td>
+          <td>6.8 sones</td>
+          <td>7.9 sones</td>
+        </tr>
+        <tr>
+          <th scope="row">Drive <span class="comparison-table__requirement">Required: Direct</span></th>
+          <td>Direct</td>
+          <td>Direct</td>
+          <td>Direct (EC motor)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section data-example="Supplier pricing" data-description="Compare quotes for one package. The summary row carries the total and the actions; empty cells say what's missing to screen readers.">
+  <div class="table comparison-table">
+    <table>
+      <caption class="u-sr-only">Riverside Medical Center mechanical package: supplier pricing</caption>
+      <thead>
+        <tr>
+          <td></td>
+          <th scope="col" class="comparison-table__column-header">
+            <div class="flex flex--column flex--gap-050">
+              <strong>Midwest Mechanical Supply</strong>
+              <span class="u-color-text-050">Dana Ortiz · Dec 12</span>
+              <div class="tag-container"><span class="tag tag--info">Quote</span><span class="tag tag--success">Active</span></div>
+            </div>
+          </th>
+          <th scope="col" class="comparison-table__column-header">
+            <div class="flex flex--column flex--gap-050">
+              <strong>Lakeshore HVAC Distributors</strong>
+              <span class="u-color-text-050">Ana Ruiz · Dec 10</span>
+              <div class="tag-container"><span class="tag tag--warning">Budget</span><span class="tag tag--success">Active</span></div>
+            </div>
+          </th>
+          <th scope="col" class="comparison-table__column-header">
+            <div class="flex flex--column flex--gap-050">
+              <strong>Northwind Electric Supply</strong>
+              <span class="u-color-text-050">Tom Becker · Dec 8</span>
+              <div class="tag-container"><span class="tag tag--info">Quote</span><span class="tag">Expired</span></div>
+            </div>
+          </th>
+          <th scope="col" class="comparison-table__column-header">
+            <div class="flex flex--column flex--gap-050">
+              <strong>Fox Valley Controls</strong>
+              <span class="u-color-text-050">Lee Moua · Dec 2</span>
+              <div class="tag-container"><span class="tag tag--info">Quote</span><span class="tag tag--success">Active</span></div>
+            </div>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="comparison-table__features-header">Category</td>
+          <td>
+            <span class="u-block u-color-text-050">Package price</span>
+            <span class="u-block u-text-h3">$27,440.00</span>
+            <div class="flex flex--column flex--stretch flex--gap-050 u-mt-100"><button class="button">View</button><button class="button button--success">Award</button></div>
+          </td>
+          <td>
+            <span class="u-block u-color-text-050">Package price</span>
+            <span class="u-block u-text-h3">$29,105.00</span>
+            <div class="flex flex--column flex--stretch flex--gap-050 u-mt-100"><button class="button">View</button><button class="button button--success">Award</button></div>
+          </td>
+          <td>
+            <span class="u-block u-color-text-050">Package price</span>
+            <span class="u-block u-text-h3">$26,980.00</span>
+            <div class="flex flex--column flex--stretch flex--gap-050 u-mt-100"><button class="button">View</button><button class="button button--success">Award</button></div>
+          </td>
+          <td>
+            <span class="u-block u-color-text-050">Package price</span>
+            <span class="u-block u-text-h3">$8,640.00</span>
+            <div class="flex flex--column flex--stretch flex--gap-050 u-mt-100"><button class="button">View</button><button class="button button--success">Award</button></div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="#vrf">VRF heat pumps</a></th>
+          <td>$16,480.00</td>
+          <td>$17,240.00</td>
+          <td>$15,960.00</td>
+          <td><span aria-hidden="true">—</span><span class="u-sr-only">Not quoted</span></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="#cassettes">Ductless wall cassettes</a></th>
+          <td>$10,320.00</td>
+          <td>$11,220.00</td>
+          <td>$10,380.00</td>
+          <td><span aria-hidden="true">—</span><span class="u-sr-only">Not quoted</span></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="#fans">Exhaust fans</a></th>
+          <td>$640.00</td>
+          <td>$645.00</td>
+          <td>$640.00</td>
+          <td><span aria-hidden="true">—</span><span class="u-sr-only">Not quoted</span></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="#controls">Controls and thermostats</a></th>
+          <td><span aria-hidden="true">—</span><span class="u-sr-only">Not quoted</span></td>
+          <td><span aria-hidden="true">—</span><span class="u-sr-only">Not quoted</span></td>
+          <td><span aria-hidden="true">—</span><span class="u-sr-only">Not quoted</span></td>
+          <td>$8,640.00</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

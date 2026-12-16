@@ -1,0 +1,444 @@
+@use "sass:map";
+@use "../../tokens/mixins" as *;
+@use "../../base/typography" as *;
+@use "../../components/tooltip" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<div class="form-group">
+  <label for="input-id" class="form-group__label">
+    <span class="form-group__label-text">Form Group</span>
+    <span class="form-group__description">Form group description and help text</span>
+    <span class="form-group__error-message">
+      This field is required
+    </span>
+  </label>
+  <input type="text" name="text-input" id="input-id" class="form-group__input" placeholder="Example text">
+</div>
+*/
+
+/* ---------------------------------------- */
+/*                 VARIABLES                */
+/* ---------------------------------------- */
+
+:root {
+  --input-height: var(--space-250);
+  --input-length: 1fr;
+  --input-border-width: calc(var(--border-width) * 2);
+}
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.form-group {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-template-areas:
+    "label             label         label"
+    "field-icon-start  field         field-icon-end";
+  place-items: start;
+  grid-template-columns: var(--input-height) var(--input-length) var(
+      --input-height
+    );
+
+  @include mq(small) {
+    --input-length: 1fr !important;
+    width: 100%;
+  }
+
+  &__label {
+    width: 100%;
+    grid-area: label;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-025);
+    margin-bottom: var(--space-025);
+  }
+
+  &__label-text {
+    @include h5;
+  }
+
+  &__error-message {
+    display: none;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--space-050);
+    white-space: nowrap;
+    width: fit-content;
+    padding: var(--space-025) var(--space-050);
+    text-transform: none;
+    font-family: var(--ff-text);
+    letter-spacing: 0;
+    font-size: var(--fs-200);
+    font-weight: bold;
+    color: var(--color-danger-700);
+    fill: var(--color-danger-400);
+    background-color: var(--color-danger-025);
+    border: var(--border-width) var(--border-style) var(--color-danger-400);
+    border-radius: var(--border-radius-400);
+    box-shadow: inset 0 0 1rem -0.75rem var(--color-danger-400),
+      var(--elevation-400);
+
+    &--tooltip {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      translate: -50% calc(-100% - 2px);
+    }
+
+    &::before {
+      content: "\f06a";
+      font-family: "Font Awesome 6 Pro";
+      font-weight: bold;
+    }
+
+    .invalid & {
+      display: flex;
+    }
+  }
+
+  &__description {
+    @include body-text;
+    color: var(--color-text-050);
+  }
+
+  &__input {
+    grid-area: field-icon-start / field-icon-start / field-icon-end /
+      field-icon-end;
+    appearance: none;
+    display: inline-flex;
+    border: var(--input-border-width) var(--border-style) var(--border-color);
+    border-radius: var(--border-radius-400);
+    width: 100%;
+    max-width: 100%;
+    min-height: var(--input-height);
+    padding: 0 var(--space-050);
+    font-family: var(--ff-text);
+    font-size: var(--fs-300);
+    line-height: 1.5;
+    color: var(--color-text-700);
+    background-color: var(--color-gray-010);
+    transition: all var(--transition-duration) var(--transition-timing-function);
+
+    // text-050: text-025 was 3.84:1 on the field fill. Decision 3B, 2026-12.
+    &::placeholder {
+      color: var(--color-text-050);
+      opacity: 1;
+    }
+
+    &:hover {
+      border-color: var(--color-primary-100);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-primary-400);
+      box-shadow: 0 0 0 var(--space-025) var(--color-primary-050);
+    }
+
+    // Native disabled, for inputs used without form-group--is-disabled.
+    // Source: Atlas base/form/_form-group.css (.form-group__input[disabled]).
+    &:disabled {
+      color: var(--color-text-100);
+      background-color: var(--color-gray-025);
+      border-color: var(--color-gray-050);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    &[readonly] {
+      @include focus; // read-only inputs still take focus, so keep it visible
+      cursor: default;
+      background-color: transparent;
+      padding: 0;
+      border-color: transparent;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .form-group--has-icon-start & {
+      padding-inline-start: var(--input-height);
+    }
+
+    .form-group--has-icon-end & {
+      padding-inline-end: var(--input-height);
+    }
+
+    .invalid & {
+      border-color: var(--color-danger-100);
+    }
+  }
+}
+
+.form-group__icon,
+.form-group__button {
+  width: var(--input-height);
+  aspect-ratio: 1;
+  display: grid;
+  place-content: center;
+  z-index: var(--z-control);
+
+  &--start {
+    grid-area: field-icon-start;
+  }
+
+  &--end {
+    grid-area: field-icon-end;
+  }
+}
+
+.form-group__button {
+  appearance: none;
+  // Was --color-text-300, which is not a token (rendered as `unset`, i.e. the
+  // inherited body color). text-100 is that body color.
+  color: var(--color-text-100);
+  border: var(--border);
+  border-width: var(--button-border-width);
+
+  &--start {
+    border-radius: var(--border-radius-400) 0 0 var(--border-radius-400);
+  }
+
+  &--end {
+    border-radius: 0 var(--border-radius-400) var(--border-radius-400) 0;
+  }
+
+  .invalid & {
+    border-color: var(--color-danger-100);
+  }
+}
+
+.form-group--is-disabled {
+  @include tooltip;
+  cursor: not-allowed !important;
+
+  .form-group__label-text,
+  .form-group__description {
+    color: var(--color-text-050) !important;
+    cursor: not-allowed !important;
+  }
+
+  .form-group__label-text::before {
+    content: "\f05e";
+    font-family: var(--ff-icon);
+    margin-right: 0.5ch;
+  }
+
+  .form-group__input {
+    background: var(--color-gray-025) !important;
+    border-color: var(--color-gray-050) !important;
+    box-shadow: none;
+    color: var(--color-text-100) !important;
+    text-shadow: none !important;
+    cursor: not-allowed !important;
+  }
+
+  &::before {
+    left: calc(var(--space-050) * -1);
+    transform: translate(0, calc(-100% + 0.5rem));
+  }
+
+  &:hover::before {
+    transform: translate(0, -100%);
+  }
+
+  &::after {
+    left: var(--space-050);
+  }
+
+  &[data-disabled-message]::before {
+    content: attr(data-disabled-message);
+    text-transform: uppercase;
+  }
+}
+
+.invalid [required] {
+  border-color: var(--color-danger-100);
+}
+
+/* ---------------------------------------- */
+/*                  SIZES                   */
+/* ---------------------------------------- */
+// Source: Atlas base/form/_form-group.css (form-group--sm / --md / --xl),
+// ported to Configure tokens (2026-12). Width presets for the field column:
+// they set --input-length, so an inline style still wins and small screens
+// still go full width. No modifier = the field's natural width (Atlas --md).
+
+/*
+<div class="form-group form-group--sm">…quantity, ZIP, short price…</div>
+<div class="form-group form-group--lg">…job name, street address…</div>
+*/
+
+.form-group--sm {
+  --input-length: 5ch;
+}
+
+.form-group--lg {
+  --input-length: 40ch;
+}
+
+/* ---------------------------------------- */
+/*                  INLINE                  */
+/* ---------------------------------------- */
+// Label beside the field instead of above it. Set --label-length on the group
+// or an ancestor to line up a stack of inline groups. Stacks again on small
+// screens.
+
+/*
+<div class="form-group form-group--inline" style="--label-length: 12ch">
+  <label for="discount" class="form-group__label">
+    <span class="form-group__label-text">Discount</span>
+  </label>
+  <input type="text" id="discount" class="form-group__input">
+</div>
+*/
+
+.form-group--inline {
+  grid-template-areas: "label field-icon-start field field-icon-end";
+  grid-template-columns:
+    var(--label-length, auto) var(--input-height) var(--input-length)
+    var(--input-height);
+
+  .form-group__label {
+    justify-content: center;
+    min-height: var(--input-height);
+    margin-bottom: 0;
+    padding-inline-end: var(--space-100);
+  }
+
+  @include mq(small) {
+    grid-template-areas:
+      "label             label         label"
+      "field-icon-start  field         field-icon-end";
+    grid-template-columns: var(--input-height) var(--input-length) var(
+        --input-height
+      );
+
+    .form-group__label {
+      min-height: 0;
+      margin-bottom: var(--space-025);
+      padding-inline-end: 0;
+    }
+  }
+}
+
+/* ---------------------------------------- */
+/*                  STATES                  */
+/* ---------------------------------------- */
+// Source: Atlas base/form/_form-group.css (form-group--success, --warning,
+// --error / --danger, --info and form-group__help-text--*), ported to
+// Configure tokens (2026-12). Atlas help text is form-group__description here.
+// A state colors the field border and the description and adds an icon, so it
+// never relies on color alone. Hover and focus keep their usual colors.
+// `.invalid` stays the validation hook that reveals form-group__error-message.
+
+/*
+<div class="form-group form-group--success">…</div>
+<span class="form-group__description form-group__description--warning">…</span>
+*/
+
+$form-group-states: (
+  success: (
+    role: success,
+    icon: "\f058",
+  ),
+  warning: (
+    role: warning,
+    icon: "\f071",
+  ),
+  info: (
+    role: info,
+    icon: "\f05a",
+  ),
+  danger: (
+    role: danger,
+    icon: "\f06a",
+  ),
+  error: (
+    role: danger,
+    icon: "\f06a",
+  ),
+);
+
+@each $state, $config in $form-group-states {
+  $role: map.get($config, role);
+
+  .form-group--#{$state} {
+    .form-group__input:not(:hover, :focus),
+    .form-group__button {
+      border-color: var(--color-#{$role}-400);
+    }
+  }
+
+  .form-group--#{$state} .form-group__description,
+  .form-group__description--#{$state} {
+    color: var(--color-#{$role}-500);
+
+    &::before {
+      content: map.get($config, icon);
+      font-family: var(--ff-icon);
+      margin-inline-end: 0.5ch;
+    }
+  }
+}
+
+/* ---------------------------------------- */
+/*                 READONLY                 */
+/* ---------------------------------------- */
+// Hook used in Configure.Client (UserProfile) but never styled until now.
+// Read-only shows a value people can read, select and copy but not change
+// here: full-contrast text, no fill, a dashed underline and a lock icon.
+// Disabled (form-group--is-disabled, :disabled) is dimmed and refuses input.
+
+/*
+<div class="form-group form-group--readonly">
+  <label for="email" class="form-group__label">
+    <span class="form-group__label-text">Email Address</span>
+  </label>
+  <input type="email" id="email" class="form-group__input" value="dana@ridgelinemech.com" readonly>
+</div>
+*/
+
+.form-group--readonly {
+  .form-group__label-text::before {
+    content: "\f023";
+    font-family: var(--ff-icon);
+    margin-inline-end: 0.5ch;
+  }
+
+  .form-group__input {
+    &,
+    &:hover {
+      color: var(--color-text-700);
+      background-color: transparent;
+      border-color: transparent;
+      border-block-end-color: var(--border-color);
+      border-block-end-style: dashed;
+      border-radius: 0;
+      box-shadow: none;
+      cursor: default;
+    }
+
+    @include focus;
+  }
+}
+
+/* ---------------------------------------- */
+/*              INPUT VARIANTS              */
+/* ---------------------------------------- */
+// Source: Atlas form-group__input--nobox, renamed --plain (as card--ghost →
+// card--plain). A field without fill or border until hover or focus, for
+// inline edits in tables and dense rows. Atlas --white is not ported: the
+// canonical field fill (gray-010) already reads as white.
+
+.form-group__input--plain {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}

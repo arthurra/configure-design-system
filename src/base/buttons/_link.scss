@@ -1,0 +1,73 @@
+@use "../../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<button class="button button--link">Link Button Text</button>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.button--link {
+  font-weight: 400;
+  color: var(--color-link-400);
+  background-color: transparent;
+  border-color: transparent;
+  text-shadow: none;
+
+  &:hover {
+    @include glow-shadow(link);
+    color: var(--color-link-700);
+    background-color: var(--color-link-025);
+    border-color: var(--color-link-400);
+  }
+
+  &:active {
+    @include glow-shadow();
+    background-color: #fff;
+  }
+
+  &.button--cta:not(:focus-visible) {
+    color: #fff;
+    text-shadow: var(--text-shadow-400);
+    background-color: var(--color-link-400);
+    border-color: var(--color-link-100);
+
+    &:hover {
+      color: var(--color-text-700);
+      background-color: var(--color-link-025);
+      border-color: var(--color-link-400);
+      text-shadow: none;
+    }
+
+    &:active {
+      background-color: #fff;
+    }
+  }
+
+  &.button--success {
+    color: var(--color-success-400);
+
+    &:hover {
+      @include glow-shadow(success);
+      color: var(--color-success-700);
+      background-color: var(--color-success-025);
+      border-color: var(--color-success-400);
+    }
+  }
+
+  &.button--danger {
+    color: var(--color-danger-400);
+
+    &:hover {
+      @include glow-shadow(danger);
+      color: var(--color-danger-700);
+      background-color: var(--color-danger-025);
+      border-color: var(--color-danger-400);
+    }
+  }
+}

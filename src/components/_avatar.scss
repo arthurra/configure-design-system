@@ -1,0 +1,336 @@
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<div class="avatar-group">
+    <div class="avatar has-tooltip" aria-label="">
+        <img src="" alt=""/>
+    </div>
+    <div class="avatar has-tooltip" aria-label="">
+        <img src="" alt=""/>
+    </div>
+    <div class="avatar has-tooltip" aria-label="">
+        <img src="" alt=""/>
+    </div>
+</div>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.avatar-group {
+  display: flex;
+}
+
+.avatar-group > .avatar:not(:first-of-type) {
+  margin-left: calc(var(--space-100) * -1);
+}
+
+.avatar {
+  display: flex;
+  place-items: center;
+  place-content: center;
+  position: relative;
+  width: 4.5rem;
+  min-width: 4.5rem;
+  height: 4.5rem;
+  // Avatars can be buttons (avatar--editable); without this the browser's
+  // button padding squeezes the image out of round.
+  padding: 0;
+  border: 2px solid white;
+  border-radius: 50%;
+  background-color: white;
+}
+
+.avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  color: transparent;
+  object-fit: cover;
+}
+
+.avatar img::after {
+  content: attr(alt);
+  display: flex;
+  align-items: center;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding-left: calc(50% - 0.5ch);
+  font-family: var(--ff-mono);
+  font-size: 150%;
+  font-weight: normal;
+  color: var(--color-info-400);
+  text-transform: capitalize;
+  background-color: var(--color-info-025);
+  letter-spacing: 2rem;
+  border-radius: 50%;
+  white-space: pre;
+  overflow: hidden;
+}
+
+.avatar img[data-fallback-icon]::after {
+  font-family: var(--ff-icon);
+  padding-left: 50%;
+  text-indent: -0.5em;
+  color: var(--color-info-100);
+}
+
+.avatar img[data-fallback-icon="image"]::after {
+  content: "\f03e";
+}
+
+.avatar img[data-fallback-icon="user"]::after {
+  content: "\f406";
+  font-weight: bold;
+}
+
+.avatar--xs {
+  display: block;
+  position: relative;
+  width: 2rem;
+  min-width: 2rem;
+  height: 2rem;
+  background-color: #fff;
+}
+
+.avatar--xs img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  color: transparent;
+  object-fit: cover;
+}
+
+.avatar--sm {
+  display: block;
+  position: relative;
+  width: 3rem;
+  min-width: 3rem;
+  height: 3rem;
+  background-color: white;
+}
+
+.avatar--sm img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  color: transparent;
+  object-fit: cover;
+}
+
+.avatar--sm img:after {
+  font-size: 100%;
+  letter-spacing: 1.5rem;
+}
+
+.avatar--md {
+  display: block;
+  position: relative;
+  width: 5rem;
+  min-width: 5rem;
+  height: 5rem;
+  background-color: white;
+}
+
+.avatar--md img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  color: transparent;
+  object-fit: cover;
+}
+
+.avatar--md img:after {
+  font-size: 200%;
+  letter-spacing: 2rem;
+}
+
+.avatar--lg {
+  width: 6rem;
+  min-width: 6rem;
+  height: 6rem;
+}
+
+.avatar--lg img:after {
+  font-size: 200%;
+  letter-spacing: 3rem;
+}
+
+.avatar--xl {
+  width: 9rem;
+  min-width: 9rem;
+  height: 9rem;
+}
+
+.avatar--xl img:after {
+  font-size: 200%;
+  letter-spacing: 4rem;
+}
+
+.avatar--xxl {
+  width: 12rem;
+  min-width: 12rem;
+  height: 12rem;
+}
+
+.avatar--xxl img:after {
+  font-size: 200%;
+  letter-spacing: 6rem;
+}
+
+// Squares and rects hold logos and product shots, often on white, so they
+// need a visible edge. --rect matches --square (it had no border, so logos
+// floated on white surfaces). 2026-12.
+.avatar--square,
+.avatar--rect {
+  border: var(--border);
+}
+
+.avatar--square,
+.avatar--square img,
+.avatar--square img::after,
+.avatar--rect,
+.avatar--rect img,
+.avatar--rect img::after {
+  border-radius: var(--border-radius-400);
+}
+
+.avatar--square img,
+.avatar--rect img {
+  object-fit: contain;
+}
+
+.avatar--rect {
+  aspect-ratio: 2/1;
+  width: auto;
+}
+
+.avatar--rect img:after {
+  letter-spacing: 24rem;
+}
+
+.avatar--button {
+  display: flex;
+  place-content: center;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-100);
+  background-color: white;
+  border-width: var(--border-width);
+  border-style: dashed;
+  border-color: var(--border-color);
+  transition: all var(--transition-duration) var(--transition-timing-function);
+}
+
+.avatar--button:hover {
+  cursor: pointer;
+  color: var(--color-primary-400);
+  border-color: var(--color-primary-400);
+  background-color: var(--color-primary-025);
+}
+
+.avatar__button-icon {
+  font-size: 125%;
+}
+
+.avatar--has-close {
+  margin-top: var(--space-050);
+  margin-right: var(--space-050);
+}
+
+.avatar--has-close .avatar__close {
+  min-height: calc(var(--button-height) / 2);
+  min-width: calc(var(--button-height) / 2);
+  width: calc(var(--button-height) / 2);
+  padding: 0;
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translate(50%, -50%);
+}
+
+.avatar--flag {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 150%;
+  color: var(--color-text-700);
+  background-color: #fff;
+  border: var(--border);
+}
+
+.avatar .counter {
+  position: absolute;
+  right: calc(var(--space-025) * -1);
+  bottom: 0;
+}
+
+.avatar .counter--lg {
+  right: calc(var(--space-025) * -1);
+  bottom: calc(var(--space-025) * -1);
+}
+
+.menu-button .avatar {
+  margin-right: 1rem;
+
+  &::after {
+    content: "\f0d7";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    font-family: var(--ff-icon);
+    font-weight: bold;
+    color: var(--color-text-050);
+    translate: 125% -50%;
+  }
+}
+
+/* ---------------------------------------- */
+/*                 EDITABLE                 */
+/* ---------------------------------------- */
+// Hover/focus overlay that invites the user to replace an image.
+// Source: Configure.Client branch mockup/user-profile-form (2023-12), never merged; ported 2026-12.
+// Override the label per instance with style="--avatar-edit-label: 'Change'".
+
+.avatar--editable {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+
+  &::after {
+    content: var(--avatar-edit-label, "Edit");
+    position: absolute;
+    inset: auto 0 0 0;
+    display: flex;
+    place-content: center;
+    place-items: center;
+    height: 33%;
+    max-height: var(--space-300);
+    font-weight: bold;
+    color: #fff;
+    background-color: hsla(0, 0%, 0%, 50%);
+    opacity: 0;
+    transition: opacity var(--transition-duration) var(--transition-timing-function);
+  }
+
+  &:hover::after,
+  &:focus-visible::after,
+  &:focus-within::after {
+    opacity: 1;
+  }
+}

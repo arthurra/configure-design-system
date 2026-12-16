@@ -1,0 +1,10 @@
+.back-link {
+  position: absolute;
+  translate: 0 calc(-100% - var(--space-050));
+  color: var(--color-gray-050);
+
+  &:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+}

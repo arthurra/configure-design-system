@@ -1,0 +1,120 @@
+@use "../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<ul class="tab-container">
+    <li class="tab-link">
+        <a href="">Link</a>
+    </li>
+    ...
+</ul>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+// Tabs switch to their scrolling small-screen style at the medium breakpoint,
+// like every other layout. They used a one-off 950px query. Decision 6B, 2026-12.
+.tab-container {
+  position: relative;
+  display: flex;
+  gap: var(--space-100);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  max-width: calc(100vw);
+  z-index: var(--z-control);
+  border-bottom: var(--border);
+
+  .card__header > & {
+    margin-top: calc(var(--space-050) * -1);
+    margin-bottom: calc(var(--space-150) * -1);
+    border-bottom: none;
+  }
+}
+
+.tab-container--noscroll {
+  overflow: visible;
+}
+
+@include mq(medium) {
+  .tab-container {
+    position: relative;
+    overflow: auto;
+    width: calc(100% + var(--space-300));
+    margin-left: calc(var(--space-150) * -1);
+    margin-right: calc(var(--space-150) * -1);
+    gap: var(--space-050);
+  }
+
+  .tab-container::before,
+  .tab-container::after {
+    content: "";
+    position: sticky;
+    margin-bottom: calc(var(--border-width) * 2);
+    min-width: var(--space-100);
+    pointer-events: none;
+    z-index: var(--z-raised);
+  }
+
+  .tab-container::before {
+    left: 0;
+    background: linear-gradient(to right, white, white, transparent);
+  }
+
+  .tab-container::after {
+    right: 0;
+    background: linear-gradient(to left, white, white, transparent);
+  }
+
+  .tab-link:last-of-type {
+    padding-right: var(--space-150);
+  }
+}
+
+.tab-link > a,
+.tab-link > button {
+  display: inline-block;
+  // margin-bottom: calc(var(--border-width) * -1);
+  padding: var(--space-025) 0;
+  color: var(--color-link-400);
+  background-color: transparent;
+  border: none;
+  border-bottom: calc(var(--border-width) * 2) solid transparent;
+  white-space: nowrap;
+}
+
+.tab-link > a:hover,
+.tab-link > a:focus,
+.tab-link > a.active,
+.tab-link > button:hover,
+.tab-link > button:focus,
+.tab-link > button.active,
+.tab-link--active > a {
+  color: var(--color-info-700);
+  border-bottom-color: var(--color-primary-400);
+  box-shadow: none;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.tab-link > a.active,
+.tab-link--active > a {
+  color: var(--color-text-700);
+
+  &:hover {
+    background-color: #fff;
+  }
+}
+
+@include mq(medium) {
+  .tab-link > a,
+  .tab-link > button {
+    padding: var(--space-050);
+  }
+}

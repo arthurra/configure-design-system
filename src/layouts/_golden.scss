@@ -1,0 +1,44 @@
+@use "../tokens/mixins" as *;
+
+.golden-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: var(--space-100);
+  align-items: start;
+
+  @include mq(medium) {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  @include mq(small) {
+    grid-template-columns: 1fr;
+  }
+
+  &__column {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-300);
+
+    @include mq(medium) {
+      &:first-child {
+        position: sticky;
+        top: var(--space-100);
+      }
+
+      &:last-child {
+        grid-column: 2 / 3;
+      }
+    }
+
+    @include mq(small) {
+      &:first-child {
+        position: static;
+      }
+
+      &:last-child {
+        grid-column: unset;
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+.button--sm {
+  --button-height: calc(var(--input-height) - var(--space-050));
+  padding: 0 var(--space-050);
+  border-radius: var(--space-100);
+}
+
+// Full-width button. Source: Atlas base/_button.css (button--block), ported 2026-12.
+.button--block {
+  display: flex;
+  width: 100%;
+}

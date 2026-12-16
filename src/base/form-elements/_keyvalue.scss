@@ -1,0 +1,83 @@
+// Key/value inputs
+// Source: Atlas base/form/_keyvalue.css, ported to Configure tokens (2026-12).
+// Rows of name + value fields joined into one pair, such as schedule
+// attributes on a product. Add and remove buttons are ordinary buttons.
+// Renamed: form-group--keyvalue-grid → form-group--keyvalue,
+// form-group__input-keyvalue-key / -value → form-group__input--key / --value,
+// new row element form-group__pair.
+@use "../../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<fieldset class="form-group form-group--keyvalue">
+  <legend class="form-group__label">
+    <span class="form-group__label-text">Schedule Attributes</span>
+  </legend>
+  <div class="form-group__pair">
+    <label for="attr-key-1" class="u-sr-only">Attribute 1 name</label>
+    <input type="text" id="attr-key-1" class="form-group__input form-group__input--key" value="Voltage">
+    <label for="attr-value-1" class="u-sr-only">Attribute 1 value</label>
+    <input type="text" id="attr-value-1" class="form-group__input form-group__input--value" value="208 V / 3 ph">
+    <button type="button" class="button button--icon button--text" aria-label="Remove Voltage">
+      <i class="fa-regular fa-xmark"></i>
+    </button>
+  </div>
+</fieldset>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.form-group--keyvalue {
+  display: block;
+  place-items: normal; // see choice-card in _radio.scss
+
+  .form-group__pair {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-auto-columns: auto;
+    grid-auto-flow: column;
+    align-items: center;
+
+    > .button {
+      margin-inline-start: var(--space-050);
+    }
+  }
+
+  .form-group__pair + .form-group__pair {
+    margin-top: var(--space-050);
+  }
+
+  // The base field spans the icon columns of the form-group grid; here each
+  // field takes one column of the pair instead.
+  .form-group__input {
+    grid-area: auto;
+
+    &:is(:hover, :focus) {
+      z-index: var(--z-raised);
+    }
+  }
+
+  .form-group__input--key {
+    font-weight: 700;
+    color: var(--color-text-700);
+    background-color: var(--color-gray-025);
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .form-group__input--value {
+    margin-inline-start: calc(var(--input-border-width) * -1);
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+
+  .form-group__pair + .button,
+  .form-group__pair + .form-group__error-message {
+    margin-top: var(--space-050);
+  }
+}

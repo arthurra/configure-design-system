@@ -1,0 +1,77 @@
+// Fieldset (joined form groups)
+// Source: Atlas base/form/_fieldset.css, ported to Configure tokens (2026-12).
+// Two or more form groups in one row that share a border, such as a scope
+// select joined to a search field. For separate fields under one label, use
+// .input-group.
+@use "../../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<fieldset class="fieldset">
+  <legend class="fieldset__label">Search</legend>
+  <div class="fieldset__container">
+    <div class="form-group form-group--select">
+      <label for="search-scope" class="u-sr-only">Search in</label>
+      <select id="search-scope" class="form-group__input">
+        <option>Products</option>
+      </select>
+    </div>
+    <div class="form-group form-group--has-icon-start flex-grow">
+      <label for="search-term" class="u-sr-only">Search term</label>
+      <input type="search" id="search-term" class="form-group__input">
+      <span class="form-group__icon form-group__icon--start"><i class="fa-regular fa-magnifying-glass"></i></span>
+    </div>
+  </div>
+</fieldset>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.fieldset {
+  min-inline-size: 0;
+
+  &__label {
+    margin-bottom: var(--space-025);
+    padding: 0;
+  }
+
+  &__container {
+    display: flex;
+    align-items: start;
+
+    // No flex shorthand here, so .flex-grow on a group still works.
+    > .form-group {
+      min-width: 0;
+    }
+
+    // Overlap the shared edge so the seam is one border thick.
+    > .form-group + .form-group {
+      margin-inline-start: calc(var(--input-border-width) * -1);
+    }
+
+    > .form-group .form-group__input {
+      border-radius: 0;
+    }
+
+    // Lift the hovered or focused group (not just its field, which would
+    // cover the select arrows and icons) so its whole border shows.
+    > .form-group:is(:hover, :focus-within) {
+      z-index: var(--z-raised);
+    }
+
+    > .form-group:first-child .form-group__input {
+      border-start-start-radius: var(--border-radius-400);
+      border-end-start-radius: var(--border-radius-400);
+    }
+
+    > .form-group:last-child .form-group__input {
+      border-start-end-radius: var(--border-radius-400);
+      border-end-end-radius: var(--border-radius-400);
+    }
+  }
+}

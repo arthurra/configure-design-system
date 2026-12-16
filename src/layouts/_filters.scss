@@ -1,0 +1,392 @@
+// Filter layout (faceted search)
+// Source: Atlas layout/_filters.css, ported to Configure tokens (2026-12).
+// Atlas hung the shell off layout-container__filters-*; here it is two
+// standalone blocks: .filter-layout (sidebar + results) and .filter-group (one facet).
+@use "../tokens/mixins" as *;
+@use "../base/typography" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<div class="filter-layout">
+    <aside class="filter-layout__sidebar" aria-label="Filters">
+        <details class="filter-group" open>
+            <summary class="filter-group__title">
+                Supplier
+                <span class="counter">1</span>
+            </summary>
+            <div class="filter-group__search form-group form-group--has-icon-end">
+                <label for="supplier-search" class="form-group__label u-sr-only">Search suppliers</label>
+                <input type="search" id="supplier-search" class="form-group__input" placeholder="Search...">
+                <span class="form-group__icon form-group__icon--end"><i class="fa-solid fa-magnifying-glass"></i></span>
+            </div>
+            <ul class="filter-group__list">
+                <li class="filter-group__list-item">
+                    <input type="checkbox" id="supplier-1" checked>
+                    <label for="supplier-1">
+                        <span class="filter-group__list-item-title">Midwest Mechanical Supply</span>
+                        <span class="filter-group__list-item-counter">42</span>
+                    </label>
+                </li>
+                ...
+            </ul>
+        </details>
+        ...
+    </aside>
+    <div class="filter-layout__content">
+        <header class="filter-layout__header">
+            <nav class="filter-layout__breadcrumb" aria-label="Category">...</nav>
+            <h2 class="filter-layout__title">Exhaust fans</h2>
+        </header>
+        <div class="filter-layout__body">
+            ...results
+        </div>
+    </div>
+</div>
+*/
+
+/* ---------------------------------------- */
+/*                  LAYOUT                  */
+/* ---------------------------------------- */
+
+.filter-layout {
+  display: grid;
+  grid-template-columns: clamp(16rem, 25%, 25rem) minmax(0, 1fr);
+  align-items: stretch;
+
+  @include mq(medium) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  &__sidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 0;
+    background-color: #fff;
+    border-right: var(--border);
+
+    @include mq(medium) {
+      border-right: none;
+      border-bottom: var(--border);
+    }
+  }
+
+  &__content {
+    min-width: 0;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-100);
+    padding: var(--space-150) var(--space-250);
+    border-bottom: var(--border);
+
+    @include mq(medium) {
+      padding: var(--space-100) var(--space-150);
+    }
+  }
+
+  &__breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-050);
+    color: var(--color-text-050);
+
+    @include mq(medium) {
+      display: none;
+    }
+  }
+
+  &__title {
+    margin: 0;
+  }
+
+  &__body {
+    padding: var(--space-250);
+
+    @include mq(medium) {
+      padding: var(--space-150);
+    }
+  }
+}
+
+/* ---------------------------------------- */
+/*               FILTER GROUP               */
+/* ---------------------------------------- */
+
+.filter-group {
+  // How much of a long option list shows before it scrolls.
+  // Set to `none` to show every option.
+  --filter-group-list-height: 12.5rem;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-050);
+  width: 100%;
+  padding: var(--space-100);
+
+  & + & {
+    border-top: var(--border);
+  }
+
+  // Tall enough for about six two-line options (long project names).
+  &--lg {
+    --filter-group-list-height: 20.75rem;
+  }
+
+  &__title {
+    @include h4;
+    @include focus;
+    display: flex;
+    align-items: center;
+    gap: var(--space-050);
+    padding: var(--space-025) var(--space-050);
+    list-style: none;
+    border: var(--button-border-width) var(--border-style) transparent;
+    border-radius: var(--border-radius-700);
+    cursor: pointer;
+    transition: all var(--transition-duration) var(--transition-timing-function);
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "\f078";
+      margin-inline-start: auto;
+      font-family: var(--ff-icon);
+      font-size: var(--fs-200);
+      font-weight: 900;
+      color: var(--color-text-025);
+      transition: rotate var(--transition-duration)
+        var(--transition-timing-function);
+    }
+
+    .filter-group[open] > &::after {
+      rotate: 180deg;
+    }
+
+    &:hover {
+      background-color: var(--color-gray-025);
+    }
+  }
+
+  &__search {
+    width: 100%;
+    margin: var(--space-025) 0 0;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-025);
+    width: 100%;
+    max-height: var(--filter-group-list-height);
+    margin: 0;
+    padding: var(--space-050) var(--space-025);
+    list-style: none;
+    overflow: auto;
+  }
+
+  &__list-item {
+    position: relative;
+    border: var(--button-border-width) var(--border-style) transparent;
+    border-radius: var(--border-radius-700);
+    transition: all var(--transition-duration) var(--transition-timing-function);
+
+    &:hover {
+      background-color: var(--color-primary-025);
+    }
+
+    > input {
+      @include sr-only;
+    }
+
+    > label {
+      @include body-text;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: baseline;
+      gap: var(--space-050);
+      width: 100%;
+      padding: var(--space-025) var(--space-050);
+      cursor: pointer;
+
+      // Checkbox / radio glyph. The shape changes when checked, not just the color.
+      &::before {
+        content: "\f0c8";
+        flex: none;
+        width: 1em;
+        font-family: var(--ff-icon);
+        font-weight: 400;
+        font-size: var(--fs-400);
+        line-height: 1;
+        color: var(--color-text-025);
+      }
+    }
+
+    > input[type="radio"] + label::before {
+      content: "\f111";
+    }
+
+    > input:checked + label::before {
+      content: "\f14a";
+      font-weight: 900;
+      color: var(--color-primary-500);
+    }
+
+    > input[type="radio"]:checked + label::before {
+      content: "\f192";
+    }
+
+    &:has(> input:focus-visible) {
+      border-color: var(--color-primary-400);
+      box-shadow: var(--box-shadow-100),
+        0 0 0 var(--space-025) var(--color-primary-050),
+        inset 0 0 0 var(--button-border-width) #fff;
+    }
+  }
+
+  &__list-item-title {
+    flex-grow: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__list-item-counter {
+    margin-inline-start: auto;
+    color: var(--color-text-050);
+    font-variant-numeric: tabular-nums;
+
+    .filter-group__list-item:hover & {
+      color: var(--color-text-100);
+    }
+  }
+}
+
+/* ---------------------------------------- */
+/*            DRAWER (SMALL SCREENS)        */
+/* ---------------------------------------- */
+
+// Decision 8B, 2026-12. Without this modifier the sidebar stacks above the
+// results below medium, so on a phone the results start several screens down.
+// With it, the sidebar becomes a panel that slides in from the right, opened
+// by a "Filters" button. One copy of the filter markup serves both sizes.
+//
+// The app toggles .filter-layout--open, sets aria-expanded on the toggle,
+// moves focus into the panel once it has rendered (after the next frame or
+// two; an immediate focus() is ignored) and back to the toggle on close, and
+// closes it on Escape or a click on the overlay. Above medium nothing changes.
+/*
+<div class="filter-layout filter-layout--drawer">
+    <div class="filter-layout__overlay"></div>
+    <aside class="filter-layout__sidebar" id="filters" aria-label="Filters">
+        <header class="filter-layout__drawer-header">
+            <h2 class="filter-layout__drawer-title">Filters</h2>
+            <button class="button button--icon" aria-label="Close filters"><i class="fa-solid fa-xmark"></i></button>
+        </header>
+        <details class="filter-group" open>...</details>
+        <footer class="filter-layout__drawer-footer">
+            <button class="button button--primary">Show 35 results</button>
+            <button class="button">Clear all</button>
+        </footer>
+    </aside>
+    <div class="filter-layout__content">
+        <header class="filter-layout__header">
+            <h2 class="filter-layout__title">Exhaust fans</h2>
+            <button class="button button--sm filter-layout__toggle" aria-controls="filters" aria-expanded="false">
+                <i class="fa-solid fa-sliders" aria-hidden="true"></i> Filters <span class="button__counter">3</span>
+            </button>
+        </header>
+        ...
+    </div>
+</div>
+*/
+
+.filter-layout__toggle,
+.filter-layout__overlay,
+.filter-layout__drawer-header,
+.filter-layout__drawer-footer {
+  display: none;
+}
+
+.filter-layout__drawer-title {
+  @include h3;
+  margin: 0;
+}
+
+.filter-layout--drawer {
+  @include mq(medium) {
+    .filter-layout__toggle {
+      display: inline-flex;
+      align-self: start;
+    }
+
+    .filter-layout__sidebar {
+      position: fixed;
+      inset-block: var(--space-100);
+      inset-inline-end: 0;
+      z-index: var(--z-overlay);
+      width: min(24rem, calc(100% - var(--space-300)));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border: none;
+      border-radius: var(--border-radius-700) 0 0 var(--border-radius-700);
+      box-shadow: var(--box-shadow-700);
+      translate: calc(100% + var(--space-100)) 0;
+      visibility: hidden;
+      transition: translate calc(var(--transition-duration) * 3) var(--ease-quart),
+        visibility 0s linear calc(var(--transition-duration) * 3);
+    }
+
+    .filter-layout__drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-100);
+      position: sticky;
+      top: 0;
+      z-index: var(--z-raised);
+      padding: var(--space-150) var(--space-200);
+      background-color: var(--color-gray-010);
+      border-bottom: var(--border);
+    }
+
+    .filter-layout__drawer-footer {
+      display: grid;
+      gap: var(--space-050);
+      position: sticky;
+      bottom: 0;
+      z-index: var(--z-raised);
+      margin-top: auto;
+      padding: var(--space-150) var(--space-200);
+      background-color: #fff;
+      border-top: var(--border);
+    }
+  }
+}
+
+.filter-layout--drawer.filter-layout--open {
+  @include mq(medium) {
+    .filter-layout__sidebar {
+      translate: 0;
+      visibility: visible;
+      transition-delay: 0s;
+    }
+
+    .filter-layout__overlay {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-overlay);
+      background-color: hsla(0, 0%, 0%, 0.5);
+      animation: overlayIn var(--transition-duration) var(--transition-timing-function);
+    }
+  }
+}

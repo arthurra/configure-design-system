@@ -1,0 +1,103 @@
+@use "../tokens/mixins" as *;
+
+@mixin alert($color: gray) {
+  @include glow-shadow($color);
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-150);
+  padding: var(--space-100);
+  color: var(--color-#{$color}-400);
+  background-color: var(--color-#{$color}-025);
+  border: var(--border-width) var(--border-style) var(--color-#{$color}-400);
+  border-radius: var(--border-radius-700);
+  animation: alert-in calc(var(--transition-duration) * 4) var(--ease-expo)
+    calc(var(--transition-duration) * 0.5) both;
+
+  & > *,
+  &::before,
+  &::after {
+    animation: alert-text-in calc(var(--transition-duration) * 2)
+      var(--transition-timing-function) calc(var(--transition-duration) * 2)
+      both;
+  }
+}
+
+.alert {
+  @include alert();
+
+  align-items: center;
+  justify-content: center;
+
+  &__icon {
+    font-size: 150%;
+    color: currentColor;
+  }
+
+  &__text {
+    // Was var(--color-text-600), which doesn't exist, so it always inherited.
+    color: inherit;
+    text-align: center;
+  }
+
+  &--dashed {
+    --border-style: dashed;
+  }
+
+  &--info {
+    @include alert(info);
+  }
+
+  &--danger {
+    @include alert(danger);
+  }
+
+  // Source: Atlas components/_alert.css (alert--primary, alert--warning), ported 2026-12.
+  &--primary {
+    @include alert(primary);
+    color: var(--color-primary-700);
+  }
+
+  &--success {
+    @include alert(success);
+    color: var(--color-success-500);
+  }
+
+  &--warning {
+    @include alert(warning);
+    // warning-400 is only 3.3:1 on white; 700 keeps alert text readable.
+    color: var(--color-warning-700);
+  }
+}
+
+@keyframes alert-in {
+  0% {
+    opacity: 0;
+    scale: 0.5;
+    translate: 0 -0.5rem;
+  }
+  66% {
+    opacity: 1;
+  }
+  75% {
+    translate: 0 0;
+  }
+  100% {
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes alert-text-in {
+  0% {
+    opacity: 0;
+    translate: 0 1rem;
+    scale: 0.9;
+  }
+  80% {
+    scale: 1;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

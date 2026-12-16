@@ -1,0 +1,93 @@
+@use "../base/typography" as *;
+
+/* WHITE SPACE */
+
+.u-text-nowrap {
+  white-space: nowrap;
+}
+
+.u-text-truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.u-text-truncate--multiline {
+  --lines: 3;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines);
+  // white-space: pre-line;
+  overflow: hidden;
+}
+
+.u-word-break {
+  word-break: break-word;
+}
+
+/* ALIGNMENT */
+
+.u-text-left,
+.u-text-start {
+  text-align: left !important;
+}
+
+.u-text-center {
+  text-align: center !important;
+}
+
+.u-text-right,
+.u-text-end {
+  text-align: right !important;
+}
+
+/* STYLE & WEIGHT */
+
+.u-text-italic {
+  font-style: italic !important;
+}
+
+.u-text-bold {
+  font-weight: 700 !important;
+}
+
+/* TITLES */
+
+.u-text-h1 {
+  @include h1;
+}
+
+.u-text-h2 {
+  @include h2;
+}
+
+.u-text-h3 {
+  @include h3;
+}
+
+.u-text-h4,
+.table .u-text-h4 {
+  @include h4;
+}
+
+.u-text-h5,
+.u-text-label {
+  @include h5;
+}
+
+.u-text-h6 {
+  @include h6;
+}
+
+.u-text-body {
+  @include body-text;
+}
+
+.u-text-link {
+  color: var(--color-link-400);
+
+  &:hover {
+    color: var(--color-link-700);
+    cursor: pointer;
+  }
+}

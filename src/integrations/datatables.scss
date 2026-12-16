@@ -1,0 +1,149 @@
+// DataTables integration (opt-in) → dist/integrations/datatables.css
+// Skins the jQuery DataTables plugin (length menu, search, info, pagination)
+// with Configure tokens. Load after configure.css and the DataTables CSS.
+// Source: SellerPortal.Python overrides.css (2024-10/11), folded in 2026-12.
+//
+// <div class="table table--data-table"><table id="orders" class="display">…</table></div>
+@use "../tokens/mixins" as *;
+
+.table--data-table {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+
+  table.dataTable {
+    overflow: hidden;
+    border: var(--border);
+    border-radius: var(--border-radius-400);
+    box-shadow: var(--elevation-100);
+
+    &.no-footer {
+      border-color: var(--border-color);
+    }
+
+    thead th {
+      padding: var(--space-100);
+      border-bottom-color: var(--color-gray-050);
+    }
+
+    tbody td {
+      padding: var(--space-100);
+    }
+  }
+
+  // Length menu + search box
+  .dataTables_length,
+  .dataTables_filter {
+    margin-bottom: var(--space-100);
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-050);
+      font-family: var(--ff-text);
+      font-size: var(--fs-300);
+      font-weight: 500;
+      letter-spacing: normal;
+      text-transform: none;
+      color: var(--color-text-050);
+    }
+
+    // !important: DataTables ships inline-level styles with higher specificity.
+    select,
+    input {
+      display: inline-flex;
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      min-height: var(--input-height);
+      padding: 0 var(--space-050) !important;
+      font-family: var(--ff-text);
+      font-size: var(--fs-300);
+      line-height: 1.5;
+      color: var(--color-text-700);
+      background-color: var(--color-gray-010) !important;
+      border: var(--input-border-width) var(--border-style) var(--border-color) !important;
+      border-radius: var(--border-radius-400) !important;
+      transition: all var(--transition-duration) var(--transition-timing-function);
+
+      &:hover {
+        border-color: var(--color-primary-100) !important;
+      }
+
+      &:focus-visible {
+        outline: none !important;
+        border-color: var(--color-primary-400) !important;
+        box-shadow: 0 0 0 var(--space-025) var(--color-primary-050) !important;
+      }
+    }
+  }
+
+  .dataTables_wrapper {
+    .dataTables_info {
+      padding-top: var(--space-100);
+      font-family: var(--ff-text);
+      font-size: var(--fs-300);
+      font-weight: 500;
+      color: var(--color-text-050);
+    }
+
+    .dataTables_paginate {
+      padding-top: var(--space-050);
+
+      // Mirrors .button / .button--sm so pagination matches the system's buttons.
+      .paginate_button {
+        @include glow-shadow();
+        @include focus;
+        position: relative;
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-050);
+        width: var(--button-height);
+        min-height: var(--button-height);
+        margin-left: var(--space-025);
+        padding: var(--space-050);
+        font-family: var(--ff-title-alt);
+        font-size: var(--fs-200);
+        font-style: italic;
+        font-weight: 700;
+        line-height: 1.5;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: var(--color-text-100);
+        background-color: var(--color-gray-025);
+        border: var(--button-border-width) var(--border-style) var(--color-gray-100);
+        border-radius: var(--border-radius-400);
+        cursor: pointer;
+        transition: all var(--transition-duration) var(--transition-timing-function);
+
+        &:not(.disabled):hover {
+          @include glow-shadow(primary);
+          color: var(--color-text-700) !important;
+          background: var(--color-primary-025);
+          border-color: var(--color-primary-400);
+          translate: 0 calc(var(--button-border-width) * -1);
+        }
+
+        &.previous,
+        &.next {
+          width: auto;
+        }
+
+        &.disabled {
+          color: var(--color-text-025) !important;
+        }
+
+        // Was var(--color-text-600), which doesn't exist; 700 matches the hover state.
+        &.current {
+          pointer-events: none;
+          color: var(--color-text-700) !important;
+          background: var(--color-primary-025) !important;
+          border-width: var(--button-border-width) !important;
+          border-color: var(--color-primary-400) !important;
+        }
+      }
+    }
+  }
+}

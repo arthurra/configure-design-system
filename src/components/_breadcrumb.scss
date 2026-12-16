@@ -1,0 +1,87 @@
+// Breadcrumb
+// Source: Atlas components/_breadcrumb.css, ported to Configure tokens (2026-12).
+//
+// Shows where the current page sits in a hierarchy (Projects › Project ›
+// Package). Mark the last item with aria-current="page". For a single
+// "Back to …" link, use `.back-link`.
+@use "../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol class="breadcrumb__list">
+        <li class="breadcrumb__item">
+            <a class="breadcrumb__link" href="/quotes">Quotes</a>
+        </li>
+        <li class="breadcrumb__item">
+            <a class="breadcrumb__link" href="/quotes/Q-10482" aria-current="page">Q-10482</a>
+        </li>
+    </ol>
+</nav>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-050);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-050);
+
+  // Separator. The empty alt text keeps screen readers from announcing
+  // the icon glyph; the first declaration is the fallback.
+  & + &::before {
+    content: "\f105";
+    content: "\f105" / "";
+    font-family: var(--ff-icon);
+    font-size: var(--fs-200);
+    font-weight: 900;
+    color: var(--color-text-025);
+  }
+}
+
+// Links get their color, hover and focus ring from the base [href] styles.
+// The current page reads as plain text, whether it's a link or a <span>.
+.breadcrumb__link[aria-current="page"] {
+  font-weight: 700;
+  color: var(--color-text-700);
+}
+
+/* ---------------------------------------- */
+/*                 MODIFIERS                */
+/* ---------------------------------------- */
+
+// For the dark page background, where `.back-link` also sits.
+.breadcrumb--inverse {
+  .breadcrumb__item + .breadcrumb__item::before {
+    color: var(--color-gray-100);
+  }
+
+  .breadcrumb__link {
+    color: var(--color-gray-050);
+  }
+
+  .breadcrumb__link:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+
+  .breadcrumb__link[aria-current="page"] {
+    color: #fff;
+    text-decoration: none;
+  }
+}

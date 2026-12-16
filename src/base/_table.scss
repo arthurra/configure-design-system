@@ -1,0 +1,206 @@
+@use "../tokens/mixins" as *;
+@use "../base/typography" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<div class="table">
+    <table>
+        <thead>
+            <tr>
+                <th></th>
+                ...
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td></td>
+                ...
+            </tr>
+            ...
+        </tbody>
+        <tfoot>
+            <tr>
+                <th scope="row"></th>
+                <td></td>
+                ...
+            </tr>
+        </tfoot>
+    </table>
+</div>
+*/
+
+/* ---------------------------------------- */
+/*                VARIABLES                 */
+/* ---------------------------------------- */
+
+.table {
+  --table-cell-height: 3rem;
+}
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.table {
+  @include body-text;
+  @include mq(small) {
+    border: none;
+    box-shadow: none;
+  }
+
+  @include mq(medium) {
+    tr {
+      margin: unset;
+      margin-bottom: var(--space-050);
+      border-radius: var(--border-radius-400);
+    }
+
+    .u-text-end {
+      text-align: start !important;
+    }
+  }
+
+  font-family: var(--ff-title-alt);
+  display: grid;
+  line-height: 1.3rem;
+  background-color: white;
+  border: var(--border);
+  border-radius: var(--border-radius-400);
+  box-shadow: var(--box-shadow-100);
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  :is(th, td) {
+    position: relative;
+    min-height: var(--table-cell-height);
+    padding: var(--space-100);
+    vertical-align: middle;
+  }
+
+  tr {
+    &:not(:last-of-type) :is(th, td) {
+      @include mq(small) {
+        border-bottom: none;
+      }
+      border-bottom: var(--border);
+    }
+  }
+
+  tbody tr {
+    @include mq(small) {
+      display: grid;
+      margin: var(--space-050);
+      border: var(--border);
+      border-radius: var(--border-radius-100);
+      box-shadow: var(--box-shadow-100);
+      overflow: clip;
+    }
+  }
+
+  th,
+  tfoot td {
+    @include h5;
+    text-align: left;
+    background-color: hsla(240, 10%, 85%, 0.3);
+    white-space: nowrap;
+  }
+
+  th {
+    @include mq(small) {
+      display: none;
+    }
+  }
+
+  td:not(.u-mobile-full-width) {
+    @include mq(small) {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: var(--space-050);
+      padding: 0 var(--space-050);
+
+      &::before {
+        @include h5;
+        content: attr(aria-label);
+        display: flex;
+        place-items: center;
+        margin-bottom: var(--space-025);
+        font-style: normal;
+        color: var(--color-text-050);
+        padding: var(--space-100) var(--space-050);
+        background-color: var(--color-gray-025);
+      }
+    }
+  }
+}
+
+/* ---------------------------------------- */
+/*                MODIFIERS                 */
+/* ---------------------------------------- */
+
+.table--condensed {
+  :is(th, td) {
+    font-size: 75%;
+    padding: var(--space-050);
+  }
+  td {
+    font-weight: bold;
+  }
+}
+
+.table--kvp {
+  th {
+    width: 50%;
+  }
+}
+
+/* ---------------------------------------- */
+/*                ADDITIONS                 */
+/* ---------------------------------------- */
+// Source: Atlas base/_table.css (table__actions, table__indicator) and
+// SellerPortal.Python overrides.css (table--highlight-info, tfoot, row focus), 2026-12.
+
+.table__actions {
+  display: flex;
+  gap: var(--space-050);
+  justify-content: flex-end;
+  margin: calc(var(--space-050) * -1) 0;
+}
+
+// Unread / new-row dot. Put it in the first cell; that cell needs position: relative.
+.table__indicator {
+  position: absolute;
+  top: 50%;
+  left: var(--space-025);
+  display: block;
+  width: var(--space-050);
+  height: var(--space-050);
+  background-color: var(--color-primary-400);
+  border-radius: 50%;
+  translate: 0 -50%;
+}
+
+.table--highlight-info {
+  border-color: var(--color-info-400);
+  box-shadow: var(--elevation-100), 0 0 0 var(--space-025) var(--color-info-050);
+}
+
+.table tfoot :is(th, td) {
+  border-bottom: none;
+}
+
+.table tfoot tr:not(:last-of-type) :is(th, td) {
+  padding-bottom: 0;
+}
+
+.table tr:focus-visible {
+  outline: var(--space-025) solid var(--color-primary-050);
+  border-radius: var(--border-radius-100);
+}

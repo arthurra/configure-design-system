@@ -1,0 +1,81 @@
+.chat-container {
+  display: grid;
+  gap: 0;
+  grid-template-columns: 2fr 0fr;
+  overflow: auto;
+  transition: all calc(var(--transition-duration) * 4) var(--ease-expo);
+}
+
+.chat-container--has-sidebar {
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-200);
+}
+
+.chat {
+  display: grid;
+  align-content: end;
+  gap: var(--space-150);
+  width: 100%;
+  max-width: 70ch;
+  min-height: 100%;
+  // margin: auto;
+}
+
+.chat__message {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-100);
+  transform-origin: bottom center;
+  animation: messageIn calc(var(--transition-duration) * 4) var(--ease-expo);
+}
+
+.chat__message-title {
+  font-weight: 700;
+  color: var(--color-text-400);
+}
+
+.chat__message-text {
+  opacity: 0;
+  animation: messageIn calc(var(--transition-duration) * 4) var(--ease-expo)
+    calc(var(--transition-duration) * 2) forwards;
+}
+
+.chat__message-media {
+  opacity: 0;
+  display: grid;
+  // Column count is overridable per message. Source: SellerPortal.Python, 2024-11.
+  grid-template-columns: repeat(var(--col, 2), 1fr);
+  gap: var(--space-150);
+  margin-top: var(--space-150);
+  animation: messageIn calc(var(--transition-duration) * 4) var(--ease-expo)
+    calc(var(--transition-duration) * 4) forwards;
+}
+
+.chat,
+.chat-container {
+  #products li,
+  #promotions li,
+  #suppliers li {
+    opacity: 0;
+    animation: messageIn calc(var(--transition-duration) * 4) var(--ease-expo)
+      calc(var(--transition-duration) * 4) forwards;
+  }
+}
+
+@keyframes messageIn {
+  0% {
+    scale: 0.95;
+    opacity: 0;
+    translate: 0 1rem;
+  }
+  100% {
+    scale: 1;
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+// Breathing room in AI/markdown answers. Source: SellerPortal.Python, 2024-11.
+.chat__message-text :is(ol, ul) li + li {
+  margin-top: var(--space-100);
+}

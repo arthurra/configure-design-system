@@ -1,0 +1,106 @@
+<!--
+  @component Select
+  @group forms
+  @source Configure.Client base/form-elements/_select.scss (canonical) + Atlas base/form/_select.css (multiple, via the native attribute)
+  @summary A native select inside a form group, with the arrow drawn by the group.
+-->
+<section data-example="Default">
+  <div class="form-group form-group--select">
+    <label for="sel-ship-method" class="form-group__label">
+      <span class="form-group__label-text">Ship Method</span>
+      <span class="form-group__description">Freight is quoted after the supplier confirms the order.</span>
+      <span class="form-group__error-message">Choose a ship method</span>
+    </label>
+    <select id="sel-ship-method" name="ship-method" class="form-group__input">
+      <option value="">Select a ship method</option>
+      <option>LTL freight</option>
+      <option>Parcel ground</option>
+      <option>Will call at branch</option>
+    </select>
+  </div>
+</section>
+
+<section data-example="Invalid">
+  <div class="form-group form-group--select invalid">
+    <label for="sel-price-list" class="form-group__label">
+      <span class="form-group__label-text">Price List</span>
+      <span class="form-group__error-message">Choose a price list</span>
+    </label>
+    <select id="sel-price-list" name="price-list" class="form-group__input" required aria-invalid="true">
+      <option value="">Select a price list</option>
+      <option>Q1 2027 Contractor</option>
+      <option>Q1 2027 Distributor</option>
+    </select>
+  </div>
+</section>
+
+<section data-example="Sizes and inline" data-description="Size modifiers (form-group--sm, --lg) and form-group--inline work on selects too.">
+  <div class="flex flex--column">
+    <div class="form-group form-group--select form-group--sm">
+      <label for="sel-uom" class="form-group__label">
+        <span class="form-group__label-text">UOM</span>
+      </label>
+      <select id="sel-uom" name="uom" class="form-group__input">
+        <option>EA</option>
+        <option>BX</option>
+        <option>FT</option>
+      </select>
+    </div>
+    <div class="form-group form-group--select form-group--inline">
+      <label for="sel-terms" class="form-group__label">
+        <span class="form-group__label-text">Payment Terms</span>
+      </label>
+      <select id="sel-terms" name="terms" class="form-group__input">
+        <option>Net 30</option>
+        <option>Net 60</option>
+        <option>Due on receipt</option>
+      </select>
+    </div>
+    <div class="form-group form-group--select form-group--lg">
+      <label for="sel-job" class="form-group__label">
+        <span class="form-group__label-text">Job</span>
+      </label>
+      <select id="sel-job" name="job" class="form-group__input">
+        <option>Riverside Medical Center – Phase 2 HVAC</option>
+        <option>Cedar Hills Elementary – RTU Replacement</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<section data-example="Multiple" data-description="A select with the multiple attribute renders as a list box: no arrow, normal row height. (Atlas needed form-group--select-multiple.)">
+  <div class="form-group form-group--select">
+    <label for="sel-branches" class="form-group__label">
+      <span class="form-group__label-text">Branches</span>
+      <span class="form-group__description">Hold Ctrl or ⌘ to pick more than one.</span>
+    </label>
+    <select id="sel-branches" name="branches" class="form-group__input" multiple size="4">
+      <option selected>Portland – Eastside</option>
+      <option>Portland – Airport Way</option>
+      <option selected>Beaverton</option>
+      <option>Salem</option>
+      <option>Vancouver, WA</option>
+    </select>
+  </div>
+</section>
+
+<section data-example="Read-only and disabled" data-description="form-group--readonly drops the arrow. A disabled select gets the dimmed field.">
+  <div class="flex flex--block-end">
+    <div class="form-group form-group--select form-group--readonly">
+      <label for="sel-region" class="form-group__label">
+        <span class="form-group__label-text">Sales Region</span>
+      </label>
+      <select id="sel-region" name="region" class="form-group__input">
+        <option>Pacific Northwest</option>
+      </select>
+    </div>
+    <div class="form-group form-group--select">
+      <label for="sel-currency" class="form-group__label">
+        <span class="form-group__label-text">Currency</span>
+      </label>
+      <select id="sel-currency" name="currency" class="form-group__input" disabled>
+        <option>USD</option>
+      </select>
+    </div>
+  </div>
+</section>

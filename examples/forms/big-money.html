@@ -1,0 +1,27 @@
+<!--
+  @component Big money
+  @group forms
+  @source Configure.Client base/form-elements/_big-money.scss (canonical) + SellerPortal.Python overrides.css (place-items fix)
+  @summary A large currency field for the one number that matters on a form, such as a quote total.
+-->
+<section data-example="Quote total">
+  <div class="form-group form-group--has-icon-start form-group--big-money">
+    <label for="bm-quote-total" class="form-group__label">
+      <span class="form-group__label-text">Quote Total</span>
+      <span class="form-group__error-message">The total field is required</span>
+    </label>
+    <input type="text" id="bm-quote-total" name="quote-total" class="form-group__input" value="18,420.00" inputmode="decimal">
+    <span class="form-group__icon form-group__icon--start">$</span>
+  </div>
+</section>
+
+<section data-example="Invalid">
+  <div class="form-group form-group--has-icon-start form-group--big-money invalid">
+    <label for="bm-po-total" class="form-group__label">
+      <span class="form-group__label-text">PO Total</span>
+      <span class="form-group__error-message">Enter the PO total</span>
+    </label>
+    <input type="text" id="bm-po-total" name="po-total" class="form-group__input" inputmode="decimal" required aria-invalid="true">
+    <span class="form-group__icon form-group__icon--start">$</span>
+  </div>
+</section>

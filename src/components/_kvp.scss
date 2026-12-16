@@ -1,0 +1,37 @@
+@use "../base/typography" as *;
+@use "../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+// <dl class="kvp">
+//     <dt class="kvp__key">Label Text</dt>
+//     <dd class="kvp__value">Value text</dd>
+// </dl>
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.kvp {
+  @include mq(small) {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: 50% 50%;
+    text-indent: var(--space-050);
+  }
+
+  display: inline-grid;
+  grid-auto-flow: row;
+  gap: var(--space-025);
+  align-items: center;
+
+  &__key {
+    @include h5;
+    @include mq(small) {
+      background-color: var(--color-gray-025);
+      padding: 1rem 0;
+    }
+  }
+}

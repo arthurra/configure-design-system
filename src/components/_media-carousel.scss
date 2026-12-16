@@ -1,0 +1,121 @@
+@use "card" as *;
+@use "../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<div class="media-carousel">
+    <figure class="media-carousel__media-container">
+            <img src="https://images.unsplash.com/photo-1630847476693-22fe7f865641?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=2670&amp;q=80"
+                  alt="">
+    </figure>
+
+    <button class="media-carousel__button media-carousel__button--prev" onclick="">
+            <i class="fa-solid fa-angle-left"></i>
+    </button>
+
+    <button class="media-carousel__button media-carousel__button--next" onclick="">
+            <i class="fa-solid fa-angle-right"></i>
+    </button>
+
+    <div class="media-carousel__paginator">
+        <div class="marker marker--active"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+    </div>
+</div>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.media-carousel {
+  @include card();
+  overflow: hidden;
+  display: grid;
+  position: relative;
+  grid-template-areas:
+    ".    .     ."
+    "prev .     next"
+    ".    page  .";
+  grid-template-rows: 1fr auto 1fr;
+  grid-template-columns: auto 1fr auto;
+  aspect-ratio: 5/4;
+  border: var(--border);
+  border-radius: var(--border-radius-400);
+  box-shadow: none;
+
+  &__media-container {
+    grid-area: 1 / 1 / -1 / -1;
+    display: grid;
+    place-content: center;
+
+    img {
+      @include img-fallback("\f03e");
+      font-size: 400%;
+    }
+  }
+
+  .media-carousel__button {
+    @include focus;
+    appearance: none;
+    width: var(--space-200);
+    aspect-ratio: 1;
+    margin: var(--space-100);
+    color: var(--color-text-400);
+    background-color: var(--color-gray-010);
+    border: var(--button-border-width) var(--border-style) var(--border-color);
+    border-radius: 50%;
+    transition: all var(--transition-duration) var(--transition-timing-function);
+
+    &:hover {
+      background-color: #fff;
+      scale: 108%;
+    }
+
+    &--prev {
+      grid-area: prev;
+
+      &:active {
+        translate: calc(var(--space-025) * -1) 0;
+      }
+    }
+
+    &--next {
+      grid-area: next;
+
+      &:active {
+        translate: var(--space-025) 0;
+        box-shadow: none;
+      }
+    }
+  }
+
+  &__paginator {
+    grid-area: page;
+    display: flex;
+    place-items: end center;
+    place-content: center;
+    gap: var(--space-050);
+    padding: var(--space-100);
+    overflow: hidden;
+
+    .marker {
+      width: var(--space-050);
+      aspect-ratio: 1/1;
+      background-color: #fff;
+      border: var(--border);
+      border-width: var(--button-border-width);
+      border-radius: 50%;
+
+      &--active {
+        background-color: var(--border-color);
+        scale: 1.5;
+      }
+    }
+  }
+}

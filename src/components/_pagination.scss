@@ -1,0 +1,43 @@
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<div class="pagination-container u-mt-xxl">
+    <button class="button pagination-button">
+        <i class="far fa-angle-left"></i>
+    </button>
+    <button class="button pagination-button pagination-button--active">1</button>
+    <button class="button pagination-button u-hide-mobile">2</button>
+    <button class="button pagination-button u-hide-mobile">3</button>
+    <button class="button pagination-button u-hide-mobile">4</button>
+    <button class="button pagination-button u-hide-mobile">5</button>
+    <button class="button pagination-button">6</button>
+    <button class="button pagination-button">
+        <i class="far fa-angle-right"></i>
+    </button>
+</div>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-050);
+}
+
+.pagination-button {
+  width: var(--button-height);
+  padding: var(--space-050);
+  border-radius: var(--border-radius-400);
+}
+
+.pagination-button--active {
+  color: var(--color-text-400);
+  border-color: var(--color-primary-400);
+  background-color: var(--color-primary-025);
+  pointer-events: none;
+}

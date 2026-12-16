@@ -1,0 +1,105 @@
+// Select
+// Source: Configure.Client (canonical); [multiple], readonly and inline
+// support added 2026-12.
+@use "../../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<div class="form-group form-group--select">
+  <label for="select-input" class="form-group__label">
+    <span class="form-group__label-text">Select Box Form Group</span>
+    <span class="form-group__description">Form group description and help text</span>
+    <span class="form-group__error-message">
+      This field is required
+    </span></label>
+  <select name="select-input" id="select-input" class="form-group__input">
+    <option value="">Select an option</option>
+    <option value="red">Red</option>
+    <option value="blue">Blue</option>
+    <option value="green">Green</option>
+  </select>
+</div>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.form-group--select {
+  --icon-width: calc(var(--input-height) * 0.66);
+  // --input-length defaults to 1fr, so this matches the old `auto 1fr …`
+  // and lets the size modifiers (--sm, --lg) reach selects too.
+  grid-template-columns: auto var(--input-length) var(--icon-width);
+}
+
+.form-group--select::before,
+.form-group--select::after {
+  grid-area: field-icon-end;
+  align-self: center;
+  justify-self: center;
+  content: "";
+  position: relative;
+  border-style: solid;
+  border-width: 0.4rem 0.25rem;
+  border-radius: 2px;
+  pointer-events: none;
+  transition: border-color var(--transition-duration)
+    var(--transition-timing-function);
+}
+
+.form-group--select::before {
+  top: 0.5rem;
+  border-color: var(--color-text-025) transparent transparent transparent;
+}
+
+.form-group--select::after {
+  top: -0.5rem;
+  border-color: transparent transparent var(--color-text-025) transparent;
+}
+
+.form-group--select .form-group__input {
+  width: 100%;
+  padding-right: var(--icon-width);
+  // Fields draw a 2px border (--input-border-width). Configure.Client still
+  // subtracted the 1px --border-width, so selects were 2px taller than
+  // inputs. Fixed 2026-12-15.
+  line-height: calc(var(--input-height) - var(--input-border-width) * 2);
+}
+
+/* ---------------------------------------- */
+/*            MULTIPLE / READONLY           */
+/* ---------------------------------------- */
+// Source: Atlas base/form/_select.css (form-group--select-multiple), ported
+// 2026-12 to the native [multiple] attribute: no class needed. A list box
+// has no arrow and uses normal row height. form-group--readonly drops the
+// arrow too. (Atlas form-group--matblazor-select is not ported.)
+
+.form-group--select:is(
+    :has(.form-group__input[multiple]),
+    .form-group--readonly
+  )::before,
+.form-group--select:is(
+    :has(.form-group__input[multiple]),
+    .form-group--readonly
+  )::after {
+  display: none;
+}
+
+.form-group--select .form-group__input[multiple] {
+  padding: var(--space-025) var(--space-050);
+  line-height: 1.5;
+}
+
+// Label beside the field (form-group--inline) with the select's columns.
+.form-group--select.form-group--inline {
+  grid-template-columns:
+    var(--label-length, auto) auto var(--input-length)
+    var(--icon-width);
+
+  @include mq(small) {
+    grid-template-columns: auto var(--input-length) var(--icon-width);
+  }
+}

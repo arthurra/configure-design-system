@@ -1,0 +1,150 @@
+@use "../tokens/mixins" as *;
+
+@mixin body-text {
+  font-family: var(--ff-text);
+  font-size: var(--fs-300);
+  font-weight: 500;
+  color: var(--color-text-100);
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+body {
+  @include body-text;
+  text-rendering: optimizeLegibility;
+}
+
+@mixin title-base {
+  font-family: var(--ff-title);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text-700);
+  text-wrap: balance;
+}
+
+@mixin title-alt {
+  font-family: var(--ff-title-alt);
+  font-weight: 400;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+@mixin h1 {
+  @include title-base;
+  font-size: var(--fs-600);
+  color: var(--color-text-900);
+  letter-spacing: 0.02em;
+
+  @include mq(medium) {
+    font-size: var(--fs-500);
+  }
+}
+
+h1,
+.h1 {
+  @include h1;
+  margin-bottom: var(--space-300);
+}
+
+@mixin h2 {
+  @include title-alt;
+  font-size: var(--fs-500);
+  font-style: italic;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--color-text-700);
+}
+
+h2,
+.h2 {
+  @include h2;
+}
+
+@mixin h3 {
+  @include title-base;
+  font-size: var(--fs-400);
+  letter-spacing: -0.01em;
+}
+
+h3,
+.h3 {
+  @include h3;
+  margin-bottom: var(--space-200);
+}
+
+@mixin h4 {
+  @include title-alt;
+  font-size: var(--fs-400) !important;
+  font-weight: 500;
+  // font-style: italic;
+  line-height: 1.4;
+  color: var(--color-text-700);
+  letter-spacing: normal;
+}
+
+h4,
+.h4,
+blockquote {
+  @include h4;
+  color: var(--color-text-400);
+}
+
+@mixin h5 {
+  @include title-base;
+  font-size: var(--fs-100);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-100);
+}
+
+h5,
+.h5 {
+  @include h5;
+  color: var(--color-text-400);
+  margin-bottom: var(--space-050);
+}
+
+@mixin h6 {
+  @include title-alt;
+  font-size: var(--fs-200);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-style: italic;
+}
+
+h6,
+.h6 {
+  @include h6;
+  color: var(--color-text-100);
+}
+
+@mixin small-text {
+  display: inline-block;
+  font-size: 87.5%;
+}
+
+small,
+.small {
+  @include small-text;
+}
+
+[href] {
+  @include body-text;
+  @include focus;
+  color: var(--color-link-400);
+  text-decoration: none;
+  border: var(--button-border-width) var(--border-style) transparent;
+  border-radius: var(--border-radius-400);
+  transition: all var(--transition-duration) var(--transition-timing-function);
+
+  &:hover {
+    color: var(--color-link-700);
+  }
+}
+
+:is(label, legend) {
+  @include h5;
+}

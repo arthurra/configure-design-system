@@ -1,0 +1,74 @@
+// Print stylesheet (opt-in) → dist/configure-print.css
+// Turns quote, order and price-list pages into clean, ink-friendly documents:
+// system fonts at 9pt, chrome hidden, link targets printed after links.
+// Source: SellerPortal.Python static/css/print.css (2024), folded in 2026-12.
+//
+// <link rel="stylesheet" href="configure-print.css" media="print">
+
+@media print {
+  body {
+    margin: 0;
+    padding: 0;
+    background-image: none;
+    background-color: #fff !important;
+  }
+
+  // !important: print must beat component font tokens.
+  :is(html, body, p, h1, h2, h3, h4, h5, h6, li, th, td, dt, dd) {
+    font-family: Helvetica, Arial, sans-serif !important;
+    font-size: 9pt;
+    font-weight: normal;
+  }
+
+  :is(h1, h2, h3, h4, h5, h6) {
+    margin-bottom: 0.5em;
+    font-weight: bold;
+  }
+
+  h1 {
+    font-size: 24pt !important;
+  }
+
+  h2 {
+    font-size: 18pt;
+  }
+
+  h3 {
+    font-size: 14pt;
+  }
+
+  a:any-link {
+    color: #00f;
+    text-decoration: none;
+
+    &::after {
+      content: " [" attr(href) "] ";
+    }
+  }
+
+  img {
+    width: 100%;
+  }
+
+  :is(header, footer, nav, aside, form, iframe, script),
+  .button {
+    display: none;
+  }
+
+  :is(.container, .card, .card__body, .table) {
+    margin: 0;
+    padding: 0;
+    box-shadow: none !important;
+  }
+
+  .tag {
+    padding: 0 !important;
+    font-family: Helvetica, Arial, sans-serif !important;
+    font-size: 9pt;
+    font-weight: normal;
+    text-transform: capitalize !important;
+    color: var(--color-text-100) !important;
+    background-color: #fff !important;
+    border: none !important;
+  }
+}

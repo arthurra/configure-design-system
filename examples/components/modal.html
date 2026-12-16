@@ -1,0 +1,35 @@
+<!--
+  @component Modal
+  @group components
+  @source Configure.Client components/_modal.scss (canonical) + SellerPortal.Python (side panel, closing animation)
+  @summary Dialogs over a dimmed page, or a side panel docked to the right for details and chat.
+-->
+<section data-example="Dialog" data-stage="tall">
+  <div class="modal-container">
+    <div class="modal-close-overlay"></div>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ex-modal-title">
+      <header class="modal__header">
+        <h2 id="ex-modal-title" class="modal__title">Share price list</h2>
+        <button class="button button--icon modal__close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </header>
+      <section class="modal__body"><p>Anyone with the link can view Series pricing for LX louvers until Jan 31.</p></section>
+      <footer class="modal__footer"><button class="button button--primary">Copy link</button><button class="button">Cancel</button></footer>
+    </div>
+  </div>
+</section>
+<section data-example="Side panel" data-stage="tall" data-description="modal-container--fixed-right docks the dialog to the right edge over a light backdrop. Below 65em it goes full width, like every modal.">
+  <div class="modal-container modal-container--fixed-right">
+    <div class="modal-close-overlay"></div>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ex-panel-title">
+      <header class="modal__header">
+        <h2 id="ex-panel-title" class="modal__title">Order PO-2291</h2>
+        <button class="button button--icon modal__close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </header>
+      <section class="modal__body">
+        <p><span class="tag" data-status="Purchase Order">Purchase order</span></p>
+        <p class="u-mt-100">Placed Dec 2 by Avery Kim · 16 items · $27,440.00</p>
+      </section>
+      <footer class="modal__footer"><button class="button button--primary">Mark as shipped</button></footer>
+    </div>
+  </div>
+</section>

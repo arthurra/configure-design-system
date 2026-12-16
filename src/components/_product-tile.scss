@@ -1,0 +1,86 @@
+@use "../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<figure class="product-tile">
+  <img src="" alt="" class="product-tile__image">
+  <figcaption class="product-tile__caption">
+    <span>HVLS Fan</span>
+    <span class="u-color-text-300">3 suppliers</span>
+  </figcaption>
+</figure>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.product-tile {
+  display: grid;
+  gap: var(--space-050);
+  height: 100%;
+  padding: var(--space-050);
+  border: var(--border);
+  border-radius: var(--border-radius-400);
+  justify-items: center;
+
+  @include mq(small) {
+    grid-template-rows: 1fr;
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    padding: 0;
+    border: none;
+  }
+
+  &__image {
+    @include img-fallback($icon: "\f03e");
+    @include mq(small) {
+      border: var(--border);
+      border-radius: var(--border-radius-400);
+    }
+
+    position: relative;
+    aspect-ratio: 1;
+    width: var(--space-600);
+    height: var(--space-600);
+    object-fit: cover;
+    border-radius: var(--border-radius-700);
+  }
+
+  &__caption {
+    display: grid;
+    align-content: space-between;
+    text-align: center;
+    text-transform: capitalize;
+
+    @include mq(small) {
+      align-content: center;
+      text-align: start;
+    }
+  }
+
+  &--small .product-tile__image {
+    width: var(--space-400);
+    height: var(--space-400);
+  }
+
+  &--horizontal {
+    grid-template-rows: 1fr;
+    grid-template-columns: auto 1fr;
+    padding: 0;
+    border: none;
+
+    .product-tile__image {
+      border: var(--border);
+      border-radius: var(--border-radius-700);
+    }
+
+    .product-tile__caption {
+      align-content: center;
+      text-align: start;
+    }
+  }
+}

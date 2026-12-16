@@ -1,0 +1,206 @@
+@use "../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<div class="menu-button">
+    <button id="menu-button" class="button button--icon" aria-label="Options">
+        <i class="far fa-ellipsis-v"></i>
+    </button>
+
+    <section class="menu-button__menu" aria-labelledby="menu-button">
+        <button class="menu-button__menu-item" onclick="">
+            <i class="far fa-pencil-alt"></i>
+            Edit
+        </button>
+        <button class="menu-button__menu-item menu-button__menu-item--success" onclick="">
+            <i class="far fa-check"></i>
+            Approve
+        </button>
+        <button class="menu-button__menu-item menu-button__menu-item--danger" onclick="">
+            <i class="far fa-trash-alt"></i>
+            Delete
+        </button>
+    </section>
+</div>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.menu-button {
+  position: relative;
+}
+
+%show-menu {
+  display: flex;
+  opacity: 1;
+  z-index: var(--z-dropdown);
+  translate: 0;
+  pointer-events: all;
+}
+
+.menu-button:not(.menu-button--form-group) .menu-button__menu:hover,
+.menu-button:not(.menu-button--form-group)
+  .menu-button__menu:has(:focus-visible),
+.menu-button:not(.menu-button--form-group):hover > .menu-button__menu,
+.menu-button:not(.menu-button--form-group):has(:focus-visible)
+  > .menu-button__menu {
+  @extend %show-menu;
+}
+
+.menu-button:not(.menu-button--form-group):hover > .menu-button__menu--center,
+.menu-button:not(.menu-button--form-group):focus-within
+  > .menu-button__menu--center {
+  translate: 50% 0;
+}
+
+// doesn't work in Firefox yet
+:is(.menu-button--form-group > .menu-button__menu:has(:focus-visible)) {
+  @extend %show-menu;
+}
+
+.menu-button--form-group > .form-group:focus-within ~ .menu-button__menu,
+.menu-button--form-group > .menu-button__menu:active {
+  @extend %show-menu;
+}
+
+.menu-button__menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-025);
+  min-width: 250px;
+  padding: var(--space-050);
+  list-style: none;
+  background-color: #fff;
+  border: var(--border);
+  border-radius: var(--border-radius-700);
+  box-shadow: var(--box-shadow-700);
+  opacity: 0;
+  z-index: var(--z-below);
+  translate: 0 var(--space-050);
+  transition: all var(--transition-duration) var(--transition-timing-function);
+  pointer-events: none;
+}
+
+.menu-button__menu--right {
+  right: unset;
+  left: 0;
+}
+
+.menu-button__menu--top {
+  right: unset;
+  left: 0;
+  top: unset;
+  bottom: 100%;
+}
+
+.menu-button__menu--center {
+  right: 50%;
+  translate: 50% var(--space-050);
+}
+
+.menu-button__menu-item:not(.form-group) {
+  display: flex;
+  align-items: baseline;
+  justify-content: start;
+  gap: var(--space-050);
+  width: 100%;
+  padding: var(--space-050);
+  font-family: var(--ff-text);
+  font-style: normal;
+  text-align: left;
+  color: var(--color-text-100);
+  background-color: #fff;
+  border: var(--border-width) var(--border-style) transparent;
+  border-radius: var(--border-radius-400);
+  cursor: pointer;
+  transition: all var(--transition-duration) var(--transition-timing-function);
+
+  &.menu-button__menu-item--danger {
+    color: var(--color-danger-400);
+    background-color: var(--color-danger-025);
+  }
+
+  &.menu-button__menu-item--danger:hover {
+    color: #fff;
+    background-color: var(--color-danger-400);
+  }
+
+  &.menu-button__menu-item--danger:focus-visible,
+  &.menu-button__menu-item--danger:active {
+    color: #fff;
+    background-color: var(--color-danger-400);
+    border-color: var(--color-danger-400);
+    box-shadow: 0 0 0 1px var(--color-danger-400),
+      0 0 0 5px var(--color-danger-025);
+  }
+
+  &.menu-button__menu-item--success,
+  &.menu-button__menu-item--success {
+    color: var(--color-success-400);
+    background-color: var(--color-success-025);
+  }
+
+  &.menu-button__menu-item--success:hover {
+    color: #fff;
+    background-color: var(--color-success-400);
+  }
+
+  &.menu-button__menu-item--success:focus-visible,
+  &.menu-button__menu-item--success:active {
+    color: #fff;
+    background-color: var(--color-success-400);
+    border-color: var(--color-success-400);
+    box-shadow: 0 0 0 1px var(--color-success-400),
+      0 0 0 5px var(--color-success-025);
+  }
+}
+
+.menu-button__menu-item:hover,
+.menu-button__menu-item:focus-visible,
+.menu-button__submenu-item:focus-visible {
+  outline: none;
+}
+
+.menu-button__menu-item:focus-visible {
+  @include focus();
+  border-color: var(--color-primary-400);
+}
+
+.menu-button__menu-item:not(button):focus-visible {
+  box-shadow: 0 0 0 1px var(--color-primary-400),
+    0 0 0 5px var(--color-primary-050);
+  z-index: var(--z-raised);
+}
+
+.menu-button__menu-item:hover {
+  color: var(--color-text-400);
+  background-color: var(--color-primary-050);
+}
+
+.menu-button__menu-item[disabled],
+.menu-button__menu-item.disabled {
+  background-color: var(--color-gray-200) !important;
+  color: var(--color-text-100) !important;
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+}
+
+// form group menu
+.menu-button--form-group {
+  .form-group {
+    width: 100%;
+  }
+
+  .menu-button__menu {
+    left: 0;
+  }
+}

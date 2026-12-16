@@ -1,0 +1,44 @@
+@use "../../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<button class="button button--danger">Danger Button Text</button>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.button--danger {
+  color: var(--color-text-700);
+  background-color: var(--color-danger-050);
+  border-color: var(--color-danger-400);
+  text-shadow: none;
+
+  &:hover {
+    @include glow-shadow(danger);
+    color: var(--color-text-700);
+    background-color: var(--color-danger-025);
+    border-color: var(--color-danger-400);
+  }
+
+  &:active {
+    @include glow-shadow();
+    background-color: #fff;
+  }
+
+  &.button--cta:not(:focus-visible) {
+    @include glow-shadow(danger);
+    color: var(--color-text-700);
+    background-color: var(--color-danger-025);
+    border-color: var(--color-danger-400);
+
+    &:active {
+      @include glow-shadow();
+      background-color: #fff;
+    }
+  }
+}

@@ -1,0 +1,44 @@
+@use "../../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<button class="button button--info">Info Button Text</button>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.button--info {
+  color: var(--color-text-700);
+  background-color: var(--color-info-050);
+  border-color: var(--color-info-400);
+  text-shadow: none;
+
+  &:hover {
+    @include glow-shadow(info);
+    color: var(--color-text-700);
+    background-color: var(--color-info-025);
+    border-color: var(--color-info-400);
+  }
+
+  &:active {
+    @include glow-shadow();
+    background-color: #fff;
+  }
+
+  &.button--cta:not(:focus-visible) {
+    @include glow-shadow(info);
+    color: var(--color-text-700);
+    background-color: var(--color-info-025);
+    border-color: var(--color-info-400);
+
+    &:active {
+      @include glow-shadow();
+      background-color: #fff;
+    }
+  }
+}

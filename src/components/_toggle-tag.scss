@@ -1,0 +1,92 @@
+@use "../tokens/mixins" as *;
+@use "tag" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<label for="toggle-id" class="toggle-tag">
+  <input type="checkbox" id="toggle-id" class="toggle-tag__input">
+  <span class="toggle-tag__label">
+    <span class="toggle-tag__label-text">HVLS Fan</span>
+    <i class="fa-solid fa-xmark toggle-tag__control-icon"></i>
+  </span>
+</label>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.toggle-tag {
+  &__label {
+    @include tag();
+    cursor: pointer;
+
+    &:hover,
+    &:focus {
+      border-color: var(--color-primary-400);
+      background-color: var(--color-primary-050);
+      box-shadow: var(--box-shadow-100), inset 0 0 0 var(--border-width) #fff;
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 var(--space-025) var(--color-primary-050),
+        inset 0 0 0 var(--border-width) #fff;
+    }
+  }
+
+  &__control-icon {
+    scale: 0;
+    margin: -1ch;
+    transition: all var(--transition-duration) var(--transition-timing-function);
+  }
+
+  .toggle-tag__label {
+    transition: all var(--transition-duration) var(--transition-timing-function);
+  }
+
+  &__input {
+    @include sr-only();
+
+    &:focus + .toggle-tag__label {
+      outline: none;
+      border-color: var(--color-primary-400);
+      box-shadow: 0 0 0 var(--space-025) var(--color-primary-050),
+        inset 0 0 0 var(--border-width) #fff;
+    }
+
+    &:checked + .toggle-tag__label:hover {
+      .toggle-tag__label-text {
+        text-decoration: line-through;
+        opacity: 0.75;
+      }
+
+      .toggle-tag__control-icon {
+        scale: 1.25;
+        opacity: 1;
+      }
+    }
+
+    &:checked + .toggle-tag__label {
+      color: #fff;
+      border-color: var(--color-success-400);
+      background-color: var(--color-success-400);
+
+      .toggle-tag__control-icon {
+        rotate: 0deg;
+        scale: 1;
+        margin: 0;
+        opacity: 0.75;
+      }
+    }
+
+    &:checked:focus + .toggle-tag__label {
+      border-color: var(--color-success-400);
+      box-shadow: 0 0 0 var(--space-025) var(--color-success-050),
+        inset 0 0 0 var(--border-width) #fff;
+    }
+  }
+}

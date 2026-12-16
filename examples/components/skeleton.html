@@ -1,0 +1,106 @@
+<!--
+  @component Skeleton
+  @group components
+  @source Atlas · components/_ghost.css + tokens/_animation.css (moving-gradient)
+  @summary Grey placeholder shapes that hold the layout while content loads. Hide them with aria-hidden, mark the region aria-busy and add a visually hidden loading message.
+-->
+<section data-stage="app" data-example="Product card" data-description="A card loading its product. The region is aria-busy, the skeletons are aria-hidden and a visually hidden message says what is loading.">
+  <article class="card" aria-busy="true" style="max-width: 20rem;">
+    <div class="card__body">
+      <span class="u-sr-only">Loading product</span>
+      <div class="flex flex--column flex--stretch flex--gap-050" aria-hidden="true">
+        <span class="skeleton skeleton--image"></span>
+        <h3 class="u-mb-0"><span class="skeleton skeleton--text skeleton--three-quarters"></span></h3>
+        <div>
+          <span class="skeleton skeleton--text"></span>
+          <span class="skeleton skeleton--text"></span>
+          <span class="skeleton skeleton--text skeleton--half"></span>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section data-example="Text" data-description="skeleton--text is one line, as tall as the font size around it. Inside a heading it takes the heading's size.">
+  <div aria-hidden="true">
+    <h3><span class="skeleton skeleton--text skeleton--half"></span></h3>
+    <span class="skeleton skeleton--text"></span>
+    <span class="skeleton skeleton--text"></span>
+    <span class="skeleton skeleton--text skeleton--three-quarters"></span>
+  </div>
+</section>
+
+<section data-example="Widths" data-description="skeleton--quarter, --half and --three-quarters. Vary line widths so a block of lines reads as a paragraph.">
+  <div aria-hidden="true">
+    <span class="skeleton skeleton--text skeleton--quarter"></span>
+    <span class="skeleton skeleton--text skeleton--half"></span>
+    <span class="skeleton skeleton--text skeleton--three-quarters"></span>
+    <span class="skeleton skeleton--text"></span>
+  </div>
+</section>
+
+<section data-example="Inline value" data-description="skeleton--inline holds the place of a short value in a sentence. Empty, it is 2ch wide; placeholder text inside sizes it and stays invisible.">
+  <p aria-busy="true">
+    Ships in <span class="skeleton skeleton--inline" aria-hidden="true"></span> weeks.
+    Subtotal: <span class="skeleton skeleton--inline" aria-hidden="true">$00,000.00</span>
+    <span class="u-sr-only">Loading lead time and subtotal</span>
+  </p>
+</section>
+
+<section data-example="Image" data-description="skeleton--image is a full-width, 10rem-tall placeholder for a product or card image.">
+  <span class="skeleton skeleton--image" aria-hidden="true"></span>
+</section>
+
+<section data-example="Fill" data-description="skeleton--fill fills its container up to 25rem. With no set height on the container, it is square.">
+  <div class="grid" style="--col: 2; gap: var(--space-100);" aria-hidden="true">
+    <span class="skeleton skeleton--fill"></span>
+    <div style="height: 8rem;">
+      <span class="skeleton skeleton--fill"></span>
+    </div>
+  </div>
+</section>
+
+<section data-example="Avatar" data-description="skeleton--avatar is a circle the size of a default avatar. Add a size modifier to match avatar--xs to avatar--xxl.">
+  <div class="flex flex--block-end" aria-hidden="true">
+    <span class="skeleton skeleton--avatar skeleton--xs"></span>
+    <span class="skeleton skeleton--avatar skeleton--sm"></span>
+    <span class="skeleton skeleton--avatar"></span>
+    <span class="skeleton skeleton--avatar skeleton--md"></span>
+    <span class="skeleton skeleton--avatar skeleton--lg"></span>
+    <span class="skeleton skeleton--avatar skeleton--xl"></span>
+    <span class="skeleton skeleton--avatar skeleton--xxl"></span>
+  </div>
+</section>
+
+<section data-example="Squares" data-description="Size modifiers on their own make squares for thumbnails and logos: xs 2rem, sm 3rem, md 5rem, lg 6rem, xl 9rem, xxl 12rem.">
+  <div class="flex flex--block-end" aria-hidden="true">
+    <span class="skeleton skeleton--xs"></span>
+    <span class="skeleton skeleton--sm"></span>
+    <span class="skeleton skeleton--md"></span>
+    <span class="skeleton skeleton--lg"></span>
+    <span class="skeleton skeleton--xl"></span>
+    <span class="skeleton skeleton--xxl"></span>
+  </div>
+</section>
+
+<section data-example="Quote line items" data-description="A list of quote lines loading: a thumbnail, two lines of text and a price.">
+  <ul class="flex flex--column flex--stretch" aria-busy="true">
+    <li class="flex flex--nowrap flex--block-center">
+      <span class="skeleton skeleton--md" aria-hidden="true"></span>
+      <div class="flex-grow" aria-hidden="true">
+        <span class="skeleton skeleton--text skeleton--three-quarters"></span>
+        <span class="skeleton skeleton--text skeleton--quarter"></span>
+      </div>
+      <span class="skeleton skeleton--inline" aria-hidden="true">$0,000.00</span>
+    </li>
+    <li class="flex flex--nowrap flex--block-center">
+      <span class="skeleton skeleton--md" aria-hidden="true"></span>
+      <div class="flex-grow" aria-hidden="true">
+        <span class="skeleton skeleton--text skeleton--half"></span>
+        <span class="skeleton skeleton--text skeleton--quarter"></span>
+      </div>
+      <span class="skeleton skeleton--inline" aria-hidden="true">$0,000.00</span>
+    </li>
+    <li class="u-sr-only">Loading quote line items</li>
+  </ul>
+</section>

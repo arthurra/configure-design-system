@@ -1,0 +1,12 @@
+@use "../tokens/directions" as *;
+@use "../tokens/spacing" as *;
+
+@each $abbv, $directions in $directions-list {
+  @each $scale, $size in $space-scale {
+    .u-m#{$abbv}-#{$scale} {
+      @each $direction in $directions {
+        margin-#{$direction}: var(--space-#{$scale}) !important;
+      }
+    }
+  }
+}

@@ -1,0 +1,316 @@
+@use "../base/typography" as *;
+@use "../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<div class="modal-container">
+    <div class="modal-close-overlay" @onclick="CloseModal"></div>
+    <div class="modal"
+            role="dialog"
+            aria-labelledby="modal-title"
+            aria-describedby="modal-desc">
+
+        <header class="modal__header">
+            <h1 id="modal-title" class="modal__title">Lorem Ipsum</h1>
+            <p id="modal-desc" class="u-mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium, ipsa.</p>
+            
+            <button class="button button--icon modal__close" aria-label="Cancel" onclick="">
+                <i class="far fa-times"></i>
+            </button>
+        </header>
+
+        <section class="modal__body">
+            ...
+        </section>
+
+        <footer class="modal__footer">
+            <button class="button button--primary" onclick="">Done</button>
+            <button class="button" onclick="">Cancel</button>
+        </footer>
+    </div>
+</div>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+#blazor-error-ui {
+  display: none;
+  color: var(--color-text-025);
+  background: hsla(0, 0%, 0%, 0.5);
+
+  .modal {
+    margin: auto;
+  }
+
+  .button {
+    text-decoration: none;
+  }
+}
+
+#components-reconnect-modal .show,
+#components-reconnect-modal .failed,
+#components-reconnect-modal .rejected,
+#components-reconnect-modal.components-reconnect-hide {
+  display: none;
+}
+
+#components-reconnect-modal.components-reconnect-show,
+#components-reconnect-modal.components-reconnect-failed,
+#components-reconnect-modal.components-reconnect-rejected {
+  display: grid;
+}
+
+#components-reconnect-modal.components-reconnect-show .show,
+#components-reconnect-modal.components-reconnect-failed .failed,
+#components-reconnect-modal.components-reconnect-rejected .rejected {
+  display: block;
+}
+
+.modal-container {
+  @include mq(medium) {
+    padding: var(--space-100);
+  }
+
+  display: grid;
+  place-items: start center;
+  position: fixed;
+  inset: 0;
+  padding: var(--space-300);
+  background-color: hsla(0, 0%, 0%, 0.5);
+  box-shadow: inset 0 0 50rem 5rem hsla(0, 0%, 0%, 0.5);
+  z-index: var(--z-overlay);
+  animation: overlayIn calc(var(--transition-duration))
+    var(--transition-timing-function);
+  overflow-y: auto;
+
+  &[aria-hidden="true"] {
+    display: none;
+    visibility: hidden;
+  }
+}
+
+.modal-close-overlay {
+  position: fixed;
+  inset: 0;
+}
+
+.modal {
+  @include mq(medium) {
+    max-width: 100%;
+  }
+
+  display: grid;
+  grid-template-rows: min-content 1fr min-content;
+  grid-template-areas:
+    "header"
+    "body"
+    "footer";
+  position: relative;
+  width: 100%;
+  max-width: 50%;
+  background-color: #fff;
+  border-radius: var(--border-radius-700);
+  box-shadow: var(--box-shadow-700);
+  animation: modalIn calc(var(--transition-duration) * 2)
+    var(--transition-timing-function);
+}
+
+.modal__header {
+  grid-area: header;
+  position: relative;
+  padding: var(--space-200);
+  background-color: var(--color-gray-010);
+  border-bottom: var(--border);
+  border-radius: var(--border-radius-700) var(--border-radius-700) 0 0;
+}
+
+.modal__title {
+  @include h2;
+  display: block;
+  margin: 0;
+  padding: 0 var(--button-height) 0 0;
+
+  & + p {
+    margin-top: var(--space-100);
+  }
+}
+
+.modal__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin: var(--space-200);
+}
+
+.modal__body {
+  grid-area: body;
+  position: relative;
+  min-width: 0;
+  padding: var(--space-200);
+
+  &--scrollable {
+    height: 60vh;
+    overflow-y: auto;
+  }
+}
+
+.modal__footer {
+  @include mq(small) {
+    flex-direction: column;
+    justify-content: stretch;
+    justify-items: stretch;
+    align-items: stretch;
+  }
+
+  grid-area: footer;
+  display: flex;
+  grid-auto-flow: column;
+  grid-auto-columns: auto;
+  gap: var(--space-100);
+  align-items: center;
+  justify-content: start;
+  justify-items: start;
+  padding: var(--space-200);
+  background-color: var(--color-gray-010);
+  border-top: var(--border);
+  border-radius: 0 0 var(--border-radius-700) var(--border-radius-700);
+
+  &--stretch {
+    justify-items: stretch;
+    justify-content: stretch;
+
+    & > * {
+      flex: 1 1 auto;
+    }
+  }
+}
+
+/* ---------------------------------------- */
+/*                SIDE PANEL                */
+/* ---------------------------------------- */
+// A modal docked to the right edge, for details and chat beside the page.
+// Source: SellerPortal.Python overrides.css (2024-11), folded in 2026-12.
+/*
+<div class="modal-container modal-container--fixed-right">
+  <div class="modal-close-overlay"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="panel-title">…</div>
+</div>
+*/
+
+.modal-container--fixed-right {
+  place-items: start end;
+  padding: 0;
+  background-color: transparent;
+
+  .modal {
+    height: calc(100vh - var(--space-200));
+    margin: var(--space-100) 0;
+    border-radius: var(--border-radius-700) 0 0 var(--border-radius-700);
+    animation: fixedModalIn calc(var(--transition-duration) * 3) var(--ease-quart);
+  }
+
+  .modal__header {
+    border-radius: var(--border-radius-700) 0 0 0;
+  }
+
+  .modal__body {
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .modal__footer {
+    border-radius: 0 0 0 var(--border-radius-700);
+  }
+}
+
+/* ---------------------------------------- */
+/*                 CLOSING                  */
+/* ---------------------------------------- */
+// Add --closing, wait for animationend, then remove or hide the container.
+// SellerPortal.Python used a bare `.close` class; renamed to avoid Bootstrap's `.close`.
+
+.modal-container--closing {
+  animation: overlayOut var(--transition-duration) var(--transition-timing-function) forwards;
+
+  .modal {
+    animation: modalOut var(--transition-duration) var(--transition-timing-function) forwards;
+  }
+}
+
+.modal-container--fixed-right.modal-container--closing {
+  animation: overlayOut calc(var(--transition-duration) * 2) var(--ease-quart)
+    var(--transition-duration) forwards;
+
+  .modal {
+    animation: fixedModalOut calc(var(--transition-duration) * 3) var(--ease-quart) forwards;
+  }
+}
+
+@keyframes fixedModalIn {
+  from {
+    translate: 100% 0;
+    scale: 0.8 1;
+  }
+  to {
+    translate: 0;
+    scale: 1 1;
+  }
+}
+
+@keyframes fixedModalOut {
+  from {
+    translate: 0;
+    scale: 1 1;
+  }
+  to {
+    translate: 100% 0;
+    scale: 0.8 1;
+  }
+}
+
+@keyframes overlayOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modalOut {
+  from {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(0, calc(var(--space-300) * -1));
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translate(0, var(--space-300));
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes overlayIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

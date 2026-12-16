@@ -1,0 +1,29 @@
+<!--
+  @component Select tile
+  @group components
+  @source Configure.Client · components/_select-tile-list.scss
+  @summary Option buttons in the product configurator. --active is the chosen option; --original badges the option the product was originally specified with, so an estimator can see what changed.
+-->
+<section data-example="Original-spec badge" data-description="115V was specified and 208–230V is now selected. In the second group the specified option is still the selected one. The badge text comes from --select-tile-original-label (&quot;Spec&quot;); select-tile--recommended is the old name and still works.">
+  <ul class="config-list">
+    <li class="config-list-group">
+      <div class="config-list-group__title"><span class="config-list-group__title-key">Voltage:</span> <span class="config-list-group__title-value">208–230V</span></div>
+      <div class="config-list__variation-list-container">
+        <ul class="config-list__variation-list">
+          <li><button class="config-list__variation-button select-tile select-tile--original">115V</button></li>
+          <li><button class="config-list__variation-button select-tile select-tile--active">208–230V</button></li>
+          <li><button class="config-list__variation-button select-tile">277V</button></li>
+        </ul>
+      </div>
+    </li>
+    <li class="config-list-group">
+      <div class="config-list-group__title"><span class="config-list-group__title-key">Mounting:</span> <span class="config-list-group__title-value">Wall</span></div>
+      <div class="config-list__variation-list-container">
+        <ul class="config-list__variation-list">
+          <li><button class="config-list__variation-button select-tile select-tile--active select-tile--original">Wall</button></li>
+          <li><button class="config-list__variation-button select-tile">Ceiling</button></li>
+        </ul>
+      </div>
+    </li>
+  </ul>
+</section>

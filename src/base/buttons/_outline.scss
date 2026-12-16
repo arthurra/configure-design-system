@@ -1,0 +1,23 @@
+// Outline button
+// White fill that keeps the intent's border color at rest.
+// Source: Atlas base/_button.css (button--outline + button--white, merged), ported 2026-12.
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<button class="button button--primary button--outline">Request quote</button>
+<button class="button button--secondary button--outline">Share</button>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.button--outline:not(:hover, :active, [aria-pressed="true"], .button--active) {
+  // Filled intents (secondary, CTA) use white text; reset it for the white fill.
+  color: var(--color-text-700);
+  text-shadow: none;
+  background-color: #fff;
+}

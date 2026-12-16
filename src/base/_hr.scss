@@ -1,0 +1,29 @@
+@use "../base/typography" as *;
+
+hr {
+  width: 100%;
+  border: unset;
+  border-top: var(--border);
+  opacity: 1;
+
+  &[aria-label] {
+    --bg-color: #fff;
+    position: relative;
+    overflow: visible;
+    margin: var(--space-050) 0;
+
+    &::before {
+      @include h6;
+
+      content: attr(aria-label);
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      color: var(--color-text-400);
+      padding: 0 var(--space-050);
+      background-color: var(--bg-color);
+      translate: -50% -50%;
+    }
+  }
+}

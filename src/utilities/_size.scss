@@ -1,0 +1,11 @@
+@use "../tokens/mixins" as *;
+
+.u-full-width {
+  width: 100% !important;
+}
+
+.u-mobile-full-width {
+  @include mq(medium) {
+    width: 100% !important;
+  }
+}

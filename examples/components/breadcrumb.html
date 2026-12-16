@@ -1,0 +1,55 @@
+<!--
+  @component Breadcrumb
+  @group components
+  @source Atlas · components/_breadcrumb.css
+  @summary Shows where the current page sits in a hierarchy and links back up it. For a single "Back to …" link, use back-link.
+-->
+<section data-example="Default" data-description="The last item is the current page: give it aria-current=&quot;page&quot;. It reads as plain text and doesn't change on hover.">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol class="breadcrumb__list">
+      <li class="breadcrumb__item">
+        <a class="breadcrumb__link" href="/quotes">Quotes</a>
+      </li>
+      <li class="breadcrumb__item">
+        <a class="breadcrumb__link" href="/quotes/Q-10482">Q-10482 · Riverside Clinic</a>
+      </li>
+      <li class="breadcrumb__item">
+        <a class="breadcrumb__link" href="/quotes/Q-10482/split-systems">Split Systems</a>
+      </li>
+      <li class="breadcrumb__item">
+        <a class="breadcrumb__link" href="/quotes/Q-10482/split-systems/GSX130301" aria-current="page">2.5 Ton 13 SEER Air Conditioner Condenser</a>
+      </li>
+    </ol>
+  </nav>
+</section>
+
+<section data-example="Current page as text" data-description="The current page can also be a span with the same class, when it shouldn't link to itself.">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol class="breadcrumb__list">
+      <li class="breadcrumb__item">
+        <a class="breadcrumb__link" href="/orders">Purchase Orders</a>
+      </li>
+      <li class="breadcrumb__item">
+        <span class="breadcrumb__link" aria-current="page">PO-20931</span>
+      </li>
+    </ol>
+  </nav>
+</section>
+
+<section data-example="Inverse" data-description="breadcrumb--inverse is for the dark page background above a card, where back-link also sits.">
+  <div style="padding: var(--space-100); background-color: var(--color-secondary-700); border-radius: var(--border-radius-700);">
+    <nav class="breadcrumb breadcrumb--inverse" aria-label="Breadcrumb">
+      <ol class="breadcrumb__list">
+        <li class="breadcrumb__item">
+          <a class="breadcrumb__link" href="/promotions">Promotions</a>
+        </li>
+        <li class="breadcrumb__item">
+          <a class="breadcrumb__link" href="/promotions/spring-cooling">Spring Cooling Rebate</a>
+        </li>
+        <li class="breadcrumb__item">
+          <a class="breadcrumb__link" href="/promotions/spring-cooling/edit" aria-current="page">Edit Promotion</a>
+        </li>
+      </ol>
+    </nav>
+  </div>
+</section>

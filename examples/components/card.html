@@ -1,0 +1,43 @@
+<!--
+  @component Card
+  @group components
+  @source Configure.Client components/_card.scss (canonical) + Atlas (placeholder, inactive, interactive, selected, plain)
+  @summary The layout container: white panels on the app's dark textured background. Inside a card, on white, group content with a tile rather than another card. States cover empty slots, archived items and selectable options.
+-->
+<section data-stage="app" data-example="Default">
+  <div class="card" style="max-width: 28rem">
+    <header class="card__header"><span class="card__title">Quote Q-10482</span></header>
+    <section class="card__body"><p>3 products · 2 suppliers · Valid until Jan 31</p></section>
+    <footer class="card__footer">
+      <button class="button button--primary">Accept quote</button>
+      <button class="button">Request changes</button>
+    </footer>
+  </div>
+</section>
+<section data-stage="app" data-example="Selectable" data-description="card--interactive adds hover lift and focus; card--selected (or aria-selected) marks the choice.">
+  <div class="grid" style="--col: 3; gap: var(--space-150)">
+    <div class="card card--interactive" tabindex="0">
+      <section class="card__body"><strong>Standard</strong><p>Ships in 5–7 days</p></section>
+    </div>
+    <div class="card card--interactive card--selected" tabindex="0" aria-selected="true">
+      <section class="card__body"><strong>Expedited</strong><p>Ships in 2 days</p></section>
+    </div>
+    <div class="card card--interactive" tabindex="0">
+      <section class="card__body"><strong>Will call</strong><p>Pick up at branch</p></section>
+    </div>
+  </div>
+</section>
+<section data-stage="app" data-example="Placeholder, inactive, plain">
+  <div class="grid" style="--col: 3; gap: var(--space-150)">
+    <div class="card card--placeholder">
+      <section class="card__body"><i class="fa-solid fa-file-circle-plus fa-2x"></i><span>No documents yet</span><button class="button button--sm">Upload</button></section>
+    </div>
+    <div class="card card--inactive">
+      <header class="card__header"><span class="card__title">Fall 2024 promotion</span></header>
+      <section class="card__body"><p>Ended Nov 30</p></section>
+    </div>
+    <div class="card card--plain">
+      <section class="card__body"><p>A plain card: no border or shadow, for nesting inside another surface.</p></section>
+    </div>
+  </div>
+</section>

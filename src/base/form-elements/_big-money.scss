@@ -1,0 +1,57 @@
+// Big money (large currency field, e.g. Quote Total)
+// Source: Configure.Client (canonical); SellerPortal.Python fix folded in 2026-12.
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<div class="form-group form-group--has-icon-start form-group--big-money">
+  <label for="quote-total" class="form-group__label">
+    <span class="form-group__label-text">Quote Total</span>
+    <span class="form-group__error-message">The total field is required</span>
+  </label>
+  <input type="text" id="quote-total" class="form-group__input" inputmode="decimal">
+  <span class="form-group__icon form-group__icon--start">$</span>
+</div>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.form-group--big-money .form-group__input {
+  width: 100%;
+  height: 100%;
+  padding-block-start: var(--space-200);
+  padding-inline-end: var(--space-200);
+  padding-block-end: var(--space-200);
+  padding-inline-start: 2ch;
+  // `place-items: center` removed: SellerPortal.Python, the later copy,
+  // resets it to `normal` in overrides.css.
+  font-family: var(--ff-title-alt);
+  font-style: italic;
+  font-size: var(--fs-600);
+  color: var(--color-text-900);
+}
+
+.form-group--big-money .form-group__icon {
+  aspect-ratio: auto;
+  align-self: center;
+  font-family: var(--ff-title-alt);
+  font-style: italic;
+  font-size: var(--fs-600);
+  color: var(--color-text-700);
+  position: relative;
+  inset-block-start: -1px;
+  inset-inline-start: 0.5ch;
+}
+
+.form-group--big-money::before {
+  content: "";
+  position: absolute;
+  inset: var(--space-150);
+  border-bottom: var(--border);
+  border-width: var(--button-border-width);
+  pointer-events: none;
+}

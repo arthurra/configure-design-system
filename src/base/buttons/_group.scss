@@ -1,0 +1,48 @@
+// Button group
+// Joined buttons that read as one segmented control.
+// Source: SellerPortal.Python overrides.css (2024-11), folded in 2026-12.
+// Atlas's spaced `.button-group` was a plain row; use `.flex` for that instead.
+@use "../../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<div class="button-group" role="group" aria-label="Price list view">
+  <button class="button" aria-pressed="true">Unit prices</button>
+  <button class="button" aria-pressed="false">Series prices</button>
+</div>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.button-group {
+  display: inline-flex;
+
+  & > * {
+    margin: 0 calc(var(--border-width) * -1);
+    border-radius: 0;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-pressed="true"] {
+      z-index: var(--z-base);
+    }
+  }
+
+  & > :first-child {
+    margin-inline-start: 0;
+    border-start-start-radius: calc(var(--button-height) / 2);
+    border-end-start-radius: calc(var(--button-height) / 2);
+  }
+
+  & > :last-child,
+  & > :last-child > .button {
+    margin-inline-end: 0;
+    border-start-end-radius: calc(var(--button-height) / 2);
+    border-end-end-radius: calc(var(--button-height) / 2);
+  }
+}

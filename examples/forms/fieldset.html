@@ -1,0 +1,46 @@
+<!--
+  @component Fieldset
+  @group forms
+  @source Atlas base/form/_fieldset.css, ported to Configure tokens (2026-12)
+  @summary Two or more form groups joined into one bordered control, such as a scope select in front of a search field. For separate fields under one label, use an input group.
+-->
+<section data-example="Search with scope" data-description="fieldset.fieldset > legend.fieldset__label + .fieldset__container. Only the outer corners are rounded; the shared edge is one border thick.">
+  <fieldset class="fieldset">
+    <legend class="fieldset__label">Search</legend>
+    <div class="fieldset__container">
+      <div class="form-group form-group--select">
+        <label for="fs-scope" class="u-sr-only">Search in</label>
+        <select id="fs-scope" name="scope" class="form-group__input">
+          <option>Products</option>
+          <option>Suppliers</option>
+          <option>Quotes</option>
+          <option>Purchase orders</option>
+        </select>
+      </div>
+      <div class="form-group form-group--has-icon-start flex-grow">
+        <label for="fs-term" class="u-sr-only">Search term</label>
+        <input type="search" id="fs-term" name="q" class="form-group__input" placeholder="Model number, product or brand">
+        <span class="form-group__icon form-group__icon--start"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+      </div>
+    </div>
+  </fieldset>
+</section>
+
+<section data-example="Value and unit">
+  <fieldset class="fieldset">
+    <legend class="fieldset__label">Lead Time</legend>
+    <div class="fieldset__container">
+      <div class="form-group form-group--sm">
+        <label for="fs-lead-value" class="u-sr-only">Lead time</label>
+        <input type="text" id="fs-lead-value" name="lead-time" class="form-group__input" value="6" inputmode="numeric">
+      </div>
+      <div class="form-group form-group--select">
+        <label for="fs-lead-unit" class="u-sr-only">Lead time unit</label>
+        <select id="fs-lead-unit" name="lead-time-unit" class="form-group__input">
+          <option>Days</option>
+          <option selected>Weeks</option>
+        </select>
+      </div>
+    </div>
+  </fieldset>
+</section>

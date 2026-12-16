@@ -1,0 +1,22 @@
+@use "../tokens/colors" as *;
+
+// u-color-text-025 is for icons and large text only (3:1). Small text that
+// should look muted uses u-color-text-050 (5.2:1). Decision 3B, 2026-12.
+@each $color, $shade in $colors {
+  @each $prop, $value in $shade {
+    .u-color-#{$color}-#{$prop}:not(a:hover, button:hover) {
+      color: var(--color-#{$color}-#{$prop}) !important;
+    }
+  }
+}
+
+.declined {
+  color: var(--color-danger-400);
+}
+
+.declined::before {
+  content: "\f00d";
+  font-family: var(--ff-icon);
+  font-weight: bold;
+  margin-inline-end: 0.5ch;
+}

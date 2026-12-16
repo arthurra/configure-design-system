@@ -1,0 +1,71 @@
+@use "../tokens/directions" as *;
+@use "../tokens/spacing" as *;
+@use "../tokens/mixins" as *;
+
+.u-absolute {
+  position: absolute !important;
+}
+
+@each $abbv, $directions in $directions-list {
+  @each $scale, $size in $space-scale {
+    .u-#{$abbv}-#{$scale} {
+      @each $direction in $directions {
+        #{$direction}: var(--space-#{$scale}) !important;
+      }
+    }
+  }
+}
+
+.u-float-right {
+  float: right;
+}
+
+.u-float-left {
+  float: left;
+}
+
+.u-clearfix::after {
+  content: "";
+  clear: both;
+  display: table;
+}
+
+.u-push-right {
+  margin-left: auto !important;
+}
+
+.u-push-left {
+  margin-right: auto !important;
+}
+
+.u-sticky-t {
+  @include mq(small) {
+    position: static;
+  }
+  position: sticky;
+  top: 3rem;
+  z-index: var(--z-control);
+}
+
+.u-sticky-b {
+  @include mq(small) {
+    position: static;
+  }
+  position: sticky;
+  bottom: 3rem;
+  z-index: var(--z-control);
+  background-color: #fff;
+}
+
+.scroll-target,
+.u-scroll-target {
+  scroll-margin-block: var(--space-500);
+}
+
+// Sticky at the top on every screen size (u-sticky-t turns off on small screens).
+// Source: Configure/Web utilities/_position.scss (2023), dropped later; restored 2026-12.
+.u-sticky {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-control);
+}

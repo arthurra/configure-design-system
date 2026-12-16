@@ -1,0 +1,14 @@
+.media-player {
+  display: grid;
+
+  &__video {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background-color: var(--color-gray-050);
+    border-radius: var(--border-radius-400);
+  }
+
+  &__caption {
+    margin-top: var(--space-025);
+  }
+}

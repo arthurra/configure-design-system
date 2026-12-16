@@ -1,0 +1,59 @@
+@use "../../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<button class="button button--secondary">Secondary Button Text</button>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+// Dark text, like primary: white on secondary-050 was 1.66:1 (1.13:1 on hover).
+// text-700 is 6.64:1 at rest and 9.78:1 on hover. Decision 2B, 2026-12.
+.button--secondary {
+  color: var(--color-text-700);
+  text-shadow: none;
+  background-color: var(--color-secondary-050);
+  border-color: var(--color-secondary-400);
+
+  &:hover {
+    @include glow-shadow(secondary);
+    color: var(--color-text-700);
+    text-shadow: none;
+    border-color: var(--color-secondary-400);
+    background-color: var(--color-secondary-025);
+  }
+
+  &:active {
+    @include glow-shadow();
+    background-color: #fff;
+  }
+
+  // Matches the primary CTA: dark fill, matching edge, white text, arrow chip.
+  // Decision 1K, 2026-12.
+  &.button--cta {
+    @include button-cta-arrow(var(--color-secondary-300));
+  }
+
+  &.button--cta:not(:focus-visible) {
+    color: #fff;
+    text-shadow: var(--text-shadow-400);
+    background-color: var(--color-secondary-700);
+    border-color: var(--color-secondary-700);
+
+    &:hover {
+      color: var(--color-text-700);
+      background-color: var(--color-secondary-025);
+      border-color: var(--color-secondary-400);
+      text-shadow: none;
+    }
+
+    &:active {
+      background-color: #fff;
+    }
+  }
+}

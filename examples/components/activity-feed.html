@@ -1,0 +1,173 @@
+<!--
+  @component Activity feed
+  @group components
+  @source Atlas · components/_activity-feed.css
+  @summary A reverse-chronological stream of what people did: quotes published, products added, orders approved. Celebration items mark milestones.
+-->
+<section data-stage="app" data-example="Default" data-description="The header sticks to the top of whatever scrolls the feed. Use small avatars so the name lines up with the picture.">
+  <div class="card" style="max-height: 30rem; overflow: auto">
+    <section class="activity-feed" aria-label="Project activity">
+      <header class="activity-feed__header">
+        <div class="form-group form-group--has-icon-start flex-grow">
+          <label for="activity-search" class="form-group__label u-sr-only">Search activity</label>
+          <input type="search" id="activity-search" class="form-group__input" placeholder="Search activity">
+          <span class="form-group__icon form-group__icon--start"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+        </div>
+        <div class="flex flex--nowrap" role="group" aria-label="Show">
+          <button class="button button--icon" aria-label="Quotes" aria-pressed="false"><i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i></button>
+          <button class="button button--icon" aria-label="Orders" aria-pressed="false"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i></button>
+          <button class="button button--icon" aria-label="My network" aria-pressed="false"><i class="fa-solid fa-users" aria-hidden="true"></i></button>
+        </div>
+      </header>
+
+      <ol class="activity-feed__list">
+        <li class="activity-feed__item">
+          <div class="activity-feed__intro">
+            <div class="avatar avatar--sm"><img src="https://placehold.co/96x96/fbebe4/b3401a?text=DO" alt=""></div>
+            <time class="activity-feed__time" datetime="2026-12-15T09:42-06:00">3 min</time>
+          </div>
+          <div class="activity-feed__content">
+            <div class="activity-feed__description">
+              <span class="activity-feed__title">
+                Dana Ortiz
+                <span class="activity-feed__subtitle">Midwest Mechanical Supply</span>
+              </span>
+              <span>Published quote Q-10482 for the Riverside Medical Center mechanical package: $27,440.00, valid until Jan 31.</span>
+            </div>
+            <div class="activity-feed__actions">
+              <button class="button button--icon" aria-label="View quote"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+              <button class="button button--icon" aria-label="Message Dana"><i class="fa-solid fa-comment" aria-hidden="true"></i></button>
+            </div>
+          </div>
+        </li>
+
+        <li class="activity-feed__item">
+          <div class="activity-feed__intro">
+            <div class="avatar avatar--sm"><img src="https://placehold.co/96x96/e4e9ed/082f56?text=ML" alt=""></div>
+            <time class="activity-feed__time" datetime="2026-12-15T09:10-06:00">35 min</time>
+          </div>
+          <div class="activity-feed__content">
+            <div class="activity-feed__description">
+              <span class="activity-feed__title">
+                Marcus Lee
+                <span class="activity-feed__subtitle">Lakeshore Builders</span>
+              </span>
+              <span>Added 6 products to the Level 2 HVAC package, including 4 VRF heat pumps (36k BTU) and 2 inline exhaust fans.</span>
+            </div>
+            <div class="activity-feed__actions">
+              <button class="button button--icon" aria-label="Open package"><i class="fa-solid fa-box-open" aria-hidden="true"></i></button>
+              <button class="button button--icon" aria-label="Add Marcus to your network"><i class="fa-solid fa-user-plus" aria-hidden="true"></i></button>
+            </div>
+          </div>
+        </li>
+
+        <li class="activity-feed__item activity-feed__item--celebration">
+          <div class="activity-feed__intro">
+            <div class="avatar avatar--sm avatar--flag"><i class="fa-solid fa-trophy" aria-hidden="true"></i></div>
+          </div>
+          <div class="activity-feed__content">
+            <div class="activity-feed__description">
+              <span class="activity-feed__title">Quote Q-10397 won</span>
+              <span>Lakeshore Builders awarded you the Riverside Medical Center plumbing package. Purchase order PO-2291 is on its way.</span>
+            </div>
+            <div class="activity-feed__actions">
+              <button class="button button--primary">View order</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="activity-feed__item">
+          <div class="activity-feed__intro">
+            <div class="avatar avatar--sm"><img src="https://placehold.co/96x96/d2ece3/1a6b4c?text=PS" alt=""></div>
+            <time class="activity-feed__time" datetime="2026-12-15T07:58-06:00">2 h</time>
+          </div>
+          <div class="activity-feed__content">
+            <div class="activity-feed__description">
+              <span class="activity-feed__title">
+                Priya Shah
+                <span class="activity-feed__subtitle">Riverside Health Facilities</span>
+              </span>
+              <span>Approved PO-2288 for 12 ductless wall cassettes from Northwind Electric Supply.</span>
+            </div>
+            <div class="activity-feed__actions">
+              <button class="button button--icon" aria-label="View purchase order"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+            </div>
+          </div>
+        </li>
+
+        <li class="activity-feed__item">
+          <div class="activity-feed__intro">
+            <div class="avatar avatar--sm"><img src="https://placehold.co/96x96/e1def3/4b3a99?text=TB" alt=""></div>
+            <time class="activity-feed__time" datetime="2026-12-14T16:20-06:00">Yesterday</time>
+          </div>
+          <div class="activity-feed__content">
+            <div class="activity-feed__description">
+              <span class="activity-feed__title">
+                Tom Becker
+                <span class="activity-feed__subtitle">Northwind Electric Supply</span>
+              </span>
+              <span>Requested pricing on the HVLS fan, 16 ft, for the Riverside Medical Center loading dock.</span>
+            </div>
+            <div class="activity-feed__actions">
+              <button class="button">Send pricing</button>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </div>
+</section>
+
+<section data-stage="app" data-example="Celebration" data-description="activity-feed__item--celebration highlights a milestone. Give neighboring celebrations different --activity-feed-offset values so their shimmer doesn't move in step. The shimmer stops under reduced motion; the tint stays.">
+  <div class="card">
+    <ol class="activity-feed__list">
+      <li class="activity-feed__item activity-feed__item--celebration" style="--activity-feed-offset: 0">
+        <div class="activity-feed__intro">
+          <div class="avatar avatar--sm avatar--flag">
+            <i class="fa-solid fa-user-group" aria-hidden="true"></i>
+            <span class="counter">12</span>
+          </div>
+        </div>
+        <div class="activity-feed__content">
+          <div class="activity-feed__description">
+            <span class="activity-feed__title">12 contractors viewed your storefront this week</span>
+            <span>Your VRF heat pump series appeared in 48 product searches.</span>
+          </div>
+          <div class="activity-feed__actions">
+            <button class="button button--primary">See who</button>
+          </div>
+        </div>
+      </li>
+      <li class="activity-feed__item activity-feed__item--celebration" style="--activity-feed-offset: 3">
+        <div class="activity-feed__intro">
+          <div class="avatar avatar--sm avatar--flag"><i class="fa-solid fa-handshake" aria-hidden="true"></i></div>
+        </div>
+        <div class="activity-feed__content">
+          <div class="activity-feed__description">
+            <span class="activity-feed__title">Northwind Electric Supply joined your supplier network</span>
+            <span>You can now request quotes from them on any package.</span>
+          </div>
+          <div class="activity-feed__actions">
+            <div class="avatar avatar--sm avatar--rect"><img src="https://placehold.co/192x96/ffffff/082f56?text=Northwind" alt="Northwind Electric Supply"></div>
+            <button class="button">Request a quote</button>
+          </div>
+        </div>
+      </li>
+      <li class="activity-feed__item">
+        <div class="activity-feed__intro">
+          <div class="avatar avatar--sm"><img src="https://placehold.co/96x96/fbebe4/b3401a?text=DO" alt=""></div>
+          <time class="activity-feed__time" datetime="2026-12-13T11:05-06:00">Dec 13</time>
+        </div>
+        <div class="activity-feed__content">
+          <div class="activity-feed__description">
+            <span class="activity-feed__title">
+              Dana Ortiz
+              <span class="activity-feed__subtitle">Midwest Mechanical Supply</span>
+            </span>
+            <span>Updated the lead time on 2 inline exhaust fans to 3 weeks.</span>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>

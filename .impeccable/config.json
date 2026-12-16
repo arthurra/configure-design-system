@@ -1,0 +1,80 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "examples/components/breadcrumb.html"
+        ],
+        "createdAt": "2026-12-15T15:27:28.480Z",
+        "reason": "Agent: the inverse-breadcrumb demo wrapper is padded with var(--space-100) = 1rem (16px); the detector does not resolve CSS custom properties"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "playground/decisions.html"
+        ],
+        "createdAt": "2026-12-15T16:17:40.044Z",
+        "reason": "Agent: decision-review page renders the current failing options (2A secondary button, 3A counter) on purpose; every ratio is measured live in-page; template markup is read by the detector as sitting on the navy body"
+      },
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "playground/decisions.html"
+        ],
+        "createdAt": "2026-12-15T16:17:40.076Z",
+        "reason": "Agent: <template> markup for phone frames and option demos is read as sitting on the navy body; it renders inside white cards and iframes"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "playground/decisions.html"
+        ],
+        "createdAt": "2026-12-15T16:17:40.108Z",
+        "reason": "Agent: options 5A/5B show the current all-caps tile because it is the subject of decision 5; option 5C removes it"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "playground/decisions.html"
+        ],
+        "createdAt": "2026-12-15T16:17:40.139Z",
+        "reason": "Agent: phone-frame templates wrap filter-layout, which supplies its own padding; verified visually in the rendered iframes"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "playground/decisions.html"
+        ],
+        "createdAt": "2026-12-15T16:17:40.171Z",
+        "reason": "Agent: bordered demo stages inside each decision card are specimen surfaces, the same pattern as the playground's example stages"
+      },
+      {
+        "rule": "repeated-container-text",
+        "value": "*",
+        "files": [
+          "playground/decisions.html"
+        ],
+        "createdAt": "2026-12-15T16:17:40.203Z",
+        "reason": "Agent: identical button labels and token names repeat across side-by-side options by design, so only the option differs"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "playground/decisions.html"
+        ],
+        "createdAt": "2026-12-15T16:17:40.234Z",
+        "reason": "Agent: glow comes from the system's canonical glow-shadow(danger) hover rules in dist/configure.css, not from this page"
+      }
+    ]
+  }
+}

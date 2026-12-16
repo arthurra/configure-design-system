@@ -1,0 +1,84 @@
+<!--
+  @component Radio
+  @group forms
+  @source Configure.Client base/form-elements/_radio.scss (canonical; checked badge fixed 2026-12) + Atlas base/form/_checkbox-radio.css (icon tiles)
+  @summary Pick-one choices shown as cards. The native radio is visually hidden; the label is the card, and the checked card turns green with a corner check.
+-->
+<section data-example="Radio cards" data-description="One form-group__radio-group per option: the radio, then its label.form-group__input. Lay out rich card content with utilities.">
+  <fieldset class="form-group form-group--radio">
+    <legend class="form-group__label">Select a Supplier</legend>
+    <div class="form-group__radio-group">
+      <input type="radio" name="rd-supplier" id="rd-supplier-1" class="form-group__radio" checked>
+      <label for="rd-supplier-1" class="form-group__input flex flex--column flex--gap-050 u-p-100">
+        <span class="u-text-bold">Northgate HVAC Supply</span>
+        <span class="flex flex--gap-050">
+          <span class="tag tag--success">Save 8%</span>
+          <span class="u-text-h6 u-color-text-050">was <s>$3,712.00</s></span>
+        </span>
+        <span class="u-text-h2">$3,412.00</span>
+        <span class="u-text-h6">Ships in 4 days</span>
+      </label>
+    </div>
+    <div class="form-group__radio-group">
+      <input type="radio" name="rd-supplier" id="rd-supplier-2" class="form-group__radio">
+      <label for="rd-supplier-2" class="form-group__input flex flex--column flex--gap-050 u-p-100">
+        <span class="u-text-bold">Summit Mechanical Supply</span>
+        <span class="u-text-h2">$3,498.00</span>
+        <span class="u-text-h6">Ships in 9 days</span>
+        <span class="form-group__input-footer u-text-center">View linecard</span>
+      </label>
+    </div>
+    <div class="form-group__radio-group">
+      <input type="radio" name="rd-supplier" id="rd-supplier-3" class="form-group__radio">
+      <label for="rd-supplier-3" class="form-group__input flex flex--column flex--gap-050 u-p-100">
+        <span class="u-text-bold">Lakeshore Distributors</span>
+        <span class="u-text-h6">Request a quote</span>
+      </label>
+    </div>
+  </fieldset>
+</section>
+
+<section data-example="Simple options">
+  <fieldset class="form-group form-group--radio">
+    <legend class="form-group__label">Freight Terms</legend>
+    <div class="form-group__radio-group">
+      <input type="radio" name="rd-freight" id="rd-freight-prepaid" class="form-group__radio" checked>
+      <label for="rd-freight-prepaid" class="form-group__input">Prepaid &amp; add to invoice</label>
+    </div>
+    <div class="form-group__radio-group">
+      <input type="radio" name="rd-freight" id="rd-freight-collect" class="form-group__radio">
+      <label for="rd-freight-collect" class="form-group__input">Collect (customer's carrier account)</label>
+    </div>
+    <div class="form-group__radio-group">
+      <input type="radio" name="rd-freight" id="rd-freight-pickup" class="form-group__radio" disabled>
+      <label for="rd-freight-pickup" class="form-group__input">Will call at branch – not offered for this order</label>
+    </div>
+  </fieldset>
+</section>
+
+<section data-example="Tiles" data-description="Add form-group--tiles for short choices with a large icon (Atlas form-group--icon-radio). Tiles share the row equally and wrap on narrow screens.">
+  <fieldset class="form-group form-group--radio form-group--tiles">
+    <legend class="form-group__label">Account Type</legend>
+    <div class="form-group__radio-group">
+      <input type="radio" name="rd-role" id="rd-role-contractor" class="form-group__radio" required checked>
+      <label for="rd-role-contractor" class="form-group__input">
+        <i class="fa-solid fa-helmet-safety form-group__tile-icon" aria-hidden="true"></i>
+        Contractor
+      </label>
+    </div>
+    <div class="form-group__radio-group">
+      <input type="radio" name="rd-role" id="rd-role-engineer" class="form-group__radio" required>
+      <label for="rd-role-engineer" class="form-group__input">
+        <i class="fa-solid fa-compass-drafting form-group__tile-icon" aria-hidden="true"></i>
+        Engineer
+      </label>
+    </div>
+    <div class="form-group__radio-group">
+      <input type="radio" name="rd-role" id="rd-role-supplier" class="form-group__radio" required>
+      <label for="rd-role-supplier" class="form-group__input">
+        <i class="fa-solid fa-truck form-group__tile-icon" aria-hidden="true"></i>
+        Supplier
+      </label>
+    </div>
+  </fieldset>
+</section>

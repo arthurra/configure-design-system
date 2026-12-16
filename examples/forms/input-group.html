@@ -1,0 +1,72 @@
+<!--
+  @component Input group
+  @group forms
+  @source Atlas base/form/_input-group.css, ported to Configure tokens (2026-12)
+  @summary One label over a row of related fields that keep their own borders, such as dimensions or city, state and ZIP. To join fields into one control, use a fieldset.
+-->
+<section data-example="Dimensions" data-description="fieldset.input-group > legend.input-group__label + .input-group__inputs. The legend takes form-group__label-text and form-group__description.">
+  <fieldset class="input-group">
+    <legend class="input-group__label">
+      <span class="form-group__label-text">Dimensions (in.)</span>
+      <span class="form-group__description">Outside dimensions of the unit, for freight quotes.</span>
+    </legend>
+    <div class="input-group__inputs">
+      <div class="form-group form-group--sm">
+        <label for="ig-width" class="form-group__label">
+          <span class="form-group__label-text">Width</span>
+        </label>
+        <input type="text" id="ig-width" name="width" class="form-group__input" value="35.5" inputmode="decimal">
+      </div>
+      <div class="form-group form-group--sm">
+        <label for="ig-height" class="form-group__label">
+          <span class="form-group__label-text">Height</span>
+        </label>
+        <input type="text" id="ig-height" name="height" class="form-group__input" value="41.25" inputmode="decimal">
+      </div>
+      <div class="form-group form-group--sm">
+        <label for="ig-depth" class="form-group__label">
+          <span class="form-group__label-text">Depth</span>
+        </label>
+        <input type="text" id="ig-depth" name="depth" class="form-group__input" value="35.5" inputmode="decimal">
+      </div>
+      <div class="form-group form-group--sm">
+        <label for="ig-weight" class="form-group__label">
+          <span class="form-group__label-text">Weight (lb)</span>
+        </label>
+        <input type="text" id="ig-weight" name="weight" class="form-group__input" value="212" inputmode="numeric">
+      </div>
+    </div>
+  </fieldset>
+</section>
+
+<section data-example="Address line">
+  <fieldset class="input-group">
+    <legend class="input-group__label">
+      <span class="form-group__label-text">Ship-To</span>
+    </legend>
+    <div class="input-group__inputs">
+      <div class="form-group">
+        <label for="ig-city" class="form-group__label">
+          <span class="form-group__label-text">City</span>
+        </label>
+        <input type="text" id="ig-city" name="city" class="form-group__input" value="Portland" autocomplete="address-level2">
+      </div>
+      <div class="form-group form-group--select">
+        <label for="ig-state" class="form-group__label">
+          <span class="form-group__label-text">State</span>
+        </label>
+        <select id="ig-state" name="state" class="form-group__input" autocomplete="address-level1">
+          <option>OR</option>
+          <option>WA</option>
+          <option>ID</option>
+        </select>
+      </div>
+      <div class="form-group form-group--sm">
+        <label for="ig-zip" class="form-group__label">
+          <span class="form-group__label-text">ZIP</span>
+        </label>
+        <input type="text" id="ig-zip" name="zip" class="form-group__input" value="97214" inputmode="numeric" autocomplete="postal-code">
+      </div>
+    </div>
+  </fieldset>
+</section>

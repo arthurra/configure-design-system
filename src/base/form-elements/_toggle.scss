@@ -1,0 +1,166 @@
+// Toggle switch, and toggle rows inside a form-group
+// Source: Configure.Client (canonical .toggle). Refinements from
+// SellerPortal.Python static/css/overrides.css (form-group--toggle,
+// form-group__toggle-label, thumb check icon), reconciled with Atlas
+// base/form/_toggle.css (2026-12).
+@use "../../tokens/mixins" as *;
+@use "../typography" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<label class="toggle">
+  <input type="checkbox" class="toggle__input" aria-label="Customer pays freight">
+  <span class="toggle__thumb"></span>
+</label>
+
+<fieldset class="form-group form-group--toggle">
+  <legend class="form-group__label">
+    <span class="form-group__label-text">Recipient List</span>
+  </legend>
+  <label for="recipient-1" class="form-group__input">
+    <span class="toggle">
+      <input type="checkbox" id="recipient-1" name="to" class="toggle__input" checked>
+      <span class="toggle__thumb"></span>
+    </span>
+    <span class="form-group__toggle-label">purchasing@ridgelinemech.com</span>
+  </label>
+</fieldset>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.toggle {
+  /* button */
+  position: relative;
+  appearance: none;
+  line-height: 1.5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-050);
+  min-height: var(--button-height);
+  aspect-ratio: 1.5 / 1;
+  padding: 0 var(--space-150);
+  color: var(--color-text-100);
+  background-color: var(--color-gray-010);
+  border: var(--button-border-width) var(--border-style) var(--border-color);
+  border-radius: calc(var(--button-height) / 2);
+  cursor: pointer;
+  transition: all var(--transition-duration) var(--transition-timing-function);
+}
+
+.toggle:hover {
+  border-color: var(--color-primary-100);
+}
+
+// Was :focus-within, which also lit up on mouse clicks.
+.toggle:has(.toggle__input:focus-visible) {
+  outline: none;
+  border-color: var(--color-primary-400);
+  box-shadow: 0 0 0 var(--space-025) var(--color-primary-050);
+}
+
+.toggle__input {
+  @include sr-only;
+}
+
+.toggle__thumb {
+  position: absolute;
+  left: 0;
+  right: auto;
+  margin: var(--space-025);
+  height: calc(100% - var(--space-050));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--color-gray-050);
+  border: var(--border);
+  transition: all var(--transition-duration) var(--transition-timing-function);
+}
+
+// SellerPortal.Python: a plain toggle shows a check when on, so "on" does not
+// rely on the green alone. The icon modifiers below show an icon either way.
+.toggle__thumb::after {
+  content: "\f00c";
+  font-family: var(--ff-icon);
+  font-weight: normal;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: all var(--transition-duration) var(--transition-timing-function);
+}
+
+.toggle__input:checked + .toggle__thumb {
+  // Travel = track width (1.5 × height) − thumb − margins = height / 2 (was 1.25rem).
+  translate: calc(var(--button-height) / 2) 0;
+  background-color: var(--color-success-050);
+  border-color: var(--color-success-400);
+  color: var(--color-success-700);
+}
+
+.toggle__input:checked + .toggle__thumb::after {
+  opacity: 1;
+}
+
+.toggle--visibility .toggle__thumb::after {
+  content: "\f070";
+  opacity: 1;
+}
+
+.toggle--visibility .toggle__input:checked + .toggle__thumb::after {
+  content: "\f06e";
+}
+
+.toggle--cart .toggle__thumb::after {
+  content: "\f05e";
+  opacity: 1;
+}
+
+.toggle--cart .toggle__input:checked + .toggle__thumb::after {
+  content: "\f07a";
+}
+
+/* ---------------------------------------- */
+/*            TOGGLE FORM GROUP             */
+/* ---------------------------------------- */
+// Source: SellerPortal.Python overrides.css, reconciled with Atlas
+// form-group--toggle. One bordered row per option: icon and text at the
+// start, the switch pushed to the end. The whole row is the label, so a click
+// anywhere flips the switch. Use a fieldset + legend for a list of toggles.
+// Atlas form-group__toggle-checkbox / form-group__toggle → .toggle__input /
+// .toggle + .toggle__thumb inside the row.
+
+.form-group--toggle {
+  display: block;
+  place-items: normal; // see choice-card in _radio.scss
+
+  .form-group__input {
+    @include body-text;
+    gap: var(--space-050);
+    align-items: center;
+    padding: var(--space-025) var(--space-050);
+    cursor: pointer;
+  }
+
+  .form-group__input + .form-group__input {
+    margin-top: var(--space-050);
+  }
+
+  .toggle {
+    order: 2;
+    margin-inline-start: auto;
+  }
+}
+
+.form-group__toggle-label {
+  order: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 500;
+}

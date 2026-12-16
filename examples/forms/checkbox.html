@@ -1,0 +1,131 @@
+<!--
+  @component Checkbox
+  @group forms
+  @source Atlas base/form/_checkbox-radio.css (form-group--checkbox, icon tiles, .checkbox), ported onto the canonical radio card (2026-12)
+  @summary Pick-many choices: checkbox cards for rich options, tiles for short icon choices, and a standalone box for table rows and single opt-ins.
+-->
+<section data-example="Checkbox cards" data-description="Same structure as radio cards, with form-group__checkbox-group and form-group__checkbox. They look and behave exactly like radio cards: a green check appears in the corner of each selected card. Say in the legend that more than one can be picked.">
+  <fieldset class="form-group form-group--checkbox">
+    <legend class="form-group__label">Add Products to Promotion (choose any)</legend>
+    <div class="form-group__checkbox-group">
+      <input type="checkbox" name="cb-products" id="cb-product-1" class="form-group__checkbox" checked>
+      <label for="cb-product-1" class="form-group__input flex flex--column flex--gap-025 u-p-100">
+        <span class="u-text-bold">3-Ton Condensing Unit, 16 SEER2</span>
+        <span class="u-text-h6">Model CU-36-16 · $3,412.00</span>
+      </label>
+    </div>
+    <div class="form-group__checkbox-group">
+      <input type="checkbox" name="cb-products" id="cb-product-2" class="form-group__checkbox">
+      <label for="cb-product-2" class="form-group__input flex flex--column flex--gap-025 u-p-100">
+        <span class="u-text-bold">Variable-Speed Air Handler, 3 Ton</span>
+        <span class="u-text-h6">Model AH-36-VS · $2,186.00</span>
+        <span class="form-group__input-footer u-text-center">View spec sheet</span>
+      </label>
+    </div>
+    <div class="form-group__checkbox-group">
+      <input type="checkbox" name="cb-products" id="cb-product-3" class="form-group__checkbox" disabled>
+      <label for="cb-product-3" class="form-group__input flex flex--column flex--gap-025 u-p-100">
+        <span class="u-text-bold">Line Set Kit, 3/8 × 3/4 in., 25 ft</span>
+        <span class="u-text-h6">Out of stock at this branch</span>
+      </label>
+    </div>
+  </fieldset>
+</section>
+
+<section data-example="Tiles" data-description="Add form-group--tiles for short choices with a large icon (Atlas form-group--icon-checkbox).">
+  <fieldset class="form-group form-group--checkbox form-group--tiles">
+    <legend class="form-group__label">Include with Quote</legend>
+    <div class="form-group__checkbox-group">
+      <input type="checkbox" name="cb-docs" id="cb-docs-spec" class="form-group__checkbox" checked>
+      <label for="cb-docs-spec" class="form-group__input">
+        <i class="fa-solid fa-file-lines form-group__tile-icon" aria-hidden="true"></i>
+        Spec Sheets
+      </label>
+    </div>
+    <div class="form-group__checkbox-group">
+      <input type="checkbox" name="cb-docs" id="cb-docs-warranty" class="form-group__checkbox" checked>
+      <label for="cb-docs-warranty" class="form-group__input">
+        <i class="fa-solid fa-shield-halved form-group__tile-icon" aria-hidden="true"></i>
+        Warranty
+      </label>
+    </div>
+    <div class="form-group__checkbox-group">
+      <input type="checkbox" name="cb-docs" id="cb-docs-install" class="form-group__checkbox">
+      <label for="cb-docs-install" class="form-group__input">
+        <i class="fa-solid fa-screwdriver-wrench form-group__tile-icon" aria-hidden="true"></i>
+        Install Guide
+      </label>
+    </div>
+    <div class="form-group__checkbox-group">
+      <input type="checkbox" name="cb-docs" id="cb-docs-cad" class="form-group__checkbox">
+      <label for="cb-docs-cad" class="form-group__input">
+        <i class="fa-solid fa-compass-drafting form-group__tile-icon" aria-hidden="true"></i>
+        CAD Drawings
+      </label>
+    </div>
+  </fieldset>
+</section>
+
+<section data-example="Standalone in a table" data-description="label.checkbox wraps the input and its box. With no visible text, give the input an aria-label. Set indeterminate from script when some rows are selected.">
+  <div class="table">
+    <table>
+      <thead>
+        <tr>
+          <th>
+            <label class="checkbox">
+              <input type="checkbox" class="checkbox__input" aria-label="Select all purchase orders">
+              <span class="checkbox__box"></span>
+            </label>
+          </th>
+          <th>PO</th>
+          <th>Supplier</th>
+          <th class="u-text-end">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <label class="checkbox">
+              <input type="checkbox" class="checkbox__input" aria-label="Select PO-10482" checked>
+              <span class="checkbox__box"></span>
+            </label>
+          </td>
+          <td>PO-10482</td>
+          <td>Northgate HVAC Supply</td>
+          <td class="u-text-end">$18,420.00</td>
+        </tr>
+        <tr>
+          <td>
+            <label class="checkbox">
+              <input type="checkbox" class="checkbox__input" aria-label="Select PO-10483">
+              <span class="checkbox__box"></span>
+            </label>
+          </td>
+          <td>PO-10483</td>
+          <td>Summit Mechanical Supply</td>
+          <td class="u-text-end">$2,186.00</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section data-example="Standalone with a label">
+  <div class="flex flex--column">
+    <label class="checkbox">
+      <input type="checkbox" class="checkbox__input" name="cb-copy" checked>
+      <span class="checkbox__box"></span>
+      <span class="checkbox__label">Email me a copy of this quote</span>
+    </label>
+    <label class="checkbox">
+      <input type="checkbox" class="checkbox__input" name="cb-substitutes">
+      <span class="checkbox__box"></span>
+      <span class="checkbox__label">Allow approved substitutes</span>
+    </label>
+    <label class="checkbox">
+      <input type="checkbox" class="checkbox__input" name="cb-tax-exempt" disabled>
+      <span class="checkbox__box"></span>
+      <span class="checkbox__label">Tax exempt (no certificate on file)</span>
+    </label>
+  </div>
+</section>

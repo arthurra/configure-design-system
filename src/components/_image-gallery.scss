@@ -1,0 +1,156 @@
+// Image gallery
+// Source: Atlas components/_image-gallery.css, ported to Configure tokens (2026-12).
+// The viewer is a media-carousel; this partial adds only the thumbnail strip
+// and the layout that pairs the two.
+@use "../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+Thumbnails are radio buttons (arrow keys move between them, no script needed
+to track the selection) or, when script drives the viewer, buttons marked
+aria-current="true".
+
+<div class="image-gallery">
+    <ul class="image-gallery__thumbnails" aria-label="Product images">
+        <li>
+            <input type="radio" class="image-gallery__radio" name="gallery-1" id="gallery-1-front" checked>
+            <label for="gallery-1-front" class="image-gallery__thumbnail">
+                <img src="" alt="Front view">
+            </label>
+        </li>
+        ...
+    </ul>
+
+    <div class="media-carousel image-gallery__viewer">
+        <figure class="media-carousel__media-container">
+            <img src="" alt="Front view">
+        </figure>
+        <button class="media-carousel__button media-carousel__button--prev" aria-label="Previous image">...</button>
+        <button class="media-carousel__button media-carousel__button--next" aria-label="Next image">...</button>
+    </div>
+</div>
+*/
+
+/* ---------------------------------------- */
+/*                VARIABLES                 */
+/* ---------------------------------------- */
+
+.image-gallery {
+  --image-gallery-thumbnail-size: var(--space-500);
+}
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.image-gallery {
+  display: grid;
+  grid-template-columns:
+    calc(var(--image-gallery-thumbnail-size) + var(--space-050) * 2)
+    minmax(0, 1fr);
+  grid-template-areas: "thumbnails viewer";
+  gap: var(--space-100);
+
+  @include mq(medium) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "viewer"
+      "thumbnails";
+  }
+
+  &__thumbnails {
+    grid-area: thumbnails;
+    position: relative;
+    display: grid;
+    grid-auto-flow: row;
+    align-content: start;
+    gap: var(--space-050);
+    margin: 0;
+    padding: var(--space-050);
+    list-style: none;
+    border-block: var(--border);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: y mandatory;
+    scroll-padding: var(--space-050);
+    // The viewer sets the row height; the strip fills it and scrolls.
+    contain: size;
+
+    @include mq(medium) {
+      grid-auto-flow: column;
+      grid-auto-columns: var(--image-gallery-thumbnail-size);
+      justify-content: start;
+      border-block: none;
+      border-inline: var(--border);
+      scroll-snap-type: x mandatory;
+      contain: none;
+    }
+  }
+
+  &__radio {
+    @include sr-only;
+  }
+
+  &__thumbnail {
+    @include focus;
+    display: block;
+    width: var(--image-gallery-thumbnail-size);
+    aspect-ratio: 1;
+    padding: var(--space-050);
+    background-color: #fff;
+    border: var(--button-border-width) var(--border-style) var(--border-color);
+    border-radius: var(--border-radius-700);
+    box-shadow: var(--elevation-100);
+    scroll-snap-align: start;
+    cursor: pointer;
+    transition: all var(--transition-duration) var(--transition-timing-function);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    &:hover {
+      border-color: var(--color-primary-100);
+    }
+
+    &[aria-current]:not([aria-current="false"]),
+    .image-gallery__radio:checked + & {
+      border-color: var(--color-primary-400);
+      box-shadow: var(--elevation-400);
+    }
+
+    .image-gallery__radio:focus-visible + & {
+      outline: none;
+      border-color: var(--color-primary-400);
+      box-shadow: var(--box-shadow-100),
+        0 0 0 var(--space-025) var(--color-primary-050),
+        inset 0 0 0 var(--button-border-width) #fff;
+    }
+  }
+
+  // Product shots come in every shape. Letterbox them inside the carousel
+  // frame instead of letting a tall image stretch it. Size containment stops
+  // the photo from sizing the frame; the intrinsic width keeps the gallery
+  // from collapsing when it sits in a shrink-to-fit parent (a flex row).
+  &__viewer {
+    grid-area: viewer;
+
+    .media-carousel__media-container {
+      contain: size;
+      contain-intrinsic-inline-size: 28rem;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      padding: var(--space-100);
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+    }
+  }
+}

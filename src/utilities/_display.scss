@@ -1,0 +1,40 @@
+@use "../tokens/mixins" as *;
+
+.u-hidden {
+  display: none !important;
+}
+
+.u-block {
+  display: block !important;
+}
+
+.u-inline {
+  display: inline-block !important;
+}
+
+.u-flex {
+  display: flex !important;
+}
+
+// Source: SellerPortal.Python, 2024-11.
+.u-flex-inline {
+  display: inline-flex !important;
+}
+
+.u-sr-only {
+  @include sr-only();
+}
+
+.u-show-mobile {
+  display: none !important;
+
+  @include mq(small) {
+    display: inherit !important;
+  }
+}
+
+.u-hide-mobile {
+  @include mq(small) {
+    display: none !important;
+  }
+}

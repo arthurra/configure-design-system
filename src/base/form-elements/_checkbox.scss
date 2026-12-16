@@ -1,0 +1,200 @@
+// Checkbox
+// Source: Atlas base/form/_checkbox-radio.css (form-group--checkbox,
+// form-group--icon-checkbox / --icon-radio, .checkbox), ported to Configure
+// tokens (2026-12). Cards share the canonical radio card styles (choice-card).
+@use "../../tokens/mixins" as *;
+@use "../typography" as *;
+@use "radio" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+Checkbox cards: same structure as form-group--radio.
+
+<fieldset class="form-group form-group--checkbox">
+  <legend class="form-group__label">Select Products</legend>
+  <div class="form-group__checkbox-group">
+    <input type="checkbox" name="products" id="product-1" class="form-group__checkbox">
+    <label for="product-1" class="form-group__input">Carrier 24ACC636 Condenser</label>
+  </div>
+</fieldset>
+
+Tiles: add form-group--tiles to a radio or checkbox group.
+
+<fieldset class="form-group form-group--checkbox form-group--tiles">
+  <legend class="form-group__label">Include with Quote</legend>
+  <div class="form-group__checkbox-group">
+    <input type="checkbox" name="docs" id="docs-spec" class="form-group__checkbox">
+    <label for="docs-spec" class="form-group__input">
+      <i class="fa-regular fa-file-lines form-group__tile-icon" aria-hidden="true"></i>
+      Spec Sheets
+    </label>
+  </div>
+</fieldset>
+
+Standalone checkbox (table rows, single opt-ins).
+
+<label class="checkbox">
+  <input type="checkbox" class="checkbox__input">
+  <span class="checkbox__box"></span>
+  <span class="checkbox__label">Email me a copy</span>
+</label>
+*/
+
+/* ---------------------------------------- */
+/*                  CARDS                   */
+/* ---------------------------------------- */
+// Exactly like radio cards: nothing in the corner until checked, then the
+// green check badge. Atlas drew its checkbox and radio tiles with one rule.
+
+.form-group--checkbox {
+  @include choice-card(checkbox);
+}
+
+.form-group__checkbox-group + .form-group__checkbox-group {
+  margin-top: var(--space-100);
+}
+
+/* ---------------------------------------- */
+/*                  TILES                   */
+/* ---------------------------------------- */
+// Atlas form-group--icon-radio / --icon-checkbox. Equal-width cards with a
+// large icon over the label, for short choices such as account type.
+// select-tile (product pickers) and toggle-tag (filter chips) stay separate:
+// they are not native form controls.
+
+.form-group--tiles:is(.form-group--radio, .form-group--checkbox) {
+  display: grid;
+  grid-template-areas: none;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--space-900)), 1fr)
+  );
+  grid-auto-flow: row;
+  place-items: stretch;
+  gap: var(--space-100);
+
+  > .form-group__label {
+    grid-column: 1 / -1;
+  }
+
+  .form-group__radio-group + .form-group__radio-group,
+  .form-group__checkbox-group + .form-group__checkbox-group {
+    margin-top: 0;
+  }
+
+  .form-group__input {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-050);
+    height: 100%;
+    padding: var(--space-150) var(--space-100);
+    text-align: center;
+  }
+}
+
+.form-group__tile-icon {
+  font-size: var(--fs-600);
+  line-height: 1;
+  color: var(--color-text-025);
+  transition: color var(--transition-duration)
+    var(--transition-timing-function);
+
+  :is(.form-group__radio, .form-group__checkbox):checked + .form-group__input & {
+    color: var(--color-success-400);
+  }
+}
+
+/* ---------------------------------------- */
+/*                STANDALONE                */
+/* ---------------------------------------- */
+// Atlas .checkbox ("lonely checkbox"), rebuilt as BEM. Use it for row
+// selection in tables and single opt-ins. Give a box without a visible label
+// an aria-label. Set indeterminate from script for "some rows selected".
+
+.checkbox {
+  --checkbox-size: var(--space-150);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-050);
+  vertical-align: middle;
+  cursor: pointer;
+
+  &__input {
+    @include sr-only;
+  }
+
+  &__box {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--checkbox-size);
+    aspect-ratio: 1;
+    color: #fff;
+    background-color: var(--color-gray-010);
+    border: var(--input-border-width) var(--border-style) var(--color-gray-300);
+    border-radius: var(--border-radius-400);
+    transition: all var(--transition-duration) var(--transition-timing-function);
+
+    &::after {
+      content: "\f00c";
+      font-family: var(--ff-icon);
+      font-size: var(--fs-200);
+      font-weight: 900;
+      line-height: 1;
+      opacity: 0;
+      scale: 0.5;
+      transition: inherit;
+    }
+  }
+
+  &__label {
+    @include body-text;
+  }
+
+  &:hover &__box {
+    border-color: var(--color-success-400);
+  }
+
+  &__input:checked + &__box,
+  &__input:indeterminate + &__box {
+    background-color: var(--color-success-400);
+    border-color: var(--color-success-400);
+
+    &::after {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  &__input:indeterminate + &__box::after {
+    content: "\f068";
+  }
+
+  &__input:focus-visible + &__box {
+    border-color: var(--color-primary-400);
+    box-shadow: 0 0 0 var(--space-025) var(--color-primary-050);
+  }
+
+  &__input:disabled + &__box {
+    background-color: var(--color-gray-025);
+    border-color: var(--color-gray-050);
+  }
+
+  &__input:disabled:is(:checked, :indeterminate) + &__box {
+    background-color: var(--color-gray-100);
+    border-color: var(--color-gray-100);
+  }
+}
+
+.checkbox:has(.checkbox__input:disabled) {
+  color: var(--color-text-050);
+  cursor: not-allowed;
+
+  .checkbox__label {
+    color: inherit;
+  }
+}

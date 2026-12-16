@@ -1,0 +1,44 @@
+@use "../../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<button class="button button--success">success Button Text</button>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.button--success {
+  color: var(--color-text-700);
+  background-color: var(--color-success-050);
+  border-color: var(--color-success-400);
+  text-shadow: none;
+
+  &:hover {
+    @include glow-shadow(success);
+    color: var(--color-text-700);
+    background-color: var(--color-success-025);
+    border-color: var(--color-success-400);
+  }
+
+  &:active {
+    @include glow-shadow();
+    background-color: #fff;
+  }
+
+  &.button--cta:not(:focus-visible) {
+    @include glow-shadow(success);
+    color: var(--color-text-700);
+    background-color: var(--color-success-025);
+    border-color: var(--color-success-400);
+
+    &:active {
+      @include glow-shadow();
+      background-color: #fff;
+    }
+  }
+}

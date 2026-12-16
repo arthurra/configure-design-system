@@ -1,0 +1,62 @@
+// Entrance animations
+// Source: Atlas tokens/_animation.css (fade-in-slide-up, fade-in-scale-up),
+// ported to Configure tokens (2026-12).
+//
+// One-shot animations for content that arrives after the page: cards in a
+// results grid, a confirmation, an empty state. They animate the individual
+// `translate` and `scale` properties and end on the element's own values,
+// so they don't undo a transform or hover offset the element already has.
+//
+// A utility replaces any animation the element already has, so don't add
+// one to components that animate themselves (.alert, chat messages).
+//
+// To stagger a list, give each item an animation-delay; the item stays
+// hidden until its delay runs out. The reduced-motion reset in base/_reset
+// shortens the animations to an instant.
+@use "../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<figure class="product-tile u-fade-in-slide-up">…</figure>
+<span class="counter u-fade-in-scale-up">3</span>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+// Rises a short way into place. The default for content that appears.
+.u-fade-in-slide-up {
+  animation: fade-in-slide-up calc(var(--transition-duration) * 2)
+    var(--ease-cubic) backwards;
+}
+
+// Grows from half size. For small things that should catch the eye:
+// a new count, a badge, a success icon.
+.u-fade-in-scale-up {
+  animation: fade-in-scale-up calc(var(--transition-duration) * 2)
+    var(--ease-cubic) backwards;
+}
+
+/* ---------------------------------------- */
+/*                KEYFRAMES                 */
+/* ---------------------------------------- */
+
+// Only the start state is set; each animation ends on the element's own
+// opacity, translate and scale.
+@keyframes fade-in-slide-up {
+  from {
+    opacity: 0;
+    translate: 0 var(--space-050);
+  }
+}
+
+@keyframes fade-in-scale-up {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}

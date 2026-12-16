@@ -1,0 +1,21 @@
+@use "../tokens/mixins" as *;
+
+.container {
+  @include container;
+
+  &--reading-width {
+    max-width: 42rem;
+  }
+
+  &:not(.container--reading-width) {
+    @include mq(medium) {
+      padding-top: var(--space-300);
+    }
+  }
+
+  .static-layout & {
+    display: grid;
+    flex-wrap: nowrap;
+    overflow: auto;
+  }
+}

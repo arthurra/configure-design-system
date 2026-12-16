@@ -1,0 +1,109 @@
+// Master list
+// Source: Atlas components/_master-list.css (paired with layout/_campaign.css), ported to Configure tokens (2026-12).
+@use "../tokens/mixins" as *;
+@use "../base/typography" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+The left-hand list of a list/detail screen. Each row is a button (or a link)
+that loads its record into the detail pane. Mark the open row with
+aria-current="true" (aria-current="page" on links). Inside a role="listbox"
+or role="tablist", use aria-selected="true" instead.
+
+<ul class="master-list" aria-label="Quotes">
+    <li class="master-list__item">
+        <button class="master-list__button" aria-current="true">
+            <span class="counter">4</span>
+            Riverside Medical Center
+            <span class="master-list__meta">Dec 12</span>
+        </button>
+    </li>
+    <li class="master-list__item">
+        <button class="master-list__button">...</button>
+    </li>
+</ul>
+*/
+
+/* ---------------------------------------- */
+/*                VARIABLES                 */
+/* ---------------------------------------- */
+
+.master-list {
+  // The list scrolls on its own so the detail pane stays in view.
+  // Set to `none` to let it grow with its content.
+  --master-list-max-height: 41rem;
+}
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.master-list {
+  display: flex;
+  flex-direction: column;
+  max-height: var(--master-list-max-height);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+
+  &__item:not(:last-child) {
+    border-bottom: var(--border);
+  }
+
+  &__button {
+    @include body-text;
+    @include focus;
+    position: relative;
+    appearance: none;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--space-100);
+    width: 100%;
+    padding: var(--space-100);
+    text-align: start;
+    text-decoration: none;
+    background-color: transparent;
+    border: var(--button-border-width) var(--border-style) transparent;
+    border-radius: 0;
+    cursor: pointer;
+    transition: all var(--transition-duration) var(--transition-timing-function);
+
+    &:hover {
+      color: var(--color-secondary-500);
+      background-color: var(--color-secondary-025);
+    }
+
+    // Lift the focus ring above the neighboring rows.
+    &:focus-visible {
+      z-index: var(--z-base);
+    }
+
+    &[aria-current]:not([aria-current="false"]),
+    &[aria-selected="true"] {
+      color: #fff;
+      background-color: var(--color-secondary-500);
+
+      .counter {
+        color: var(--color-secondary-500);
+        background-color: #fff;
+        border-color: #fff;
+      }
+
+      .master-list__meta {
+        color: var(--color-secondary-025);
+      }
+    }
+  }
+
+  &__meta {
+    @include small-text;
+    margin-inline-start: auto;
+    color: var(--color-text-050);
+    white-space: nowrap;
+  }
+}

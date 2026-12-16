@@ -1,0 +1,167 @@
+// Comparison table
+// Source: Atlas components/_comparison-table.css, ported to Configure tokens (2026-12).
+// A modifier of the canonical .table (base/_table): it reuses the frame, cell
+// padding and row dividers, then turns the table into a side-by-side matrix.
+@use "../tokens/mixins" as *;
+@use "../base/typography" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<div class="table comparison-table">
+    <table>
+        <thead>
+            <tr>
+                <td></td>
+                <th scope="col" class="comparison-table__column-header">
+                    <span class="tag tag--primary comparison-table__flag">Assembly</span>
+                    ...product image, name, details
+                </th>
+                ...one column header per compared item
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="comparison-table__features-header">Features</td>
+                <td>...summary, such as unit price</td>
+                ...
+            </tr>
+            <tr>
+                <th scope="row">
+                    Voltage
+                    <span class="comparison-table__requirement">Required: 277V</span>
+                </th>
+                <td>277V</td>
+                <td class="comparison-table__cell--mismatch">
+                    120V <span class="u-sr-only">(doesn't match the requirement)</span>
+                </td>
+                ...
+            </tr>
+        </tbody>
+    </table>
+</div>
+*/
+
+/* ---------------------------------------- */
+/*                VARIABLES                 */
+/* ---------------------------------------- */
+
+.comparison-table {
+  --comparison-table-column-width: 12rem;
+}
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.comparison-table {
+  // Wide comparisons scroll inside the frame; the first column stays put.
+  overflow-x: auto;
+
+  :is(th, td) {
+    text-align: center;
+  }
+
+  // Column dividers. The first column draws its own edge (below) so the
+  // line travels with it when it sticks.
+  :is(th, td):nth-child(n + 3) {
+    border-left: var(--border);
+  }
+
+  thead :is(th, td) {
+    border-bottom: var(--border);
+  }
+
+  // Row labels stay in view while the compared columns scroll past.
+  :is(th, td):first-child {
+    position: sticky;
+    left: 0;
+    z-index: var(--z-base);
+    text-align: start;
+    background-color: #fff;
+    box-shadow: inset calc(var(--border-width) * -1) 0 0 var(--border-color);
+  }
+
+  th[scope="row"] {
+    white-space: normal;
+    background-color: var(--color-gray-025);
+  }
+
+  // Elements repeat the block name so they outrank .table's
+  // `.table th` / `.table :is(th, td)` defaults.
+  .comparison-table__column-header {
+    @include body-text;
+    // Keeps the flag's stacking inside the cell, under the sticky first column.
+    isolation: isolate;
+    min-width: var(--comparison-table-column-width);
+    text-align: start;
+    vertical-align: top;
+    white-space: normal;
+    background-color: #fff;
+  }
+
+  .comparison-table__flag {
+    position: absolute;
+    top: var(--space-100);
+    left: var(--space-100);
+    z-index: var(--z-raised);
+  }
+
+  .comparison-table__features-header {
+    @include h5;
+    vertical-align: bottom;
+  }
+
+  .comparison-table__requirement {
+    @include body-text;
+    display: block;
+    color: var(--color-text-050);
+  }
+
+  .comparison-table__cell--mismatch {
+    color: var(--color-danger-700);
+    background-color: var(--color-danger-025);
+
+    &::after {
+      content: "\f071";
+      margin-inline-start: 0.5ch;
+      font-family: var(--ff-icon);
+      font-weight: 900;
+      color: var(--color-danger-400);
+    }
+  }
+
+  // Keep the matrix on small screens instead of .table's stacked cards:
+  // a comparison only works when the columns sit side by side.
+  @include mq(small) {
+    border: var(--border);
+    box-shadow: var(--elevation-100);
+
+    th {
+      display: table-cell;
+    }
+
+    tbody tr {
+      display: table-row;
+      margin: 0;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    tr:not(:last-of-type) :is(th, td) {
+      border-bottom: var(--border);
+    }
+
+    td:not(.u-mobile-full-width) {
+      display: table-cell;
+      padding: var(--space-100);
+
+      &::before {
+        content: none;
+      }
+    }
+  }
+}

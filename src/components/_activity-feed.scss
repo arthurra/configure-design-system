@@ -1,0 +1,204 @@
+// Activity feed
+// Source: Atlas components/_activity-feed.css, ported to Configure tokens (2026-12).
+@use "../tokens/mixins" as *;
+@use "../base/typography" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<section class="activity-feed" aria-label="Activity">
+    <header class="activity-feed__header">
+        ...search and filter controls
+    </header>
+    <ol class="activity-feed__list">
+        <li class="activity-feed__item">
+            <div class="activity-feed__intro">
+                <div class="avatar avatar--sm"><img src="" alt=""></div>
+                <time class="activity-feed__time" datetime="2026-12-15T09:42">3m</time>
+            </div>
+            <div class="activity-feed__content">
+                <div class="activity-feed__description">
+                    <span class="activity-feed__title">
+                        Dana Ortiz
+                        <span class="activity-feed__subtitle">Midwest Mechanical Supply</span>
+                    </span>
+                    <span>Published quote Q-10482 for the Riverside Medical Center package</span>
+                </div>
+                <div class="activity-feed__actions">
+                    <button class="button button--icon" aria-label="View quote">...</button>
+                </div>
+            </div>
+        </li>
+        <li class="activity-feed__item activity-feed__item--celebration" style="--activity-feed-offset: 2">
+            ...
+        </li>
+    </ol>
+</section>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.activity-feed {
+  display: flex;
+  flex-direction: column;
+
+  &__header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--space-250);
+    padding: var(--space-100);
+    background-color: #fff;
+    border-bottom: var(--border);
+
+    @include mq(medium) {
+      align-items: end;
+      gap: var(--space-100);
+      padding: var(--space-100) var(--space-150);
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: start;
+    gap: var(--space-100);
+    padding: var(--space-100);
+
+    &:not(:last-child) {
+      border-bottom: var(--border);
+    }
+
+    @include mq(medium) {
+      padding: var(--space-100) var(--space-150);
+    }
+  }
+
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-050);
+  }
+
+  &__time {
+    @include small-text;
+    color: var(--color-text-050);
+    white-space: nowrap;
+  }
+
+  &__content {
+    flex-grow: 1;
+    align-self: center;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--space-100);
+    min-width: 0;
+
+    @include mq(medium) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  &__description {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-025);
+    color: var(--color-text-700);
+  }
+
+  &__title {
+    @include h4;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-100);
+
+    @include mq(medium) {
+      flex-direction: column;
+    }
+  }
+
+  &__subtitle {
+    @include body-text;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--space-100);
+
+    .button {
+      white-space: nowrap;
+    }
+
+    @include mq(medium) {
+      flex-wrap: wrap;
+    }
+  }
+}
+
+/* ---------------------------------------- */
+/*                MODIFIERS                 */
+/* ---------------------------------------- */
+
+// A milestone worth noticing (first order, a supplier joins, a quote is won).
+// The shimmer is decoration only: under reduced motion it stops, and the tinted
+// background still sets the item apart. Stagger several celebrations with
+// style="--activity-feed-offset: n"; each step starts the shimmer ¾s further in.
+.activity-feed__item--celebration {
+  --activity-feed-offset: 0;
+  margin-block: var(--space-100);
+  background-image: linear-gradient(
+    -45deg,
+    var(--color-yellow-050),
+    var(--color-yellow-050),
+    var(--color-gray-025),
+    var(--color-yellow-050),
+    var(--color-yellow-050)
+  );
+  background-size: 200% 100%;
+  border-radius: var(--border-radius-700);
+  // ≈5s cycle, as in Atlas.
+  animation: activity-feed-shimmer calc(var(--transition-duration) * 33) linear
+    infinite;
+  animation-delay: calc(
+    var(--activity-feed-offset) * var(--transition-duration) * -5
+  );
+
+  &:not(:last-child) {
+    border-bottom: none;
+  }
+
+  & + .activity-feed__item:not(.activity-feed__item--celebration) {
+    border-top: var(--border);
+  }
+}
+
+@keyframes activity-feed-shimmer {
+  from {
+    background-position-x: 0%;
+  }
+  to {
+    background-position-x: -200%;
+  }
+}

@@ -1,0 +1,167 @@
+@use "breakpoints" as *;
+
+// Media query
+@mixin mq($key) {
+  $size: map-get($breakpoints, $key);
+
+  @media only screen and (max-width: $size) {
+    @content;
+  }
+}
+
+// Container
+@mixin container {
+  width: 100%;
+  max-width: 81rem;
+  margin: 0 auto;
+  padding: var(--space-300);
+  flex-wrap: nowrap;
+
+  @include mq(medium) {
+    padding: var(--space-100);
+  }
+}
+
+// Anti-Container
+@mixin anti-container {
+  width: calc(100% + calc(var(--space-300) * 2));
+  margin: calc(var(--space-300) * -1);
+  padding: var(--space-300);
+
+  @include mq(medium) {
+    width: calc(100% + calc(var(--space-100) * 2));
+    margin: calc(var(--space-100) * -1);
+    padding: var(--space-100);
+  }
+}
+
+// Flex
+@mixin flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-150);
+}
+
+// Grid
+@mixin grid {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+}
+
+// Screen reader only
+@mixin sr-only {
+  border: 0 !important;
+  clip: rect(1px, 1px, 1px, 1px) !important;
+  -webkit-clip-path: inset(50%) !important;
+  clip-path: inset(50%) !important;
+  height: 1px !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  position: absolute !important;
+  width: 1px !important;
+  white-space: nowrap !important;
+}
+
+// Image src fallback
+@mixin img-fallback($icon: false) {
+  &::after {
+    @if $icon {
+      content: $icon;
+      font-family: var(--ff-icon);
+      justify-content: center;
+      color: var(--color-info-100);
+    } @else {
+      content: attr(alt);
+      font-family: var(--ff-mono);
+      padding-left: 50%;
+      text-indent: -0.5ch;
+      letter-spacing: 3rem;
+      color: var(--color-info-400);
+    }
+    display: flex;
+    align-items: center;
+    position: absolute;
+    inset: 0;
+    font-size: 150%;
+    font-weight: normal;
+    text-transform: capitalize;
+    background-color: var(--color-info-025);
+    white-space: pre;
+    overflow: hidden;
+    border-radius: var(--border-radius-700);
+  }
+}
+
+// Gradient glow effect
+@mixin glow-shadow($color: false) {
+  @if $color {
+    @if $color == transparent {
+      box-shadow: inset 0 0 var(--space-250) calc(var(--space-150) * -1) #fff,
+        inset 0 -2px 1px hsla(0, 0%, 100%, 0.5),
+        inset 0 -2px 2px hsla(0, 0%, 100%, 0.5),
+        inset 0 calc(var(--border-width) * 2) 2px hsla(0, 0%, 100%, 0.5),
+        var(--elevation-400), var(--elevation-100), var(--elevation-100);
+    } @else {
+      box-shadow: inset
+          0
+          0
+          var(--space-250)
+          calc(var(--space-150) * -1)
+          var(--color-#{$color}-100),
+        inset 0 calc(var(--border-width) * -2) 1px var(--color-#{$color}-100),
+        inset 0 calc(var(--border-width) * -2) 2px var(--color-#{$color}-100),
+        inset 0 calc(var(--border-width) * 2) 1px hsla(0, 0%, 100%, 0.75),
+        var(--elevation-400), var(--elevation-100), var(--elevation-100);
+    }
+  } @else {
+    box-shadow: inset
+        0
+        0
+        var(--space-250)
+        calc(var(--space-150) * -1)
+        transparent,
+      inset 0 calc(var(--border-width) * -2) 1px transparent,
+      inset 0 calc(var(--border-width) * -2) 2px transparent,
+      inset 0 calc(var(--border-width) * 2) 1px transparent, 0 0 0 transparent,
+      0 0 0 transparent, 0 0 0 transparent;
+  }
+}
+
+// Focus state styles
+@mixin focus {
+  &:focus-visible {
+    outline: none;
+    border-color: var(--color-primary-400);
+    box-shadow: var(--box-shadow-100),
+      0 0 0 var(--space-025) var(--color-primary-050),
+      inset 0 0 0 var(--button-border-width) #fff;
+  }
+}
+
+// Call-to-action arrow chip. Decision 1K, 2026-12.
+// A white arrow on a bright chip at the end of a CTA. The arrow is an icon, so
+// it needs 3:1 against the chip (primary-400 3.09:1, secondary-300 3.79:1). It
+// stays the same on hover. Disabled and icon-only CTAs don't get one.
+@mixin button-cta-arrow($chip) {
+  &:not(.button--icon, .disabled, [disabled]) {
+    gap: var(--space-100);
+    padding-inline-end: var(--space-025);
+
+    &::after {
+      content: "\f061"; // arrow-right (FA Free + Pro)
+      content: "\f061" / "";
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: calc(var(--button-height) - var(--space-050) - var(--button-border-width) * 2);
+      aspect-ratio: 1;
+      font: 900 var(--fs-200) / 1 var(--ff-icon);
+      color: #fff;
+      text-shadow: none;
+      background-color: $chip;
+      border-radius: 50%;
+    }
+  }
+}

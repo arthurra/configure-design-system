@@ -1,0 +1,69 @@
+<!--
+  @component Popover
+  @group components
+  @source Atlas · components/_popover.css + Configure Approvals · components/_popover.css
+  @summary Panel with an optional title, anchored to a trigger. Opens on hover and focus, or on click when built on details. Use a tooltip for one-line hints.
+-->
+<section data-example="Default" data-description="Opens on hover and keyboard focus. The trigger's aria-describedby points at the panel, so screen readers read the panel as the button's description.">
+  <div class="popover">
+    <button type="button" class="button button--sm" aria-describedby="popover-lead-time">
+      <i class="fa-solid fa-truck" aria-hidden="true"></i>
+      Ships in 6–8 weeks
+    </button>
+    <div class="popover__panel" id="popover-lead-time">
+      <span class="popover__title">Lead time</span>
+      <p>Ships 6–8 weeks after the purchase order is approved. Quick-ship finishes leave the warehouse in 5 business days.</p>
+    </div>
+  </div>
+</section>
+
+<section data-example="Without a title" data-description="The title is optional. Leave it out when the trigger already says what the panel is about.">
+  <p>
+    Model #:
+    <span class="popover">
+      <button type="button" class="button button--sm" aria-describedby="popover-model-number">
+        <i class="fa-solid fa-barcode" aria-hidden="true"></i>
+        GSX130301
+      </button>
+      <span class="popover__panel" id="popover-model-number">
+        2.5 Ton 13 SEER Air Conditioner Condenser. The model number updates as you configure the product.
+      </span>
+    </span>
+  </p>
+</section>
+
+<section data-example="Right aligned" data-description="popover--right starts the panel at the trigger's left edge, so it opens to the right. Use it for triggers near the left edge of a card, such as the overflow avatar in a team list.">
+  <div class="flex flex--block-center flex--gap-050">
+    <div class="popover popover--right">
+      <button type="button" class="avatar avatar--sm avatar--button" aria-describedby="popover-team">+3</button>
+      <div class="popover__panel" id="popover-team">
+        <span class="popover__title">Also on this quote</span>
+        <ul class="flex flex--column flex--gap-050">
+          <li>Maya Ortiz, Purchasing</li>
+          <li>Dev Raman, Project Manager</li>
+          <li>Carla Benson, Mechanical Engineer</li>
+        </ul>
+      </div>
+    </div>
+    <span>Shared with 3 more people</span>
+  </div>
+</section>
+
+<section data-example="Click to open" data-description="Build the block on a details element with the trigger as its summary. The panel stays open until the trigger is clicked again. Use this whenever the panel holds links or buttons.">
+  <details class="popover">
+    <summary class="button button--sm">
+      <i class="fa-solid fa-check-to-slot" aria-hidden="true"></i>
+      Votes
+      <span class="counter">3</span>
+    </summary>
+    <div class="popover__panel">
+      <span class="popover__title">Votes for Option 2</span>
+      <ul class="flex flex--column flex--gap-050">
+        <li>Maya Ortiz</li>
+        <li>Dev Raman</li>
+        <li>Carla Benson</li>
+      </ul>
+      <a href="/quotes/Q-10482#discussion">Open the discussion</a>
+    </div>
+  </details>
+</section>

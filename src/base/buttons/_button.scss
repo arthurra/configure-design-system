@@ -1,0 +1,127 @@
+@use "../form-elements/form-group" as *;
+@use "../../components/tooltip" as *;
+@use "../../tokens/mixins" as *;
+@use "../typography" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<button class="button">Button Text</button>
+*/
+
+/* ---------------------------------------- */
+/*                VARIABLES                 */
+/* ---------------------------------------- */
+
+:root {
+  --button-height: var(--input-height);
+  --button-border-width: calc(var(--border-width) * 2);
+}
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.button {
+  @include focus;
+  @include glow-shadow();
+  position: relative;
+  appearance: none;
+  line-height: 1.5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-050);
+  min-height: var(--button-height);
+  padding: 0 var(--space-150);
+  color: var(--color-text-100);
+  background-color: var(--color-gray-025);
+  border: var(--button-border-width) var(--border-style) var(--color-gray-100);
+  border-radius: calc(var(--button-height) / 2);
+  cursor: pointer;
+  transition: all var(--transition-duration) var(--transition-timing-function);
+
+  &:not(.button--icon) {
+    @include h6;
+  }
+
+  &:hover {
+    @include glow-shadow(primary);
+
+    color: var(--color-text-700);
+    background-color: var(--color-primary-025);
+    border-color: var(--color-primary-400);
+    translate: 0 calc(var(--button-border-width) * -1);
+  }
+
+  &:active {
+    @include glow-shadow();
+    border-top-width: var(--button-border-width);
+    background-color: #fff;
+    translate: 0 var(--button-border-width);
+  }
+
+  &.disabled,
+  &[disabled] {
+    @include tooltip;
+
+    border-color: var(--border-color) !important;
+    background: var(--color-gray-010) !important;
+    box-shadow: none !important;
+    color: var(--color-text-025) !important;
+    text-shadow: none !important;
+    cursor: not-allowed !important;
+
+    &:hover {
+      box-shadow: none;
+      text-shadow: none;
+    }
+
+    &:active {
+      translate: 0;
+    }
+
+    &[data-disabled-message]::before {
+      content: attr(data-disabled-message);
+    }
+
+    @include mq(small) {
+      &::before,
+      &::after {
+        opacity: 1;
+        transform: translate(-50%, -100%);
+      }
+    }
+  }
+
+  &__counter {
+    display: flex;
+    place-items: center;
+    place-content: center;
+    gap: var(--space-025);
+    height: var(--space-150);
+    min-width: var(--space-150);
+    margin-inline-end: calc(var(--space-100) * -1);
+    padding: 0 var(--space-050);
+    color: #fff;
+    background-color: var(--color-text-050); // text-025 was 3.96:1. Decision 3B.
+    border-radius: var(--space-150);
+  }
+}
+
+/* ---------------------------------------- */
+/*             PRESSED / ACTIVE             */
+/* ---------------------------------------- */
+// Toggle buttons and the selected member of a button group.
+// Source: Atlas base/_button.css (button--active, button--pressed), ported 2026-12.
+
+.button[aria-pressed="true"],
+.button--active {
+  color: var(--color-text-700);
+  background-color: var(--color-primary-050);
+  border-color: var(--color-primary-400);
+  box-shadow: var(--inset-shadow-100);
+  translate: 0;
+}

@@ -1,0 +1,52 @@
+// Input group
+// Source: Atlas base/form/_input-group.css, ported to Configure tokens
+// (2026-12). One label over a row of related form groups that keep their own
+// borders, such as width × height × depth or city / state / ZIP. To join the
+// fields into one bordered control, use .fieldset.
+@use "../../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<fieldset class="input-group">
+  <legend class="input-group__label">
+    <span class="form-group__label-text">Dimensions (in.)</span>
+    <span class="form-group__description">Outside dimensions of the unit.</span>
+  </legend>
+  <div class="input-group__inputs">
+    <div class="form-group form-group--sm">
+      <label for="dim-w" class="form-group__label">
+        <span class="form-group__label-text">W</span>
+      </label>
+      <input type="text" id="dim-w" class="form-group__input" inputmode="decimal">
+    </div>
+    …
+  </div>
+</fieldset>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.input-group {
+  min-inline-size: 0;
+
+  // A legend sits outside the fieldset's layout box, so space it with margin.
+  &__label {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-025);
+    margin-bottom: var(--space-050);
+    padding: 0;
+  }
+
+  &__inputs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--space-050) var(--space-100);
+  }
+}

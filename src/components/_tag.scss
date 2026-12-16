@@ -1,0 +1,221 @@
+@use "../base/typography" as *;
+@use "../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<span class="tag tag--primary">Tag</span>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.tag-container {
+  @include flex();
+  gap: var(--space-050) var(--space-050);
+  margin: 0;
+  padding: 0;
+}
+
+@mixin tag {
+  @include h6;
+  font-size: var(--fs-100);
+  justify-self: start;
+  display: inline-flex;
+  min-height: var(--space-150);
+  padding: var(--space-025) var(--space-050);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-050);
+  // text-050 (5.2:1) instead of text-025 (4.0:1) for AA contrast. Source: SellerPortal.Python, 2024-11.
+  color: var(--color-text-050);
+  background-color: var(--color-gray-025);
+  border: var(--border);
+  border-radius: var(--border-radius-400);
+  text-indent: 0;
+  cursor: default;
+  transition: all var(--transition-duration) var(--transition-timing-function);
+}
+
+.tag {
+  @include tag();
+}
+
+.tag--truncate {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &:hover {
+    -webkit-line-clamp: none;
+  }
+}
+
+.tag__close {
+  padding: var(--space-025);
+  color: currentColor;
+  line-height: 1;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  opacity: 0.6666;
+  transition: all var(--transition-duration) var(--transition-timing-function);
+}
+
+.tag__close:hover {
+  cursor: pointer;
+  opacity: 1;
+}
+
+.tag--sm {
+  min-height: 1.5rem;
+  line-height: 1;
+}
+
+.tag--primary {
+  color: var(--color-primary-500);
+  border-color: var(--color-primary-100);
+  background-color: var(--color-primary-025);
+}
+
+.tag--secondary {
+  color: var(--color-secondary-500);
+  border-color: var(--color-secondary-100);
+  background-color: var(--color-secondary-025);
+}
+
+.tag--info,
+.tag[data-status="Request"] {
+  color: var(--color-info-500);
+  border-color: var(--color-info-100);
+  background-color: var(--color-info-025);
+}
+
+.tag--dark,
+.tag[data-status="Draft"] {
+  color: #fff;
+  border-color: var(--color-gray-700);
+  background-color: var(--color-gray-700);
+}
+
+.tag--success,
+.tag[data-status="Purchased"] {
+  color: var(--color-success-500);
+  border-color: var(--color-success-100);
+  background-color: var(--color-success-025);
+}
+
+.tag--warning,
+.tag[data-status="Quote"] {
+  color: var(--color-warning-700);
+  border-color: var(--color-warning-100);
+  background-color: var(--color-warning-025);
+}
+
+.tag--danger,
+.tag--error {
+  color: var(--color-danger-500);
+  border-color: var(--color-danger-100);
+  background-color: var(--color-danger-025);
+}
+
+.tag[data-status="Purchase Order"],
+.tag[data-status="Purchase_Order"] {
+  color: var(--color-purple-700);
+  border-color: var(--color-purple-100);
+  background-color: var(--color-purple-025);
+}
+
+// Archived reads as neutral, not an error. Source: SellerPortal.Python, 2024-11.
+.tag[data-status="Archived"] {
+  color: var(--color-text-050);
+  border-color: var(--color-gray-050);
+  background-color: var(--color-gray-025);
+}
+
+// Tag button
+
+.tag--button:hover,
+.tag--button:focus-visible {
+  color: var(--color-text-700);
+  border-color: var(--color-primary-400);
+  background-color: var(--color-primary-025);
+  cursor: pointer;
+}
+
+.tag--button:focus-visible {
+  outline: none;
+  box-shadow: var(--box-shadow-100),
+    0 0 0 var(--space-025) var(--color-primary-050),
+    inset 0 0 0 var(--border-width) #fff;
+}
+
+/* ---------------------------------------- */
+/*           ADDITIONAL VARIANTS            */
+/* ---------------------------------------- */
+// Source: Atlas components/_tag.css (tag--white, tag--purple, tag--segmented)
+// and SellerPortal.Python (tag--light), ported 2026-12.
+
+.tag--light {
+  background-color: #fff;
+}
+
+.tag--purple {
+  color: var(--color-purple-600);
+  border-color: var(--color-purple-100);
+  background-color: var(--color-purple-025);
+}
+
+// Segmented tag: one chip, several labelled parts (e.g. "3 approved | 1 rejected").
+.tag--segmented {
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--color-text-700);
+  background-color: #fff;
+}
+
+.tag__segment {
+  flex-grow: 1;
+  padding: var(--space-025) var(--space-050);
+  text-align: center;
+
+  & + & {
+    border-inline-start: var(--border);
+  }
+
+  &--primary {
+    color: var(--color-primary-700);
+    background-color: var(--color-primary-025);
+  }
+
+  &--secondary {
+    color: #fff;
+    background-color: var(--color-secondary-500);
+  }
+
+  &--success {
+    color: var(--color-success-500);
+    background-color: var(--color-success-025);
+  }
+
+  &--warning {
+    color: var(--color-warning-700);
+    background-color: var(--color-warning-025);
+  }
+
+  &--danger {
+    color: var(--color-danger-500);
+    background-color: var(--color-danger-025);
+  }
+
+  &--info {
+    color: var(--color-info-500);
+    background-color: var(--color-info-025);
+  }
+}

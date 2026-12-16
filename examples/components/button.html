@@ -1,0 +1,60 @@
+<!--
+  @component Button
+  @group components
+  @source Configure.Client base/buttons (canonical) + Atlas (outline, pressed, block) + SellerPortal.Python (button group)
+  @summary Pill-shaped actions with a soft glow on hover. Color carries intent; CTA marks the single most important action on a screen.
+-->
+<section data-example="Intents" data-description="Default, primary, secondary, success, info and danger.">
+  <div class="flex">
+    <button class="button">Cancel</button>
+    <button class="button button--primary">Request quote</button>
+    <button class="button button--secondary">Share price list</button>
+    <button class="button button--success">Approve order</button>
+    <button class="button button--info">View submittal</button>
+    <button class="button button--danger">Delete draft</button>
+  </div>
+</section>
+<section data-example="Call to action" data-description="One per screen. Dark fill, white text and an arrow chip at rest; light on hover. Primary and secondary CTAs are matched in darkness, so only their hue differs. Disabled and icon-only CTAs have no arrow.">
+  <div class="flex">
+    <button class="button button--primary button--cta">Place order</button>
+    <button class="button button--secondary button--cta">Start a project</button>
+  </div>
+</section>
+<section data-example="Outline" data-description="White fill that keeps the intent's border, for secondary actions next to a filled one.">
+  <div class="flex">
+    <button class="button button--primary button--outline">Save as draft</button>
+    <button class="button button--secondary button--outline">Export PDF</button>
+  </div>
+</section>
+<section data-example="Sizes and width">
+  <div class="flex flex--block-center">
+    <button class="button button--sm">Small</button>
+    <button class="button">Default</button>
+  </div>
+  <div class="u-mt-100" style="max-width: 20rem">
+    <button class="button button--primary button--block">Full-width (button--block)</button>
+  </div>
+</section>
+<section data-example="Icon buttons">
+  <div class="flex">
+    <button class="button button--icon" aria-label="Add product"><i class="fa-solid fa-plus"></i></button>
+    <button class="button button--icon" aria-label="Edit"><i class="fa-solid fa-pen"></i></button>
+    <button class="button">
+      <i class="fa-solid fa-cart-shopping"></i> Cart
+      <span class="button__counter">3</span>
+    </button>
+  </div>
+</section>
+<section data-example="Toggle and group" data-description="aria-pressed marks the active option. Groups join buttons into one segmented control.">
+  <div class="flex flex--block-center">
+    <button class="button" aria-pressed="true"><i class="fa-solid fa-eye"></i> Visible to buyers</button>
+    <div class="button-group" role="group" aria-label="Price list view">
+      <button class="button" aria-pressed="true">Unit prices</button>
+      <button class="button" aria-pressed="false">Series prices</button>
+      <button class="button" aria-pressed="false">Packages</button>
+    </div>
+  </div>
+</section>
+<section data-example="Disabled" data-description="Explain why with data-disabled-message; it shows as a tooltip.">
+  <button class="button button--primary" disabled data-disabled-message="Add a product to request a quote">Request quote</button>
+</section>

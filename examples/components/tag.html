@@ -1,0 +1,44 @@
+<!--
+  @component Tag
+  @group components
+  @source Configure.Client components/_tag.scss (canonical) + Atlas (purple, segmented) + SellerPortal.Python (light, status colors)
+  @summary Compact labels for status, category and counts. Status tags can be driven by data-status so markup stays declarative.
+-->
+<section data-example="Intents">
+  <ul class="tag-container">
+    <li class="tag">Default</li>
+    <li class="tag tag--primary">Featured</li>
+    <li class="tag tag--secondary">Distributor</li>
+    <li class="tag tag--success">In stock</li>
+    <li class="tag tag--warning">Lead time 6 wks</li>
+    <li class="tag tag--danger">Discontinued</li>
+    <li class="tag tag--info">New</li>
+    <li class="tag tag--purple">Promotion</li>
+    <li class="tag tag--dark">Internal</li>
+    <li class="tag tag--light">On white</li>
+  </ul>
+</section>
+<section data-example="Status (data-status)" data-description="Order and quote lifecycle states.">
+  <ul class="tag-container">
+    <li class="tag" data-status="Draft">Draft</li>
+    <li class="tag" data-status="Request">Request</li>
+    <li class="tag" data-status="Quote">Quote</li>
+    <li class="tag" data-status="Purchase Order">Purchase order</li>
+    <li class="tag" data-status="Purchased">Purchased</li>
+    <li class="tag" data-status="Archived">Archived</li>
+  </ul>
+</section>
+<section data-example="Segmented" data-description="One chip with several labelled parts.">
+  <span class="tag tag--segmented">
+    <span class="tag__segment tag__segment--secondary">Q-10482</span>
+    <span class="tag__segment tag__segment--success">12 approved</span>
+    <span class="tag__segment tag__segment--danger">2 rejected</span>
+  </span>
+</section>
+<section data-example="Removable and small">
+  <ul class="tag-container">
+    <li class="tag tag--primary">Heat pumps <button class="tag__close" aria-label="Remove filter Heat pumps"><i class="fa-solid fa-xmark"></i></button></li>
+    <li class="tag tag--sm">Small</li>
+    <li><button class="tag tag--button">Clickable tag</button></li>
+  </ul>
+</section>

@@ -1,0 +1,110 @@
+<!--
+  @component Master list
+  @group components
+  @source Atlas · components/_master-list.css (with layout/_campaign.css)
+  @summary The selectable list on the left of a list/detail screen. The open record is marked with aria-current; the list scrolls on its own so the detail pane stays in view.
+-->
+<section data-stage="app" data-example="Default" data-description="Rows are buttons. The open row carries aria-current=&quot;true&quot;; counters and dates invert to stay readable on it.">
+  <div class="card" style="max-width: 24rem">
+    <header class="card__header"><h3 class="card__title">Quotes</h3></header>
+    <ul class="master-list" aria-label="Quotes">
+      <li class="master-list__item">
+        <button class="master-list__button" aria-current="true">
+          <span class="counter">4</span>
+          Riverside Medical Center
+          <span class="master-list__meta">Dec 12</span>
+        </button>
+      </li>
+      <li class="master-list__item">
+        <button class="master-list__button">
+          <span class="counter">2</span>
+          Lakeshore Middle School
+          <span class="master-list__meta">Dec 9</span>
+        </button>
+      </li>
+      <li class="master-list__item">
+        <button class="master-list__button">
+          <span class="counter">7</span>
+          Timber Rattlers Stadium lighting
+          <span class="master-list__meta">Nov 30</span>
+        </button>
+      </li>
+      <li class="master-list__item">
+        <button class="master-list__button">
+          <span class="counter">1</span>
+          Fox Valley Distribution Center
+          <span class="master-list__meta">Nov 22</span>
+        </button>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section data-stage="app" data-example="Links" data-description="When each record has its own URL, use links with aria-current=&quot;page&quot; on the open one.">
+  <div class="card" style="max-width: 24rem">
+    <header class="card__header"><h3 class="card__title">Suppliers</h3></header>
+    <ul class="master-list" aria-label="Suppliers">
+      <li class="master-list__item">
+        <a class="master-list__button" href="#midwest">Midwest Mechanical Supply <span class="master-list__meta">14 quotes</span></a>
+      </li>
+      <li class="master-list__item">
+        <a class="master-list__button" href="#northwind" aria-current="page">Northwind Electric Supply <span class="master-list__meta">6 quotes</span></a>
+      </li>
+      <li class="master-list__item">
+        <a class="master-list__button" href="#lakeshore">Lakeshore HVAC Distributors <span class="master-list__meta">3 quotes</span></a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section data-stage="app" data-example="Listbox" data-description="If the list is a role=&quot;listbox&quot; (you supply the arrow-key handling), mark the choice with aria-selected=&quot;true&quot;.">
+  <div class="card" style="max-width: 24rem">
+    <header class="card__header"><h3 class="card__title" id="package-list-label">Packages</h3></header>
+    <ul class="master-list" role="listbox" aria-labelledby="package-list-label">
+      <li class="master-list__item" role="presentation">
+        <div class="master-list__button" role="option" aria-selected="false" tabindex="-1">Mechanical <span class="master-list__meta">18 products</span></div>
+      </li>
+      <li class="master-list__item" role="presentation">
+        <div class="master-list__button" role="option" aria-selected="true" tabindex="0">Plumbing <span class="master-list__meta">9 products</span></div>
+      </li>
+      <li class="master-list__item" role="presentation">
+        <div class="master-list__button" role="option" aria-selected="false" tabindex="-1">Electrical <span class="master-list__meta">24 products</span></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section data-stage="app" data-example="List/detail screen" data-description="Pair it with a detail pane: the list column is about a quarter of the width and sticks while the detail scrolls. Cap the list's height with --master-list-max-height (set it to none to turn off its own scrolling).">
+  <div class="grid grid--mobile-column" style="grid-template-columns: 1fr 3fr; gap: var(--space-250); align-items: start">
+    <aside class="card" style="position: sticky; top: 0">
+      <header class="card__header"><h3 class="card__title">Purchase orders</h3></header>
+      <ul class="master-list" aria-label="Purchase orders" style="--master-list-max-height: 16rem">
+        <li class="master-list__item"><button class="master-list__button" aria-current="true">PO-2291 <span class="master-list__meta">Dec 15</span></button></li>
+        <li class="master-list__item"><button class="master-list__button">PO-2290 <span class="master-list__meta">Dec 14</span></button></li>
+        <li class="master-list__item"><button class="master-list__button">PO-2288 <span class="master-list__meta">Dec 12</span></button></li>
+        <li class="master-list__item"><button class="master-list__button">PO-2285 <span class="master-list__meta">Dec 9</span></button></li>
+        <li class="master-list__item"><button class="master-list__button">PO-2281 <span class="master-list__meta">Dec 3</span></button></li>
+        <li class="master-list__item"><button class="master-list__button">PO-2276 <span class="master-list__meta">Nov 28</span></button></li>
+        <li class="master-list__item"><button class="master-list__button">PO-2270 <span class="master-list__meta">Nov 21</span></button></li>
+      </ul>
+    </aside>
+    <section class="card">
+      <header class="card__header"><h3 class="card__title">PO-2291 · Midwest Mechanical Supply</h3></header>
+      <div class="card__body">
+        <div class="table">
+          <table>
+            <thead><tr><th>Product</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead>
+            <tbody>
+              <tr><td aria-label="Product">VRF heat pump, 36k BTU</td><td aria-label="Qty">4</td><td aria-label="Unit">$4,120.00</td><td aria-label="Total">$16,480.00</td></tr>
+              <tr><td aria-label="Product">Ductless wall cassette</td><td aria-label="Qty">12</td><td aria-label="Unit">$860.00</td><td aria-label="Total">$10,320.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <footer class="card__footer">
+        <button class="button button--primary">Approve</button>
+        <button class="button">Request changes</button>
+      </footer>
+    </section>
+  </div>
+</section>

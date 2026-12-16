@@ -1,0 +1,34 @@
+@use "../../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<div class="form-group form-group--textarea">
+    <label for="textarea-id" class="form-group__label">
+      <span class="form-group__label-text"> Textarea Form Group</span>
+      <span class="form-group__description">Form group description and help text</span>
+      <span class="form-group__error-message">
+        This field is required
+      </span>
+    </label>
+    <textarea name="textarea-name" id="textarea-id" class="form-group__input" placeholder="Example text...">
+    </textarea>
+</div>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.form-group--textarea {
+  width: 100%;
+
+  .form-group__input {
+    width: 100%;
+    min-height: calc(var(--space-600) + var(--space-050));
+    padding: var(--space-025) var(--space-050);
+    line-height: 1.4;
+  }
+}

@@ -1,0 +1,12 @@
+// Stacking scale. Values preserve what the components already used;
+// names describe intent so new components pick a layer instead of a number.
+$z-layers: (
+  below: -1,
+  base: 1,
+  raised: 2,
+  control: 10,
+  dropdown: 15,
+  sticky: 100,
+  overlay: 1000,
+  tooltip: 1100,
+);

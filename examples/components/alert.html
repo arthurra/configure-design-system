@@ -1,0 +1,17 @@
+<!--
+  @component Alert
+  @group components
+  @source Configure.Client components/_alert.scss (canonical) + Atlas (primary, warning) — success added for parity
+  @summary Inline, animated messages about the state of a page or task.
+-->
+<section data-example="Intents">
+  <div class="flex flex--column">
+    <div class="alert"><i class="alert__icon fa-solid fa-circle-info"></i><p class="alert__text">Prices shown exclude freight.</p></div>
+    <div class="alert alert--primary"><i class="alert__icon fa-solid fa-star"></i><p class="alert__text">This supplier has an active promotion.</p></div>
+    <div class="alert alert--info"><i class="alert__icon fa-solid fa-circle-info"></i><p class="alert__text">Your quote was shared with 2 contacts.</p></div>
+    <div class="alert alert--success"><i class="alert__icon fa-solid fa-circle-check"></i><p class="alert__text">Purchase order PO-2291 was sent.</p></div>
+    <div class="alert alert--warning"><i class="alert__icon fa-solid fa-triangle-exclamation"></i><p class="alert__text">2 products have lead times over 6 weeks.</p></div>
+    <div class="alert alert--danger"><i class="alert__icon fa-solid fa-circle-exclamation"></i><p class="alert__text">The price list could not be imported.</p></div>
+    <div class="alert alert--dashed"><p class="alert__text">Drop files here, or browse.</p></div>
+  </div>
+</section>

@@ -1,0 +1,45 @@
+<!--
+  @component Textarea
+  @group forms
+  @source Configure.Client base/form-elements/_textarea.scss (canonical)
+  @summary A multi-line field that fills the width of its container.
+-->
+<section data-example="Default">
+  <div class="form-group form-group--textarea">
+    <label for="ta-instructions" class="form-group__label">
+      <span class="form-group__label-text">Special Instructions</span>
+      <span class="form-group__description">Visible to the supplier on the purchase order.</span>
+      <span class="form-group__error-message">Add delivery instructions</span>
+    </label>
+    <textarea id="ta-instructions" name="special-instructions" class="form-group__input" placeholder="Delivery window, dock access, site contact…"></textarea>
+  </div>
+</section>
+
+<section data-example="Invalid">
+  <div class="form-group form-group--textarea invalid">
+    <label for="ta-reason" class="form-group__label">
+      <span class="form-group__label-text">Reason for Rejecting Quote</span>
+      <span class="form-group__error-message">Tell the supplier why</span>
+    </label>
+    <textarea id="ta-reason" name="reject-reason" class="form-group__input" required aria-invalid="true"></textarea>
+  </div>
+</section>
+
+<section data-example="With a state" data-description="The form-group states work on textareas too.">
+  <div class="form-group form-group--textarea form-group--warning">
+    <label for="ta-customer-notes" class="form-group__label">
+      <span class="form-group__label-text">Notes to Customer</span>
+      <span class="form-group__description">Printed on the quote the customer receives.</span>
+    </label>
+    <textarea id="ta-customer-notes" name="customer-notes" class="form-group__input">Pricing holds for 30 days. Freight to the Riverside Medical Center site is quoted separately.</textarea>
+  </div>
+</section>
+
+<section data-example="Disabled">
+  <div class="form-group form-group--textarea form-group--is-disabled" data-disabled-message="Locked after the PO was sent">
+    <label for="ta-po-notes" class="form-group__label">
+      <span class="form-group__label-text">PO Notes</span>
+    </label>
+    <textarea id="ta-po-notes" name="po-notes" class="form-group__input" disabled>Deliver to Dock B, 7 am–2 pm. Call Marco Reyes on arrival.</textarea>
+  </div>
+</section>

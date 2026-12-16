@@ -1,0 +1,48 @@
+@use "../../components/tooltip" as *;
+@use "../../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<button class="button button--icon" aria-label="Add">
+    <i class="far fa-plus"></i>
+</button>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.button--icon {
+  @include tooltip;
+
+  width: var(--button-height);
+  min-width: var(--button-height);
+  padding: 0;
+
+  &.button--danger:hover {
+    &:not(:active) {
+      @include glow-shadow(danger);
+      color: var(--color-danger-700);
+      background-color: var(--color-danger-025);
+      border-color: var(--color-danger-400);
+    }
+
+    &:active {
+      border-color: var(--color-danger-400);
+    }
+  }
+
+  .button__counter {
+    position: absolute;
+    right: 0;
+    bottom: calc(var(--space-025) * -1);
+    margin-inline-end: calc(var(--space-050) * -1);
+  }
+}
+
+.button--icon-label-bottom {
+  @include tooltip-bottom;
+}

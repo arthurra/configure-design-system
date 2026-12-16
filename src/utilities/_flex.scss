@@ -1,0 +1,126 @@
+@use "../tokens/mixins" as *;
+@use "../tokens/spacing" as *;
+
+/* ---------------------------------------- */
+/*                CONTAINER                 */
+/* ---------------------------------------- */
+
+.flex {
+  @include flex;
+  align-items: center;
+}
+
+.flex--nowrap {
+  flex-wrap: nowrap;
+}
+
+.flex--column {
+  flex-direction: column;
+  place-items: start;
+}
+
+.flex--column-reverse {
+  flex-direction: column-reverse;
+  place-items: start;
+}
+
+.flex--stretch {
+  place-content: stretch;
+  place-items: stretch;
+}
+
+.flex--stretch > * {
+  flex-grow: 1;
+}
+
+.flex--center {
+  place-items: center;
+  place-content: center;
+}
+
+.flex--block-start {
+  align-items: start;
+}
+
+.flex--block-center {
+  align-items: center;
+}
+
+.flex--block-end {
+  align-items: end;
+}
+
+.flex--baseline {
+  place-items: baseline;
+  place-content: baseline;
+}
+
+.flex--inline-start {
+  justify-content: start;
+}
+
+.flex--inline-center {
+  align-items: center;
+}
+
+.flex--inline-between {
+  justify-content: space-between;
+}
+
+.flex--inline-end {
+  justify-content: end;
+}
+
+@each $scale, $size in $space-scale {
+  .flex--gap-#{$scale} {
+    gap: var(--space-#{$scale}) !important;
+  }
+}
+
+.flex--gap-0 {
+  gap: 0;
+}
+
+.flex--mobile-column {
+  @include mq(small) {
+    flex-direction: column;
+    place-content: stretch;
+    place-items: stretch;
+  }
+}
+
+.flex--mobile-column-reverse {
+  @include mq(small) {
+    flex-direction: column-reverse;
+  }
+}
+
+.flex--mobile-center {
+  @include mq(small) {
+    place-items: center;
+  }
+}
+
+/* ---------------------------------------- */
+/*                 CHILDREN                 */
+/* ---------------------------------------- */
+
+.flex-grow {
+  flex-grow: 1;
+}
+
+.flex-mobile-grow {
+  @include mq(small) {
+    flex-grow: 1;
+  }
+}
+
+.flex-align-self-center {
+  align-self: center;
+}
+
+.flex-mobile-align-self-start {
+  @include mq(small) {
+    align-self: start;
+  }
+}

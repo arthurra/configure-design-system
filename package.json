@@ -1,0 +1,23 @@
+{
+  "name": "configure-design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Configure design system: tokens, base styles, components and layouts shared by the Configure apps, merged into one source.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "files": ["src", "dist", "assets"],
+  "style": "dist/configure.css",
+  "sass": "src/index.scss",
+  "scripts": {
+    "build": "npm run build:core && npm run build:print && npm run build:integrations",
+    "build:core": "sass --no-source-map src/index.scss dist/configure.css",
+    "build:print": "sass --no-source-map src/print.scss dist/configure-print.css",
+    "build:integrations": "sass --no-source-map src/integrations:dist/integrations",
+    "watch": "sass --watch --no-source-map src/index.scss:dist/configure.css",
+    "check": "npm run build && node scripts/check-tokens.mjs",
+    "playground": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "sass": "^1.80.6"
+  }
+}

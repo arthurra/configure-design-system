@@ -1,0 +1,148 @@
+@use "../base/typography" as *;
+
+@mixin tooltip {
+  position: relative;
+
+  &::before {
+    @include h6;
+    content: attr(aria-label);
+    display: block;
+    position: absolute;
+    top: calc(var(--space-025) * -1);
+    left: 50%;
+    width: max-content;
+    max-width: 40ch;
+    font-size: var(--fs-100);
+    text-align: start !important;
+    letter-spacing: 0.05em;
+    white-space: normal;
+    line-height: 1.3;
+    color: #fff;
+    padding: var(--space-050);
+    background-color: var(--color-gray-700);
+    border-radius: var(--border-radius-400);
+    transform: translate(-50%, calc(-100% + 0.5rem));
+    opacity: 0;
+    z-index: var(--z-tooltip);
+    pointer-events: none;
+    transition: all calc(var(--transition-duration) / 2)
+      var(--transition-timing-function);
+  }
+
+  &[disabled]::before {
+    content: attr(aria-label) " disabled";
+  }
+
+  &::after {
+    position: absolute;
+    top: var(--space-025);
+    left: 50%;
+    content: "";
+    width: 0;
+    height: 0;
+    border-width: var(--space-025);
+    border-style: solid;
+    border-color: var(--color-gray-700) transparent transparent transparent;
+    transform: translate(-50%, calc(-100% + 0.5rem));
+    opacity: 0;
+    z-index: var(--z-tooltip);
+    pointer-events: none;
+    transition: all calc(var(--transition-duration) / 2)
+      var(--transition-timing-function);
+  }
+
+  &:hover::before,
+  &:focus-visible::before,
+  &:hover::after,
+  &:focus-visible::after {
+    opacity: 1;
+    transform: translate(-50%, -100%);
+    transition: all var(--transition-duration) var(--ease-cubic);
+  }
+}
+
+@mixin tooltip-bottom {
+  &::before {
+    top: calc(100% + var(--space-025));
+    transform: translate(-50%, var(--space-025));
+  }
+
+  &::after {
+    top: calc(100% - var(--space-025));
+    border-color: transparent transparent var(--color-gray-700) transparent;
+    transform: translate(-50%, var(--space-025));
+  }
+
+  &:hover::before,
+  &:focus-visible::before,
+  &:hover::after,
+  &:focus-visible::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    transition: all var(--transition-duration) var(--ease-cubic);
+  }
+}
+
+// End-aligned: the bubble lines up with the trigger's end edge and opens
+// toward the start, so triggers at the right of a row don't push it off screen.
+// The arrow stays centred on the trigger. Include after `tooltip`.
+@mixin tooltip-end {
+  &::before {
+    left: auto;
+    right: 0;
+    transform: translate(0, calc(-100% + 0.5rem));
+  }
+
+  &:hover::before,
+  &:focus-visible::before {
+    transform: translate(0, -100%);
+  }
+}
+
+.tooltip {
+  @include tooltip;
+}
+
+.tooltip--end {
+  @include tooltip-end;
+}
+
+.tooltip--success::before {
+  color: #fff;
+  background-color: var(--color-success-400);
+}
+
+.tooltip--alert {
+  &:hover::before,
+  &:focus-visible::before,
+  &:hover::after,
+  &:focus-visible::after {
+    opacity: 0;
+    transform: translate(-50%, calc(-100% + 0.5rem));
+    transition: all calc(var(--transition-duration) / 2)
+      var(--transition-timing-function);
+  }
+  &:focus::before,
+  &:focus-within::before {
+    animation: tooltip-alert 2s 200ms var(--transition-timing-function) both;
+  }
+}
+
+@keyframes tooltip-alert {
+  0% {
+    transform: translate(-50%, calc(-100% + 0.5rem));
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -100%);
+  }
+  90% {
+    opacity: 1;
+    transform: translate(-50%, -100%);
+  }
+  100% {
+    transform: translate(-50%, calc(-100% + 0.5rem));
+    opacity: 0;
+  }
+}

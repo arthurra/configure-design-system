@@ -1,0 +1,80 @@
+<!--
+  @component Toggle
+  @group forms
+  @source Configure.Client base/form-elements/_toggle.scss (canonical) + SellerPortal.Python overrides.css (form-group--toggle, thumb check) + Atlas base/form/_toggle.css
+  @summary An on/off switch for settings that apply at once. Use form-group--toggle for a list of switches, one bordered row each.
+-->
+<section data-example="Default" data-description="A plain toggle shows a check in the thumb when on.">
+  <div class="flex flex--gap-050">
+    <label class="toggle">
+      <input type="checkbox" id="tg-freight" name="customer-pays-freight" class="toggle__input" checked>
+      <span class="toggle__thumb"></span>
+    </label>
+    <label for="tg-freight" class="u-text-body">Customer pays freight</label>
+  </div>
+</section>
+
+<section data-example="Visibility" data-description="toggle--visibility swaps an eye-slash for an eye.">
+  <div class="flex flex--gap-050">
+    <label class="toggle toggle--visibility">
+      <input type="checkbox" id="tg-line-total" name="product-total" class="toggle__input" checked>
+      <span class="toggle__thumb"></span>
+    </label>
+    <label for="tg-line-total" class="u-text-body">Show line total on quote</label>
+  </div>
+</section>
+
+<section data-example="Cart" data-description="toggle--cart swaps a ban icon for a cart.">
+  <div class="flex flex--gap-050">
+    <label class="toggle toggle--cart">
+      <input type="checkbox" id="tg-orderable" name="orderable" class="toggle__input">
+      <span class="toggle__thumb"></span>
+    </label>
+    <label for="tg-orderable" class="u-text-body">Customers can order online</label>
+  </div>
+</section>
+
+<section data-example="Toggle list" data-description="fieldset.form-group--toggle with one label.form-group__input row per option. The whole row flips the switch; the switch sits at the end.">
+  <fieldset class="form-group form-group--toggle">
+    <legend class="form-group__label">
+      <span class="form-group__label-text">Recipient List</span>
+      <span class="form-group__error-message">Select at least one customer</span>
+    </legend>
+    <label for="tg-recipient-1" class="form-group__input">
+      <span class="toggle">
+        <input type="checkbox" id="tg-recipient-1" name="to" value="purchasing@ridgelinemech.com" class="toggle__input" checked>
+        <span class="toggle__thumb"></span>
+      </span>
+      <i class="fa-solid fa-user" aria-hidden="true"></i>
+      <span class="form-group__toggle-label">purchasing@ridgelinemech.com</span>
+    </label>
+    <label for="tg-recipient-2" class="form-group__input">
+      <span class="toggle">
+        <input type="checkbox" id="tg-recipient-2" name="to" value="dana.whitfield@ridgelinemech.com" class="toggle__input" checked>
+        <span class="toggle__thumb"></span>
+      </span>
+      <i class="fa-solid fa-user" aria-hidden="true"></i>
+      <span class="form-group__toggle-label">dana.whitfield@ridgelinemech.com</span>
+    </label>
+    <label for="tg-recipient-3" class="form-group__input">
+      <span class="toggle">
+        <input type="checkbox" id="tg-recipient-3" name="to" value="ap@ridgelinemech.com" class="toggle__input">
+        <span class="toggle__thumb"></span>
+      </span>
+      <i class="fa-solid fa-user" aria-hidden="true"></i>
+      <span class="form-group__toggle-label">ap@ridgelinemech.com</span>
+    </label>
+  </fieldset>
+</section>
+
+<section data-example="Single toggle row" data-description="One setting in a form, as Atlas form-group--toggle did.">
+  <div class="form-group form-group--toggle">
+    <label for="tg-assembly" class="form-group__input">
+      <span class="toggle">
+        <input type="checkbox" id="tg-assembly" name="assembly" class="toggle__input">
+        <span class="toggle__thumb"></span>
+      </span>
+      <span class="form-group__toggle-label">Product requires assembly</span>
+    </label>
+  </div>
+</section>

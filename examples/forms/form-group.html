@@ -1,0 +1,272 @@
+<!--
+  @component Form group
+  @group forms
+  @source Configure.Client base/form-elements/_form-group.scss (canonical) + Atlas base/form/_form-group.css (sizes, states, inline, plain field) + form-group--readonly (hook from Configure.Client, styled 2026-12)
+  @summary A label, help text, error message and field in one grid. Icons and buttons sit inside the field at the start or end.
+-->
+<section data-example="Default">
+  <div class="form-group">
+    <label for="fg-po-number" class="form-group__label">
+      <span class="form-group__label-text">PO Number</span>
+      <span class="form-group__description">Prints on the quote and on the supplier's invoice.</span>
+      <span class="form-group__error-message">Enter a PO number</span>
+    </label>
+    <input type="text" id="fg-po-number" name="po-number" class="form-group__input" placeholder="PO-10482">
+  </div>
+</section>
+
+<section data-example="Invalid" data-description="Add .invalid to the group (Blazor validation does this) to show form-group__error-message and a red border.">
+  <div class="form-group invalid">
+    <label for="fg-ship-zip" class="form-group__label">
+      <span class="form-group__label-text">Ship-To ZIP</span>
+      <span class="form-group__error-message">Enter a 5-digit ZIP code</span>
+    </label>
+    <input type="text" id="fg-ship-zip" name="ship-zip" class="form-group__input" value="9721" inputmode="numeric" required aria-invalid="true">
+  </div>
+</section>
+
+<section data-example="Error message as tooltip" data-description="form-group__error-message--tooltip floats the message above the field, for tight rows such as table cells.">
+  <div class="form-group form-group--sm form-group--has-icon-start invalid u-mt-200">
+    <span class="form-group__error-message form-group__error-message--tooltip">Enter a number</span>
+    <label for="fg-promo-price" class="u-sr-only">Promo price</label>
+    <input type="text" id="fg-promo-price" class="form-group__input" value="12..50" inputmode="decimal" aria-invalid="true">
+    <span class="form-group__icon form-group__icon--start"><i class="fa-solid fa-dollar-sign" aria-hidden="true"></i></span>
+  </div>
+</section>
+
+<section data-example="Icon at start or end" data-description="Add form-group--has-icon-start or --has-icon-end so the text clears the icon.">
+  <div class="flex flex--block-end">
+    <div class="form-group form-group--has-icon-start">
+      <label for="fg-unit-price" class="form-group__label">
+        <span class="form-group__label-text">Unit Price</span>
+      </label>
+      <input type="text" id="fg-unit-price" class="form-group__input" value="1,284.00" inputmode="decimal">
+      <span class="form-group__icon form-group__icon--start"><i class="fa-solid fa-dollar-sign" aria-hidden="true"></i></span>
+    </div>
+    <div class="form-group form-group--has-icon-end">
+      <label for="fg-ship-date" class="form-group__label">
+        <span class="form-group__label-text">Requested Ship Date</span>
+      </label>
+      <input type="text" id="fg-ship-date" class="form-group__input" placeholder="MM/DD/YYYY">
+      <span class="form-group__icon form-group__icon--end"><i class="fa-solid fa-calendar" aria-hidden="true"></i></span>
+    </div>
+  </div>
+</section>
+
+<section data-example="Button at start or end">
+  <div class="flex flex--block-end">
+    <div class="form-group form-group--has-icon-start">
+      <label for="fg-model" class="form-group__label">
+        <span class="form-group__label-text">Model Number</span>
+      </label>
+      <input type="text" id="fg-model" class="form-group__input" placeholder="CU-36-16">
+      <button type="button" class="form-group__button form-group__button--start" aria-label="Scan model number barcode">
+        <i class="fa-solid fa-barcode" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="form-group form-group--has-icon-end">
+      <label for="fg-supplier-search" class="form-group__label">
+        <span class="form-group__label-text">Supplier</span>
+      </label>
+      <input type="search" id="fg-supplier-search" class="form-group__input" placeholder="Search suppliers">
+      <button type="button" class="form-group__button form-group__button--end" aria-label="Search suppliers">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section data-example="Sizes" data-description="form-group--sm and --lg set the field width (--input-length); an inline --input-length still wins. With no modifier the field takes its natural width. Small screens always go full width.">
+  <div class="flex flex--block-end">
+    <div class="form-group form-group--sm">
+      <label for="fg-qty" class="form-group__label">
+        <span class="form-group__label-text">Qty</span>
+      </label>
+      <input type="text" id="fg-qty" class="form-group__input" value="12" inputmode="numeric">
+    </div>
+    <div class="form-group">
+      <label for="fg-release" class="form-group__label">
+        <span class="form-group__label-text">Release</span>
+      </label>
+      <input type="text" id="fg-release" class="form-group__input" value="R2 – Rooftop units">
+    </div>
+    <div class="form-group form-group--lg">
+      <label for="fg-job-name" class="form-group__label">
+        <span class="form-group__label-text">Job Name</span>
+      </label>
+      <input type="text" id="fg-job-name" class="form-group__input" value="Riverside Medical Center – Phase 2 HVAC">
+    </div>
+  </div>
+</section>
+
+<section data-example="States" data-description="form-group--success, --warning, --info and --danger (alias --error) color the border and the description and add an icon. Hover and focus keep their usual colors. Use .invalid for validation that reveals form-group__error-message.">
+  <div class="flex flex--column">
+    <div class="form-group form-group--success">
+      <label for="fg-state-po" class="form-group__label">
+        <span class="form-group__label-text">PO Number</span>
+        <span class="form-group__description">Matches an open purchase order.</span>
+      </label>
+      <input type="text" id="fg-state-po" class="form-group__input" value="PO-10482">
+    </div>
+    <div class="form-group form-group--warning form-group--has-icon-end">
+      <label for="fg-state-ship" class="form-group__label">
+        <span class="form-group__label-text">Requested Ship Date</span>
+        <span class="form-group__description">Earlier than the supplier's 6-week lead time.</span>
+      </label>
+      <input type="text" id="fg-state-ship" class="form-group__input" value="01/08/2027">
+      <span class="form-group__icon form-group__icon--end"><i class="fa-solid fa-calendar" aria-hidden="true"></i></span>
+    </div>
+    <div class="form-group form-group--info">
+      <label for="fg-state-tax" class="form-group__label">
+        <span class="form-group__label-text">Tax Exemption Certificate</span>
+        <span class="form-group__description">Certificate on file expires 03/31/2027.</span>
+      </label>
+      <input type="text" id="fg-state-tax" class="form-group__input" value="TX-88-2040417">
+    </div>
+    <div class="form-group form-group--danger">
+      <label for="fg-state-zip" class="form-group__label">
+        <span class="form-group__label-text">Ship-To ZIP</span>
+        <span class="form-group__description">ZIP codes have 5 digits.</span>
+      </label>
+      <input type="text" id="fg-state-zip" class="form-group__input" value="9721" inputmode="numeric">
+    </div>
+    <div class="form-group form-group--error">
+      <label for="fg-state-freight" class="form-group__label">
+        <span class="form-group__label-text">Freight Account</span>
+        <span class="form-group__description">This carrier account is closed. Choose another.</span>
+      </label>
+      <input type="text" id="fg-state-freight" class="form-group__input" value="UPS 4X7-219">
+    </div>
+  </div>
+</section>
+
+<section data-example="Description states" data-description="form-group__description--success, --warning, --info and --danger color one message without changing the field.">
+  <div class="flex flex--block-end">
+    <div class="form-group form-group--has-icon-end">
+      <label for="fg-markup" class="form-group__label">
+        <span class="form-group__label-text">Markup</span>
+        <span class="form-group__description form-group__description--info">Default for Northgate HVAC Supply is 18%.</span>
+      </label>
+      <input type="text" id="fg-markup" class="form-group__input" value="22" inputmode="decimal">
+      <span class="form-group__icon form-group__icon--end">%</span>
+    </div>
+    <div class="form-group form-group--has-icon-start">
+      <label for="fg-freight-quote" class="form-group__label">
+        <span class="form-group__label-text">Freight</span>
+        <span class="form-group__description form-group__description--success">Carrier quote received 12/14.</span>
+      </label>
+      <input type="text" id="fg-freight-quote" class="form-group__input" value="640.00" inputmode="decimal">
+      <span class="form-group__icon form-group__icon--start"><i class="fa-solid fa-dollar-sign" aria-hidden="true"></i></span>
+    </div>
+    <div class="form-group">
+      <label for="fg-lead-time" class="form-group__label">
+        <span class="form-group__label-text">Lead Time (weeks)</span>
+        <span class="form-group__description form-group__description--warning">Longer than the 4 weeks on the price list.</span>
+      </label>
+      <input type="text" id="fg-lead-time" class="form-group__input" value="9" inputmode="numeric">
+    </div>
+    <div class="form-group">
+      <label for="fg-price-list" class="form-group__label">
+        <span class="form-group__label-text">Price List</span>
+        <span class="form-group__description form-group__description--danger">This price list expired 11/30/2026.</span>
+      </label>
+      <input type="text" id="fg-price-list" class="form-group__input" value="Q4 2026 Contractor">
+    </div>
+  </div>
+</section>
+
+<section data-example="Inline" data-description="form-group--inline puts the label beside the field. Set --label-length on a wrapper to line up a stack. Stacks again on small screens.">
+  <div class="flex flex--column" style="--label-length: 12ch">
+    <div class="form-group form-group--inline form-group--has-icon-start">
+      <label for="fg-subtotal" class="form-group__label">
+        <span class="form-group__label-text">Subtotal</span>
+      </label>
+      <input type="text" id="fg-subtotal" class="form-group__input" value="18,420.00" inputmode="decimal">
+      <span class="form-group__icon form-group__icon--start"><i class="fa-solid fa-dollar-sign" aria-hidden="true"></i></span>
+    </div>
+    <div class="form-group form-group--inline form-group--has-icon-end">
+      <label for="fg-discount" class="form-group__label">
+        <span class="form-group__label-text">Discount</span>
+      </label>
+      <input type="text" id="fg-discount" class="form-group__input" value="5" inputmode="decimal">
+      <span class="form-group__icon form-group__icon--end">%</span>
+    </div>
+    <div class="form-group form-group--inline form-group--has-icon-start">
+      <label for="fg-freight" class="form-group__label">
+        <span class="form-group__label-text">Freight</span>
+      </label>
+      <input type="text" id="fg-freight" class="form-group__input" value="640.00" inputmode="decimal">
+      <span class="form-group__icon form-group__icon--start"><i class="fa-solid fa-dollar-sign" aria-hidden="true"></i></span>
+    </div>
+  </div>
+</section>
+
+<section data-example="Disabled" data-description="form-group--is-disabled dims the group, adds a ban icon and shows data-disabled-message on hover. A bare :disabled field gets the same dimmed field.">
+  <div class="flex flex--block-end">
+    <div class="form-group form-group--is-disabled" data-disabled-message="Set by your supplier agreement">
+      <label for="fg-freight-terms" class="form-group__label">
+        <span class="form-group__label-text">Freight Terms</span>
+      </label>
+      <input type="text" id="fg-freight-terms" class="form-group__input" value="Prepaid &amp; Add" disabled>
+    </div>
+    <div class="form-group">
+      <label for="fg-payment-terms" class="form-group__label">
+        <span class="form-group__label-text">Payment Terms</span>
+      </label>
+      <input type="text" id="fg-payment-terms" class="form-group__input" value="Net 30" disabled>
+    </div>
+  </div>
+</section>
+
+<section data-example="Read-only" data-description="form-group--readonly shows a value people can read and copy but not change here: full-contrast text, a dashed underline and a lock icon. Keep the readonly attribute on the field so it stays focusable.">
+  <div class="flex flex--block-end">
+    <div class="form-group form-group--readonly form-group--lg">
+      <label for="fg-email" class="form-group__label">
+        <span class="form-group__label-text">Email Address</span>
+      </label>
+      <input type="email" id="fg-email" class="form-group__input" value="dana.whitfield@ridgelinemech.com" readonly>
+    </div>
+    <div class="form-group form-group--readonly">
+      <label for="fg-org" class="form-group__label">
+        <span class="form-group__label-text">Organization</span>
+      </label>
+      <input type="text" id="fg-org" class="form-group__input" value="Ridgeline Mechanical" readonly>
+    </div>
+  </div>
+</section>
+
+<section data-example="Plain field" data-description="form-group__input--plain drops the fill and border until hover or focus, for inline edits in table rows.">
+  <div class="table">
+    <table>
+      <thead>
+        <tr>
+          <th>Line</th>
+          <th>Description</th>
+          <th class="u-text-end">Qty</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>
+            <div class="form-group u-full-width">
+              <label for="fg-line-1" class="u-sr-only">Line 1 description</label>
+              <input type="text" id="fg-line-1" class="form-group__input form-group__input--plain" value="3-ton condensing unit, 16 SEER2">
+            </div>
+          </td>
+          <td class="u-text-end">4</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>
+            <div class="form-group u-full-width">
+              <label for="fg-line-2" class="u-sr-only">Line 2 description</label>
+              <input type="text" id="fg-line-2" class="form-group__input form-group__input--plain" value="Line set kit, 3/8 × 3/4 in., 25 ft">
+            </div>
+          </td>
+          <td class="u-text-end">4</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

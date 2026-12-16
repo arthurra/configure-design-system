@@ -1,0 +1,163 @@
+// Radio cards
+// Source: Configure.Client (canonical). The card styles live in the
+// choice-card mixin so _checkbox.scss can share them (2026-12).
+@use "../../tokens/mixins" as *;
+@use "../typography" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<fieldset class="form-group form-group--radio">
+  <legend class="form-group__label">Select a Supplier</legend>
+  <div class="form-group__radio-group">
+    <input type="radio" name="supplier" id="supplier-1" class="form-group__radio">
+    <label for="supplier-1" class="form-group__input">Ferguson HVAC</label>
+  </div>
+  <div class="form-group__radio-group">
+    <input type="radio" name="supplier" id="supplier-2" class="form-group__radio">
+    <label for="supplier-2" class="form-group__input">
+      Johnstone Supply
+      <footer class="form-group__input-footer">…</footer>
+    </label>
+  </div>
+</fieldset>
+*/
+
+/* ---------------------------------------- */
+/*                  MIXIN                   */
+/* ---------------------------------------- */
+// A visually hidden native control ($control: radio | checkbox) followed by a
+// label.form-group__input that acts as the card. Checked cards turn green and
+// show a check badge in the top-right corner.
+
+@mixin choice-card($control) {
+  display: block;
+  // .form-group sets place-items: start; browsers now apply that to block
+  // children too, which would shrink every card to its text. Fill instead.
+  place-items: normal;
+
+  & .form-group {
+    &__#{$control} {
+      @include sr-only;
+
+      &:checked + .form-group__input,
+      &:checked + .form-group__input:hover {
+        color: var(--color-success-700);
+        border-color: var(--color-success-400);
+        background-color: var(--color-success-025);
+        box-shadow: none;
+      }
+
+      // Was `:checked + …` (missing &), so the badge never showed.
+      &:checked + .form-group__input::before,
+      &:checked + .form-group__input::after {
+        opacity: 1;
+        scale: 1;
+      }
+
+      &:focus-visible + .form-group__input,
+      &:focus-visible + .form-group__input:hover {
+        border-color: var(--color-primary-400);
+        box-shadow: 0 0 0 var(--space-025) var(--color-primary-025);
+
+        :is(.u-color-text-025, .u-color-text-050) {
+          color: var(--color-success-400) !important;
+        }
+      }
+
+      &:disabled + .form-group__input {
+        color: var(--color-text-050);
+        background-color: var(--color-gray-025);
+        border-style: dashed;
+        box-shadow: none;
+        translate: 0;
+        cursor: not-allowed;
+      }
+
+      & + .form-group__input::before {
+        content: "";
+        display: block;
+        position: absolute;
+        top: 0;
+        right: 0;
+        aspect-ratio: 1;
+        width: var(--space-400);
+        background-color: var(--color-success-400);
+        border-radius: 50%;
+        rotate: 45deg;
+        translate: 50% -50%;
+        scale: 0.75;
+        opacity: 0;
+        z-index: var(--z-control);
+        transition: all var(--transition-duration)
+          var(--transition-timing-function);
+      }
+
+      // A plain check: the badge is already round, and a circle-check inside it
+      // shrinks to a thin ring at this size (2026-12).
+      & + .form-group__input::after {
+        content: "\f00c";
+        font-family: var(--ff-icon);
+        display: block;
+        position: absolute;
+        top: var(--space-025);
+        right: var(--space-025);
+        color: #fff;
+        line-height: 1;
+        opacity: 0;
+        scale: 0.5;
+        z-index: var(--z-control);
+        transition: all var(--transition-duration)
+          calc(var(--transition-duration) / 3) var(--transition-timing-function);
+      }
+    }
+
+    &__input {
+      @include body-text;
+      @include glow-shadow();
+      position: relative;
+      overflow: clip;
+      padding-top: var(--space-050);
+      padding-bottom: var(--space-050);
+
+      &:hover {
+        @include glow-shadow(success);
+        border-color: var(--color-success-400);
+        translate: 0 calc(var(--border-width) * -1);
+      }
+
+      &[type="text"]:hover {
+        box-shadow: none;
+        border-color: var(--color-primary-100);
+        translate: 0;
+      }
+
+      &:active {
+        @include glow-shadow();
+        translate: 0 var(--space-025);
+      }
+
+      &-footer {
+        margin: calc(var(--space-100) * -1);
+        margin-top: 0; // was var(--space--100), an undefined token that resolved to 0
+        width: calc(var(--space-100) * 2 + 100%);
+        padding: var(--space-050) var(--space-100);
+        border-top: var(--border);
+      }
+    }
+  }
+}
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.form-group--radio {
+  @include choice-card(radio);
+}
+
+.form-group__radio-group + .form-group__radio-group {
+  margin-top: var(--space-100);
+}

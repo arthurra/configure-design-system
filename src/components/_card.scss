@@ -1,0 +1,280 @@
+@use "../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<div class="card">
+    <header class="card__header">
+        <span class="card__title">Card Title</span>
+    </header>
+    <section class="card__body">
+        ...
+    </section>
+    <footer class="card__footer">
+        <button class="button button--primary">Done</button>
+        <button class="button">Cancel</button>
+    </footer>
+</div>
+*/
+
+/* ---------------------------------------- */
+/*                  LAYOUT                  */
+/* ---------------------------------------- */
+
+.card {
+  display: grid;
+  grid-template-rows: min-content 1fr min-content;
+  grid-template-areas:
+    "header"
+    "body"
+    "footer";
+
+  &--stretch,
+  &--stretch .card__body {
+    overflow: unset;
+  }
+}
+
+.card__header {
+  grid-area: header;
+}
+
+.card__body {
+  grid-area: body;
+}
+
+.card__footer {
+  grid-area: footer;
+  display: grid;
+  grid-auto-flow: column;
+  gap: var(--space-100);
+  place-content: start;
+
+  @include mq(small) {
+    grid-auto-flow: row;
+    place-content: stretch;
+  }
+}
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+@mixin card {
+  background-color: #fff;
+  // border: var(--border);
+  border-radius: var(--border-radius-700);
+  box-shadow: var(--box-shadow-400), inset 0 -4px 1px var(--color-gray-050);
+}
+
+.card {
+  @include card();
+  @include glow-shadow(gray);
+  flex-wrap: nowrap;
+
+  .static-layout & {
+    flex-wrap: nowrap;
+    overflow: auto;
+  }
+
+  .card {
+    border-radius: var(--border-radius-400);
+  }
+
+  &--border {
+    border: var(--border);
+  }
+}
+
+.card__header {
+  padding: var(--space-150);
+  border-bottom: var(--border);
+  border-radius: var(--border-radius-700) var(--border-radius-700) 0 0;
+}
+
+.card__title {
+  display: flex;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  min-height: var(--button-height);
+}
+
+.card__body {
+  position: relative;
+  min-width: 0;
+  padding: var(--space-150);
+  flex-wrap: nowrap;
+
+  .static-layout & {
+    flex-wrap: nowrap;
+    overflow: auto;
+  }
+}
+
+.card__body-segment {
+  margin-left: calc(var(--space-150) * -1);
+  margin-right: calc(var(--space-150) * -1);
+  padding: var(--space-150);
+
+  .card__body > &:first-child {
+    margin-top: calc(var(--space-150) * -1);
+  }
+
+  .card__body > &:last-child {
+    margin-bottom: calc(var(--space-150) * -1);
+  }
+
+  .card__body > & + & {
+    border-top: var(--border);
+  }
+
+  &.accordion {
+    background-color: #fff;
+    border-width: 0;
+  }
+}
+
+.card__footer {
+  padding: var(--space-150);
+  border-top: var(--border);
+  border-radius: 0 0 var(--border-radius-700) var(--border-radius-700);
+
+  &.flex {
+    display: flex;
+  }
+}
+
+.card__footer--between {
+  justify-content: space-between;
+}
+
+/* ---------------------------------------- */
+/*                 MODIFIERS                */
+/* ---------------------------------------- */
+
+.card--no-shadow {
+  box-shadow: none;
+}
+
+.card--danger {
+  border-color: var(--color-danger-400);
+  background-color: var(--color-danger-025);
+}
+
+.card--info {
+  border-color: var(--color-info-400);
+  background-color: var(--color-info-025);
+}
+
+.card--success {
+  border-color: var(--color-success-400);
+  background-color: var(--color-success-025);
+}
+
+.card__header--profile {
+  position: relative;
+  margin-bottom: var(--space-250);
+  min-height: 7rem;
+  border-bottom: none;
+
+  .card__header-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--border-radius-700) var(--border-radius-700) 0 0;
+  }
+
+  .avatar-group {
+    position: absolute;
+    translate: 0 2.5rem;
+    align-items: center;
+  }
+
+  .avatar--secondary {
+    border: var(--border);
+    box-shadow: var(--box-shadow-100);
+  }
+}
+
+.card--glass {
+  @include glow-shadow(secondary);
+  color: var(--border-color);
+  background-color: hsla(0, 0%, 100%, 0.05);
+  backdrop-filter: blur(1px);
+
+  .card__header {
+    color: #fff;
+    border-color: var(--color-secondary-100);
+  }
+}
+
+/* ---------------------------------------- */
+/*                  STATES                  */
+/* ---------------------------------------- */
+// Source: Atlas components/_card.css (card--ghost, --placeholder, --inactive,
+// --hover, --selected), ported 2026-12. Renamed: --ghost → --plain, --hover → --interactive.
+
+.card--plain {
+  border: none;
+  box-shadow: none;
+}
+
+.card--placeholder {
+  color: var(--color-text-100);
+  background-color: var(--color-gray-010);
+  border: var(--border-width) dashed var(--border-color);
+  box-shadow: none;
+
+  .card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-100);
+    padding: var(--space-250) var(--space-100);
+    text-align: center;
+  }
+}
+
+.card--inactive {
+  background-color: var(--color-gray-010);
+  box-shadow: none;
+
+  .card__title {
+    color: var(--color-text-050);
+  }
+}
+
+.card--interactive {
+  @include focus;
+  cursor: pointer;
+  transition: all var(--transition-duration) var(--transition-timing-function);
+
+  &:hover {
+    @include glow-shadow(primary);
+    translate: 0 calc(var(--border-width) * -2);
+  }
+}
+
+.card--selected,
+.card[aria-selected="true"] {
+  position: relative;
+  box-shadow: var(--elevation-400),
+    0 0 0 calc(var(--border-width) * 3) var(--color-primary-400);
+
+  &::before {
+    content: "\f058";
+    position: absolute;
+    top: var(--space-100);
+    right: var(--space-100);
+    font-family: var(--ff-icon);
+    font-weight: 900;
+    font-size: var(--fs-400);
+    color: var(--color-primary-400);
+  }
+}

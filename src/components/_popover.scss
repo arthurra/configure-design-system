@@ -1,0 +1,156 @@
+// Popover
+// Source: Atlas components/_popover.css and Configure Approvals components/_popover.css,
+// ported to Configure tokens (2026-12).
+//
+// A white panel with an optional title, anchored to a trigger. Use it for
+// content a tooltip can't hold: a few lines of copy, a list of people, a link.
+// For a one-line hint, use `.tooltip`.
+//
+// Two ways to open it:
+// - Hover or focus (default). The trigger points at the panel with
+//   `aria-describedby`, so the panel's text is read as its description.
+// - Click. Make the block a `<details>` and the trigger its `<summary>`.
+//   Use this whenever the panel holds links or buttons.
+@use "../tokens/mixins" as *;
+@use "../base/typography" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<div class="popover">
+    <button type="button" class="button button--sm" aria-describedby="lead-time">
+        <i class="fa-solid fa-truck" aria-hidden="true"></i>
+        6–8 weeks
+    </button>
+    <div class="popover__panel" id="lead-time">
+        <span class="popover__title">Lead time</span>
+        <p>Ships 6–8 weeks after the purchase order is approved.</p>
+    </div>
+</div>
+
+<details class="popover popover--right">
+    <summary class="button button--sm">3 votes</summary>
+    <div class="popover__panel">
+        <span class="popover__title">Votes</span>
+        …
+    </div>
+</details>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.popover {
+  position: relative;
+  display: inline-block;
+
+  // Hide the disclosure triangle when the block is a <details>.
+  > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  > summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+.popover__panel {
+  @include body-text;
+  position: absolute;
+  bottom: calc(100% + var(--space-100));
+  left: 50%;
+  z-index: var(--z-dropdown);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-050);
+  width: max-content;
+  max-width: min(20rem, calc(100vw - var(--space-200)));
+  padding: var(--space-100);
+  font-style: normal;
+  text-align: start;
+  white-space: normal;
+  background-color: #fff;
+  border: var(--border);
+  border-radius: var(--border-radius-700);
+  box-shadow: var(--elevation-700);
+  transform: translateX(-50%);
+  translate: 0 var(--space-050);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity calc(var(--transition-duration) / 2)
+      var(--transition-timing-function),
+    translate calc(var(--transition-duration) / 2)
+      var(--transition-timing-function),
+    visibility calc(var(--transition-duration) / 2);
+
+  // Arrow: a bordered square turned 45deg, centred on the bottom edge.
+  &::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: var(--space-100);
+    height: var(--space-100);
+    background-color: inherit;
+    border-right: var(--border);
+    border-bottom: var(--border);
+    translate: -50% -50%;
+    rotate: 45deg;
+  }
+
+  // Bridge the gap to the trigger so the panel stays open while the
+  // pointer travels into it.
+  &::before {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: var(--space-100);
+  }
+}
+
+.popover:hover > .popover__panel,
+.popover:focus-within > .popover__panel,
+.popover[open] > .popover__panel {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity var(--transition-duration) var(--ease-cubic),
+    translate var(--transition-duration) var(--ease-cubic),
+    visibility 0s;
+}
+
+// A <details> panel isn't rendered while closed, so give it a start state.
+@starting-style {
+  .popover[open] > .popover__panel {
+    opacity: 0;
+    translate: 0 var(--space-050);
+  }
+}
+
+.popover__title {
+  @include h5;
+  display: block;
+}
+
+/* ---------------------------------------- */
+/*                 MODIFIERS                */
+/* ---------------------------------------- */
+
+// Panel starts at the trigger's left edge and opens to the right, so it
+// stays on screen when the trigger sits at the left of a row. The panel's
+// text lines up with the trigger's edge, and the arrow sits over the
+// middle of a 3rem trigger, such as a small avatar.
+.popover--right > .popover__panel {
+  left: calc(var(--space-100) * -1);
+  transform: none;
+
+  &::after {
+    left: calc(var(--space-100) + var(--space-150));
+  }
+}

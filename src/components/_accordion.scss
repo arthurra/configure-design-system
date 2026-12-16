@@ -1,0 +1,209 @@
+@use "../components/tile" as *;
+@use "../base/typography" as *;
+@use "../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<details class="accordion">
+    <summary class="accordion__summary">Summary</summary>
+    <div class="accordion__content-container">
+        <p class="accordion__content">Lorem ipsum...</p>
+    </div>
+</details>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.accordion {
+  @include tile;
+  flex-direction: column;
+  padding: 0;
+  border-width: var(--button-border-width);
+  gap: 0;
+
+  &--light {
+    background-color: #fff;
+  }
+
+  &__summary {
+    @include h3;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--space-150);
+    cursor: pointer;
+    padding: var(--space-150);
+    border: var(--button-border-width) var(--border-style) transparent;
+    border-radius: var(--border-radius-400);
+    transition: all var(--transition-duration) var(--transition-timing-function);
+
+    &::after {
+      content: "\2b"; // plus (FA Free + Pro). Was \e59e plus-large, Pro-only.
+      margin-left: auto;
+      font-family: var(--ff-icon);
+      color: var(--color-text-025);
+      scale: 1;
+      translate: 0 0;
+      transition: translate var(--transition-duration)
+        var(--transition-timing-function);
+
+      .accordion[open] > &,
+      .accordion.is-open > & {
+        content: "\f068"; // minus. Was \e404 minus-large, Pro-only.
+      }
+    }
+
+    &:focus-visible {
+      outline: none;
+      border-color: var(--color-primary-400);
+      box-shadow: var(--box-shadow-100),
+        0 0 0 var(--space-025) var(--color-primary-050),
+        inset 0 0 0 var(--button-border-width) #fff;
+    }
+
+    &:hover {
+      scale: 1.01;
+      translate: 0 calc(var(--border-width) * -2);
+
+      &::after {
+        translate: 0 calc(var(--border-width) * -2);
+      }
+    }
+
+    &:active {
+      translate: 0 var(--space-025);
+
+      &::after {
+        translate: 0 var(--space-025);
+      }
+    }
+  }
+
+  &__content-container {
+    display: grid;
+    grid-template-rows: 1fr;
+    padding: var(--space-150);
+    padding-top: 0;
+    animation: none;
+    animation-fill-mode: both;
+    animation: open var(--transition-duration) ease-out;
+
+    .accordion[open] & {
+      animation: open var(--transition-duration) ease-out;
+    }
+  }
+
+  &__content {
+    padding-top: var(--space-050);
+    overflow: hidden;
+    animation: none;
+    animation-fill-mode: both;
+    animation: grow-in var(--transition-duration)
+      var(--transition-timing-function);
+
+    .accordion[open] & {
+      animation: grow-in var(--transition-duration)
+        var(--transition-timing-function);
+    }
+  }
+}
+
+@keyframes open {
+  from {
+    grid-template-rows: 0fr;
+  }
+  to {
+    grid-template-rows: 1fr;
+  }
+}
+
+@keyframes grow-in {
+  from {
+    translate: 0 var(--space-025);
+    scale: 0.95;
+    opacity: 0.25;
+  }
+  to {
+    translate: 0 0;
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+/* ---------------------------------------- */
+/*                TREE VIEW                 */
+/* ---------------------------------------- */
+// Nested accordions drawn as a plain outline (categories → products → options).
+// Source: Atlas components/_accordion.css (tree-view, accordion__summary-actions), ported 2026-12.
+// Atlas accordions had no tile, so nesting drew no boxes. Here the base
+// accordion is a tile, so the tree turns it off at every level, and restores
+// Atlas's tree summary (body text, its padding and line height). Hover is a
+// tint instead of the lift.
+
+.tree-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-050);
+
+  .accordion {
+    position: relative;
+    width: 100%;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+  }
+
+  .accordion__summary {
+    @include body-text;
+    gap: var(--space-100);
+    padding: calc(var(--space-100) + var(--space-025)) var(--space-050);
+    line-height: 1.75rem;
+    color: var(--color-text-700);
+    border-width: var(--border-width);
+
+    &:hover {
+      scale: none;
+      translate: none;
+      background-color: var(--color-primary-025);
+
+      &::after {
+        translate: none;
+      }
+    }
+
+    &:active,
+    &:active::after {
+      translate: none;
+    }
+  }
+
+  .accordion__content {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-050);
+    margin-inline-start: var(--space-050);
+    padding: var(--space-050) 0 0 var(--space-250);
+    border-inline-start: var(--border);
+
+    @include mq(medium) {
+      padding-inline-start: var(--space-100);
+    }
+  }
+}
+
+.accordion__summary-actions {
+  display: flex;
+  gap: var(--space-050);
+  margin: calc(var(--space-050) * -1) 0 calc(var(--space-050) * -1) auto;
+}
+
+// Actions take the auto margin, so the open/close icon sits right after them.
+.accordion__summary:has(> .accordion__summary-actions)::after {
+  margin-left: var(--space-100);
+}

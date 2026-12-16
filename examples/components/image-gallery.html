@@ -1,0 +1,89 @@
+<!--
+  @component Image gallery
+  @group components
+  @source Atlas · components/_image-gallery.css (viewer replaced by the canonical media-carousel)
+  @summary Product photos with a thumbnail strip beside the viewer (below it on narrow screens). For a single image stream without thumbnails, use media-carousel on its own.
+-->
+<section data-example="Default" data-description="Thumbnails are radio buttons, so arrow keys move through them with no script. Your code swaps the viewer image when the checked radio changes. Images of any shape are letterboxed inside the frame.">
+  <div class="image-gallery" style="max-width: 44rem">
+    <ul class="image-gallery__thumbnails" aria-label="VRF heat pump, 36k BTU: images">
+      <li>
+        <input type="radio" class="image-gallery__radio" name="vrf-gallery" id="vrf-front" checked>
+        <label for="vrf-front" class="image-gallery__thumbnail"><img src="https://placehold.co/800x800/f5f5f5/53555c?text=Front" alt="Front"></label>
+      </li>
+      <li>
+        <input type="radio" class="image-gallery__radio" name="vrf-gallery" id="vrf-side">
+        <label for="vrf-side" class="image-gallery__thumbnail"><img src="https://placehold.co/600x1000/f5f5f5/53555c?text=Side" alt="Side"></label>
+      </li>
+      <li>
+        <input type="radio" class="image-gallery__radio" name="vrf-gallery" id="vrf-panel">
+        <label for="vrf-panel" class="image-gallery__thumbnail"><img src="https://placehold.co/800x800/f5f5f5/53555c?text=Control+panel" alt="Control panel"></label>
+      </li>
+      <li>
+        <input type="radio" class="image-gallery__radio" name="vrf-gallery" id="vrf-wiring">
+        <label for="vrf-wiring" class="image-gallery__thumbnail"><img src="https://placehold.co/1200x600/f5f5f5/53555c?text=Wiring+diagram" alt="Wiring diagram"></label>
+      </li>
+      <li>
+        <input type="radio" class="image-gallery__radio" name="vrf-gallery" id="vrf-dims">
+        <label for="vrf-dims" class="image-gallery__thumbnail"><img src="https://placehold.co/1000x800/f5f5f5/53555c?text=Dimensions" alt="Dimensions drawing"></label>
+      </li>
+      <li>
+        <input type="radio" class="image-gallery__radio" name="vrf-gallery" id="vrf-install">
+        <label for="vrf-install" class="image-gallery__thumbnail"><img src="https://placehold.co/1200x800/e4e9ed/082f56?text=Installed" alt="Installed on a rooftop curb"></label>
+      </li>
+    </ul>
+
+    <div class="media-carousel image-gallery__viewer">
+      <figure class="media-carousel__media-container">
+        <img src="https://placehold.co/800x800/f5f5f5/53555c?text=Front" alt="VRF heat pump, 36k BTU, front">
+      </figure>
+      <button class="media-carousel__button media-carousel__button--prev" aria-label="Previous image"><i class="fa-solid fa-angle-left" aria-hidden="true"></i></button>
+      <button class="media-carousel__button media-carousel__button--next" aria-label="Next image"><i class="fa-solid fa-angle-right" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</section>
+
+<section data-example="Button thumbnails" data-description="When script already tracks the current image, thumbnails can be buttons. Mark the current one with aria-current=&quot;true&quot;. A tall image shows the letterboxing.">
+  <div class="image-gallery" style="max-width: 44rem">
+    <ul class="image-gallery__thumbnails" aria-label="HVLS fan, 16 ft: images">
+      <li><button class="image-gallery__thumbnail"><img src="https://placehold.co/1200x800/f5f5f5/53555c?text=Overview" alt="Overview"></button></li>
+      <li><button class="image-gallery__thumbnail" aria-current="true"><img src="https://placehold.co/600x1000/f5f5f5/53555c?text=Motor+mount" alt="Motor mount"></button></li>
+      <li><button class="image-gallery__thumbnail"><img src="https://placehold.co/800x800/f5f5f5/53555c?text=Airfoil" alt="Airfoil detail"></button></li>
+    </ul>
+
+    <div class="media-carousel image-gallery__viewer">
+      <figure class="media-carousel__media-container">
+        <img src="https://placehold.co/600x1000/f5f5f5/53555c?text=Motor+mount" alt="HVLS fan, 16 ft, motor mount">
+      </figure>
+      <button class="media-carousel__button media-carousel__button--prev" aria-label="Previous image"><i class="fa-solid fa-angle-left" aria-hidden="true"></i></button>
+      <button class="media-carousel__button media-carousel__button--next" aria-label="Next image"><i class="fa-solid fa-angle-right" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</section>
+
+<section data-example="Smaller thumbnails" data-description="Set --image-gallery-thumbnail-size on the gallery to resize the strip (default var(--space-500)).">
+  <div class="image-gallery" style="max-width: 32rem; --image-gallery-thumbnail-size: var(--space-400)">
+    <ul class="image-gallery__thumbnails" aria-label="Ductless wall cassette: images">
+      <li>
+        <input type="radio" class="image-gallery__radio" name="cassette-gallery" id="cassette-front" checked>
+        <label for="cassette-front" class="image-gallery__thumbnail"><img src="https://placehold.co/1000x500/f5f5f5/53555c?text=Front" alt="Front"></label>
+      </li>
+      <li>
+        <input type="radio" class="image-gallery__radio" name="cassette-gallery" id="cassette-remote">
+        <label for="cassette-remote" class="image-gallery__thumbnail"><img src="https://placehold.co/500x900/f5f5f5/53555c?text=Remote" alt="Wireless remote"></label>
+      </li>
+      <li>
+        <input type="radio" class="image-gallery__radio" name="cassette-gallery" id="cassette-room">
+        <label for="cassette-room" class="image-gallery__thumbnail"><img src="https://placehold.co/1200x800/e4e9ed/082f56?text=In+a+classroom" alt="Installed in a classroom"></label>
+      </li>
+    </ul>
+
+    <div class="media-carousel image-gallery__viewer">
+      <figure class="media-carousel__media-container">
+        <img src="https://placehold.co/1000x500/f5f5f5/53555c?text=Front" alt="Ductless wall cassette, front">
+      </figure>
+      <button class="media-carousel__button media-carousel__button--prev" aria-label="Previous image"><i class="fa-solid fa-angle-left" aria-hidden="true"></i></button>
+      <button class="media-carousel__button media-carousel__button--next" aria-label="Next image"><i class="fa-solid fa-angle-right" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</section>

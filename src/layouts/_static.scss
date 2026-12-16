@@ -1,0 +1,65 @@
+body:has(.chat-container) {
+  display: grid;
+  height: 100vh;
+
+  #app {
+    display: grid;
+    grid-template-rows: max-content 1fr;
+  }
+
+  .container,
+  main {
+    display: grid;
+  }
+
+  #app,
+  main,
+  .container,
+  .card,
+  .card__body {
+    flex-wrap: nowrap;
+    overflow: auto;
+  }
+}
+
+body.static-layout {
+  display: grid;
+  grid-template-rows: max-content 1fr;
+}
+
+.static-layout .container {
+  display: grid;
+}
+
+.static-layout .container,
+.static-layout .card,
+.static-layout .card__body {
+  flex-wrap: nowrap;
+  overflow: auto;
+}
+
+.chat-container {
+  display: grid;
+  gap: 0;
+  grid-template-columns: 2fr 0fr;
+  overflow: auto;
+  transition: all calc(var(--transition-duration) * 4) var(--ease-expo);
+}
+
+.chat-container--has-sidebar {
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-200);
+}
+
+.chat:empty {
+  align-content: center;
+}
+
+.chat:empty::before {
+  content: "Tell me about your project";
+  margin: auto;
+  margin-bottom: var(--space-400);
+  font-weight: bold;
+  font-size: 150%;
+  color: var(--color-text-025);
+}

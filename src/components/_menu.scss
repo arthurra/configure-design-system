@@ -1,0 +1,61 @@
+@use "../components/tile" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+// example markup
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.menu {
+  @include tile;
+  flex-direction: column;
+  justify-content: stretch;
+  gap: var(--space-025);
+  padding: var(--space-050);
+  list-style: none;
+  border-radius: var(--border-radius-700);
+}
+
+.menu-item {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: start;
+  gap: var(--space-050);
+  width: 100%;
+  padding: var(--space-050);
+  font-family: var(--ff-text);
+  font-style: normal;
+  text-align: left;
+  border: var(--border-width) var(--border-style) transparent;
+  border-radius: var(--border-radius-400);
+  cursor: pointer;
+  transition: all var(--transition-duration) var(--transition-timing-function);
+
+  &:hover {
+    color: var(--color-link-700);
+    background-color: var(--color-link-025);
+  }
+
+  &--active,
+  &.active {
+    color: var(--color-text-700);
+    background-color: var(--color-gray-025);
+    pointer-events: none;
+
+    &::before {
+      content: "";
+      display: block;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(var(--space-050) * -1);
+      width: var(--space-025);
+      background-color: var(--color-link-400);
+    }
+  }
+}

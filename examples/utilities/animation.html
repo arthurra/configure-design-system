@@ -1,0 +1,39 @@
+<!--
+  @component Entrance animations
+  @group utilities
+  @source Atlas · tokens/_animation.css (fade-in-slide-up, fade-in-scale-up)
+  @summary One-shot entrance animations for content that arrives after the page. They run once on render and are cut to an instant under reduced motion.
+-->
+<section data-example="Fade in, slide up" data-description="u-fade-in-slide-up rises a short way into place. Stagger a list with animation-delay in multiples of --transition-duration; each item stays hidden until its delay runs out.">
+  <div class="grid grid--responsive">
+    <article class="tile u-fade-in-slide-up">
+      <div>
+        <h5>PO-20931</h5>
+        <p>Riverside Clinic · 12 items</p>
+        <span class="tag tag--success">Purchased</span>
+      </div>
+    </article>
+    <article class="tile u-fade-in-slide-up" style="animation-delay: var(--transition-duration);">
+      <div>
+        <h5>Q-10482</h5>
+        <p>Riverside Clinic · 3 items</p>
+        <span class="tag tag--warning">Quote</span>
+      </div>
+    </article>
+    <article class="tile u-fade-in-slide-up" style="animation-delay: calc(var(--transition-duration) * 2);">
+      <div>
+        <h5>Q-10477</h5>
+        <p>Lakeside Middle School · 8 items</p>
+        <span class="tag tag--info">Request</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section data-example="Fade in, scale up" data-description="u-fade-in-scale-up grows from half size. Keep it for small things that should catch the eye, like a count that just changed.">
+  <a class="button" href="/cart">
+    <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+    Cart
+    <span class="counter u-fade-in-scale-up">3</span>
+  </a>
+</section>

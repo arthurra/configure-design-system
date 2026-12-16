@@ -1,0 +1,32 @@
+<!--
+  @component Table
+  @group components
+  @source Configure.Client base/_table.scss (canonical) + Atlas (actions, indicator) + SellerPortal.Python (highlight, tfoot, row focus)
+  @summary Data tables for line items, orders and price lists.
+-->
+<section data-example="Line items with actions and footer totals">
+  <div class="table">
+    <table>
+      <thead><tr><th>Product</th><th>Qty</th><th>Unit</th><th>Total</th><th><span class="u-sr-only">Actions</span></th></tr></thead>
+      <tbody>
+        <tr tabindex="0"><td style="position: relative"><span class="table__indicator" aria-label="Updated"></span>VRF heat pump, 36k BTU</td><td>4</td><td>$4,120.00</td><td>$16,480.00</td>
+          <td><div class="table__actions"><button class="button button--icon button--sm" aria-label="Edit"><i class="fa-solid fa-pen"></i></button><button class="button button--icon button--sm" aria-label="Remove"><i class="fa-solid fa-trash"></i></button></div></td></tr>
+        <tr tabindex="0"><td>Ductless wall cassette</td><td>12</td><td>$860.00</td><td>$10,320.00</td>
+          <td><div class="table__actions"><button class="button button--icon button--sm" aria-label="Edit"><i class="fa-solid fa-pen"></i></button><button class="button button--icon button--sm" aria-label="Remove"><i class="fa-solid fa-trash"></i></button></div></td></tr>
+      </tbody>
+      <tfoot>
+        <tr><th scope="row" colspan="3">Subtotal</th><td colspan="2">$26,800.00</td></tr>
+        <tr><th scope="row" colspan="3">Freight</th><td colspan="2">$640.00</td></tr>
+        <tr><th scope="row" colspan="3">Total</th><td colspan="2"><strong>$27,440.00</strong></td></tr>
+      </tfoot>
+    </table>
+  </div>
+</section>
+<section data-example="Highlighted" data-description="table--highlight-info draws attention to a table that changed.">
+  <div class="table table--highlight-info table--condensed">
+    <table>
+      <thead><tr><th>Series</th><th>List price</th><th>Your price</th></tr></thead>
+      <tbody><tr><td>LX-500 louvers</td><td>$212.00</td><td>$171.72</td></tr><tr><td>LX-700 louvers</td><td>$248.00</td><td>$200.88</td></tr></tbody>
+    </table>
+  </div>
+</section>

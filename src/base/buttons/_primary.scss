@@ -1,0 +1,60 @@
+@use "../../tokens/mixins" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<button class="button button--primary">Primary Button Text</button>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.button--primary {
+  color: var(--color-text-700);
+  background-color: var(--color-primary-050);
+  border-color: var(--color-primary-400);
+  text-shadow: none;
+
+  &:hover {
+    @include glow-shadow(primary);
+    color: var(--color-text-700);
+    background-color: var(--color-primary-025);
+    border-color: var(--color-primary-400);
+  }
+
+  &:active {
+    @include glow-shadow();
+    background-color: #fff;
+  }
+
+  // Dark fill with white text and an orange arrow chip. White on primary-400
+  // was 3.09:1; on primary-900 it's 14.6:1. Decision 1K, 2026-12.
+  &.button--cta {
+    @include button-cta-arrow(var(--color-primary-400));
+  }
+
+  &.button--cta:not(:focus-visible) {
+    color: #fff;
+    text-shadow: var(--text-shadow-400);
+    background-color: var(--color-primary-900);
+    border-color: var(--color-primary-900);
+
+    &:hover {
+      color: var(--color-text-700);
+      background-color: var(--color-primary-025);
+      border-color: var(--color-primary-400);
+      text-shadow: none;
+    }
+
+    &:active {
+      background-color: #fff;
+    }
+  }
+
+  .button__counter {
+    background-color: var(--color-primary-400);
+  }
+}

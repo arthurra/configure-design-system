@@ -1,0 +1,44 @@
+<!--
+  @component Avatar
+  @group components
+  @source Configure.Client components/_avatar.scss (canonical) + unmerged branch mockup/user-profile-form (editable)
+  @summary People, company logos and product thumbnails. Circles are people, avatar--square is a product, avatar--rect is a company logo. Groups overlap; editable avatars invite a new upload.
+-->
+<section data-example="Shapes" data-description="The default circle is a person. avatar--square is a product or QR code; the image is contained, not cropped. avatar--rect is a 2:1 company logo, as on promoter cards.">
+  <div class="flex flex--block-center">
+    <div class="avatar avatar--lg"><img src="https://placehold.co/192x192/png?text=JR" alt="Jordan Reyes"></div>
+    <div class="avatar avatar--lg avatar--square"><img src="https://placehold.co/192x192/ffffff/53555c/png?text=SQ-120" alt="Northline SQ-120 inline fan"></div>
+    <div class="avatar avatar--lg avatar--rect"><img src="https://placehold.co/384x192/ffffff/082f56/png?text=Northwind" alt="Northwind Electric Supply"></div>
+  </div>
+</section>
+<section data-example="Sizes" data-description="avatar--xs 2rem, --sm 3rem, default 4.5rem, --md 5rem, --lg 6rem, --xl 9rem, --xxl 12rem. Shapes take the same sizes; avatar--rect is twice as wide as it is tall.">
+  <div class="flex flex--block-center">
+    <div class="avatar avatar--xs"><img src="https://placehold.co/96x96/png?text=XS" alt="Extra small"></div>
+    <div class="avatar avatar--sm"><img src="https://placehold.co/96x96/png?text=SM" alt="Small"></div>
+    <div class="avatar"><img src="https://placehold.co/192x192/png?text=Default" alt="Default"></div>
+    <div class="avatar avatar--md"><img src="https://placehold.co/192x192/png?text=MD" alt="Medium"></div>
+    <div class="avatar avatar--lg"><img src="https://placehold.co/192x192/png?text=LG" alt="Large"></div>
+    <div class="avatar avatar--xl"><img src="https://placehold.co/288x288/png?text=XL" alt="Extra large"></div>
+    <div class="avatar avatar--xxl"><img src="https://placehold.co/384x384/png?text=XXL" alt="Extra extra large"></div>
+  </div>
+</section>
+<section data-example="Group">
+  <div class="avatar-group">
+    <div class="avatar"><img src="https://placehold.co/96x96/png?text=JR" alt="Jordan Reyes"></div>
+    <div class="avatar"><img src="https://placehold.co/96x96/png?text=AK" alt="Avery Kim"></div>
+    <div class="avatar"><img src="https://placehold.co/96x96/png?text=SL" alt="Sam Lee"></div>
+  </div>
+</section>
+<section data-example="Add button" data-description="avatar--button is an empty, dashed slot for adding a person or logo.">
+  <div class="avatar-group">
+    <div class="avatar"><img src="https://placehold.co/96x96/png?text=JR" alt="Jordan Reyes"></div>
+    <div class="avatar"><img src="https://placehold.co/96x96/png?text=AK" alt="Avery Kim"></div>
+    <button class="avatar avatar--button" aria-label="Add a team member"><i class="fa-solid fa-plus avatar__button-icon" aria-hidden="true"></i></button>
+  </div>
+</section>
+<section data-example="Editable" data-description="Shows an Edit overlay on hover or focus, in any shape. Change the word with --avatar-edit-label.">
+  <div class="flex flex--block-center">
+    <button class="avatar avatar--xl avatar--editable" style="--avatar-edit-label: 'Change'"><img src="https://placehold.co/288x288/png?text=Photo" alt="Profile photo"></button>
+    <button class="avatar avatar--xl avatar--rect avatar--editable"><img src="https://placehold.co/576x288/ffffff/082f56/png?text=Company+logo" alt="Company logo"></button>
+  </div>
+</section>

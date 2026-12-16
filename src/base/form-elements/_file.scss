@@ -1,0 +1,138 @@
+@use "form-group" as *;
+@use "../../tokens/mixins" as *;
+@use "../../base/typography" as *;
+@use "../../components/tooltip" as *;
+
+/* ---------------------------------------- */
+/*                 EXAMPLE                  */
+/* ---------------------------------------- */
+
+/*
+<div class="form-group form-group--file">
+  <label for="images" class="form-group__label">
+    <span class="form-group__label-text">Upload Images</span>
+    <span class="form-group__description">Form group description and help text</span>
+    <span class="form-group__error-message">
+      This field is required
+    </span>
+  </label>
+  <label for="images" class="form-group__input">
+    <input type="file" id="images" name="images" class="form-group__file" multiple>
+    <span class="form-group__file-icon">
+      <i class="far fa-cloud-upload"></i>
+    </span>
+    <span class="form-group__file-label">
+      Drag or click to upload files
+    </span>
+  </label>
+</div>
+*/
+
+/* ---------------------------------------- */
+/*                  STYLES                  */
+/* ---------------------------------------- */
+
+.form-group--file {
+  grid-template-areas:
+    "label             label         label"
+    "field-icon-start  field         field-icon-end"
+    "file-list         file-list     file-list";
+
+  @include mq(medium) {
+    width: 100%;
+  }
+
+  &:focus-within .form-group__input {
+    outline: none;
+    border-color: var(--color-primary-400);
+    box-shadow: 0 0 0 var(--space-025) var(--color-primary-050),
+      inset 0 0 0 var(--border-width) #fff;
+  }
+
+  .form-group {
+    &__input {
+      --border-style: dashed;
+      width: 100%;
+      padding: var(--space-100);
+      display: grid;
+      grid-template-areas:
+        "icon"
+        "text";
+      place-items: center;
+    }
+
+    &__file {
+      grid-area: field-icon-start / field-icon-start / field-icon-end /
+        field-icon-end;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      opacity: 0;
+      text-align: center;
+
+      &:hover + .form-group__input {
+        color: var(--color-text-100);
+        background-color: var(--color-primary-050);
+        border-color: var(--color-primary-400);
+        box-shadow: inset 0 0 0 var(--border-width) #fff;
+      }
+    }
+
+    &__file-icon {
+      grid-area: icon;
+      font-size: var(--fs-600);
+      color: var(--color-text-025);
+    }
+
+    &__file-label {
+      @include body-text;
+      grid-area: text;
+      color: var(--color-text-050);
+    }
+
+    &__file-list {
+      grid-area: file-list;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-050);
+      width: 100%;
+      margin: 0;
+      margin-top: var(--space-100);
+      padding: 0;
+    }
+
+    &__file-list-item {
+      display: flex;
+      place-items: center;
+      gap: var(--space-050);
+      color: var(--color-text-100);
+      padding: var(--space-050);
+      border: var(--border);
+      border-radius: var(--border-radius-400);
+      background-color: var(--color-gray-010);
+    }
+
+    // TODO: refactor this to be more generic for layout and use button classes for styling
+    &__file-list-item-button {
+      @include tooltip;
+      @include tooltip-end; // sits at the row's end; a centred bubble overflowed the page
+      appearance: none;
+      aspect-ratio: 1;
+      display: flex;
+      place-items: center;
+      margin-left: auto;
+      padding: var(--space-025);
+      color: var(--color-danger-400);
+      border: var(--border-width) var(--border-style) transparent;
+      background-color: #fff;
+      border-radius: var(--border-radius-100);
+      transition: color var(--transition-duration)
+        var(--transition-timing-function);
+
+      &:hover {
+        color: var(--color-danger-700);
+      }
+    }
+  }
+}

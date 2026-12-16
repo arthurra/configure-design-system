@@ -1,0 +1,99 @@
+@use "../tokens/mixins" as *;
+
+.config-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-150);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+
+  &-group {
+    &__title {
+      margin-bottom: var(--space-025);
+      text-transform: capitalize;
+
+      &-key {
+        font-weight: bold;
+      }
+    }
+  }
+
+  &__variation-list-container {
+    position: relative;
+  }
+
+  &__variation-list {
+    transition: all var(--transition-duration) var(--transition-timing-function);
+  }
+
+  &__variation-list {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--space-050);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    .config-list__variation-list-container--scroll & {
+      padding-inline-end: var(--space-250);
+
+      &.is-scrolling {
+        padding-inline-start: var(--space-250);
+      }
+    }
+  }
+
+  &__variation-button {
+    position: relative;
+    width: 15ch;
+    height: 100%;
+    font-size: 85%;
+    font-weight: 500;
+    text-transform: capitalize;
+  }
+}
+
+.config-list__variation-scroll-button {
+  @include focus;
+  display: none;
+  position: absolute;
+  top: 0;
+  width: var(--space-250);
+  height: 100%;
+  font-weight: 700;
+  background-color: #fff;
+  border: var(--button-border-width) var(--border-style) transparent;
+  z-index: var(--z-sticky);
+  transition: all var(--transition-duration) var(--transition-timing-function);
+
+  .is-scrolling &:first-child {
+    display: flex;
+  }
+
+  .config-list__variation-list-container--scroll:not(.is-max-scroll)
+    &:last-child {
+    display: flex;
+  }
+
+  &:hover {
+    font-size: 125%;
+  }
+
+  &:first-child {
+    left: 0;
+
+    &:active {
+      text-indent: -0.5ch;
+    }
+  }
+
+  &:last-child {
+    right: 0;
+
+    &:active {
+      text-indent: 0.5ch;
+    }
+  }
+}

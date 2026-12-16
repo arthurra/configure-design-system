@@ -1,0 +1,21 @@
+.social-link {
+  &--linkedin {
+    color: var(--color-blue-300);
+  }
+
+  &--instagram {
+    color: var(--color-purple-400);
+  }
+
+  &--facebook {
+    color: var(--color-blue-400);
+  }
+
+  &--x-twitter {
+    color: var(--color-gray-900);
+  }
+
+  &--youtube {
+    color: var(--color-red-400);
+  }
+}

@@ -1,0 +1,28 @@
+.button--text:not(:hover, :focus-visible) {
+  border-color: transparent;
+  background-color: transparent;
+
+  &.button--primary {
+    color: var(--color-primary-400);
+  }
+
+  &.button--secondary {
+    color: var(--color-secondary-400);
+  }
+
+  &.button--success {
+    color: var(--color-success-400);
+  }
+
+  &.button--warning {
+    color: var(--color-warning-400);
+  }
+
+  &.button--danger {
+    color: var(--color-danger-400);
+  }
+
+  &.button--info {
+    color: var(--color-info-400);
+  }
+}

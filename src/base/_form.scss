@@ -1,0 +1,35 @@
+@use "../tokens/mixins" as *;
+
+.form {
+  --form-space: var(--space-150);
+
+  @include mq(small) {
+    width: 100%;
+  }
+
+  display: grid;
+  gap: var(--form-space);
+  width: 50%;
+
+  &__footer {
+    // Action row. Source: Atlas base/form/_form-footer.css (.form-footer),
+    // merged 2026-12. Flex utilities on the footer still override this.
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-100);
+    @include anti-container;
+    @include mq(small) {
+      margin-top: var(--form-space);
+    }
+    margin-top: var(--form-space);
+    padding-top: var(--form-space);
+    border-top: var(--border);
+    background-color: #fff;
+
+    &--sticky {
+      position: sticky;
+      bottom: 0;
+    }
+  }
+}

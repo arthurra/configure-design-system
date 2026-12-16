@@ -1,0 +1,69 @@
+<!--
+  @component File upload
+  @group forms
+  @source Configure.Client base/form-elements/_file.scss (canonical)
+  @summary A dashed drop zone over a hidden file input, with an optional list of chosen files.
+-->
+<section data-example="Default">
+  <div class="form-group form-group--file">
+    <label for="file-spec-sheets" class="form-group__label">
+      <span class="form-group__label-text">Spec Sheets</span>
+      <span class="form-group__description">PDF, up to 20 MB each.</span>
+      <span class="form-group__error-message">Upload at least one spec sheet</span>
+    </label>
+    <label for="file-spec-sheets" class="form-group__input">
+      <input type="file" id="file-spec-sheets" name="spec-sheets" class="form-group__file" accept="application/pdf" multiple>
+      <span class="form-group__file-icon">
+        <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+      </span>
+      <span class="form-group__file-label">Drag or click to upload files</span>
+    </label>
+  </div>
+</section>
+
+<section data-example="With file list" data-description="List chosen files in form-group__file-list. Each item can carry a remove button.">
+  <div class="form-group form-group--file">
+    <label for="file-submittals" class="form-group__label">
+      <span class="form-group__label-text">Submittal Documents</span>
+    </label>
+    <label for="file-submittals" class="form-group__input">
+      <input type="file" id="file-submittals" name="submittals" class="form-group__file" multiple>
+      <span class="form-group__file-icon">
+        <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+      </span>
+      <span class="form-group__file-label">Drag or click to upload files</span>
+    </label>
+    <ul class="form-group__file-list">
+      <li class="form-group__file-list-item">
+        <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+        CU-36-16 Spec Sheet.pdf
+        <button type="button" class="form-group__file-list-item-button" aria-label="Remove CU-36-16 Spec Sheet.pdf">
+          <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+        </button>
+      </li>
+      <li class="form-group__file-list-item">
+        <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+        AH-36-VS Install Guide.pdf
+        <button type="button" class="form-group__file-list-item-button" aria-label="Remove AH-36-VS Install Guide.pdf">
+          <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+        </button>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section data-example="Invalid">
+  <div class="form-group form-group--file invalid">
+    <label for="file-tax-cert" class="form-group__label">
+      <span class="form-group__label-text">Tax Exemption Certificate</span>
+      <span class="form-group__error-message">Upload the signed certificate</span>
+    </label>
+    <label for="file-tax-cert" class="form-group__input">
+      <input type="file" id="file-tax-cert" name="tax-certificate" class="form-group__file" accept="application/pdf,image/*" required>
+      <span class="form-group__file-icon">
+        <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+      </span>
+      <span class="form-group__file-label">Drag or click to upload a file</span>
+    </label>
+  </div>
+</section>

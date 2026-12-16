@@ -1,0 +1,53 @@
+@use "../tokens/mixins" as *;
+@use "../tokens/spacing" as *;
+
+.grid {
+  @include grid;
+
+  @include mq(small) {
+    grid-auto-flow: row;
+
+    &[style*="--col"] {
+      grid-template-columns: auto !important;
+    }
+  }
+
+  &[style] {
+    grid-auto-flow: dense;
+  }
+
+  &[style*="--col"] {
+    grid-template-columns: repeat(var(--col), 1fr);
+  }
+
+  &[style*="--row"] {
+    grid-template-rows: repeat(var(--row), 1fr);
+  }
+
+  &--responsive {
+    --min: 13rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(50%, var(--min)), 1fr));
+    grid-auto-flow: dense;
+    gap: var(--space-100);
+  }
+
+  &--column {
+    grid-auto-flow: row;
+  }
+
+  &--mobile-column {
+    @include mq(small) {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  &--inline-stretch {
+    justify-content: stretch !important;
+  }
+}
+
+@each $scale, $size in $space-scale {
+  .grid--gap-#{$scale} {
+    gap: var(--space-#{$scale});
+  }
+}

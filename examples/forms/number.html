@@ -1,0 +1,51 @@
+<!--
+  @component Number stepper
+  @group forms
+  @source Configure.Client base/form-elements/_number.scss (canonical; replaces Atlas form-group--stepper)
+  @summary A number field with minus and plus buttons on either side.
+-->
+<section data-example="Default" data-description="The buttons are form-group__button--start and --end. Wire them to step the value in script.">
+  <div class="form-group form-group--number">
+    <label for="num-qty" class="form-group__label">
+      <span class="form-group__label-text">Quantity</span>
+    </label>
+    <input type="number" id="num-qty" name="quantity" class="form-group__input" min="1" step="1" value="4">
+    <button type="button" class="form-group__button form-group__button--start" aria-label="Subtract 1">
+      <i class="fa-solid fa-minus" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="form-group__button form-group__button--end" aria-label="Add 1">
+      <i class="fa-solid fa-plus" aria-hidden="true"></i>
+    </button>
+  </div>
+</section>
+
+<section data-example="Buttons only" data-description="A readonly field (as in the cart) changes only through the buttons. It still takes keyboard focus.">
+  <div class="form-group form-group--number">
+    <label for="num-cart-qty" class="form-group__label">
+      <span class="form-group__label-text">Qty in Cart</span>
+    </label>
+    <input type="number" id="num-cart-qty" name="cart-quantity" class="form-group__input" min="1" step="1" value="2" readonly>
+    <button type="button" class="form-group__button form-group__button--start" aria-label="Subtract 1">
+      <i class="fa-solid fa-minus" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="form-group__button form-group__button--end" aria-label="Add 1">
+      <i class="fa-solid fa-plus" aria-hidden="true"></i>
+    </button>
+  </div>
+</section>
+
+<section data-example="With a state">
+  <div class="form-group form-group--number form-group--warning">
+    <label for="num-pallets" class="form-group__label">
+      <span class="form-group__label-text">Pallets</span>
+      <span class="form-group__description">Over 6 pallets ships LTL.</span>
+    </label>
+    <input type="number" id="num-pallets" name="pallets" class="form-group__input" min="1" step="1" value="8">
+    <button type="button" class="form-group__button form-group__button--start" aria-label="Subtract 1">
+      <i class="fa-solid fa-minus" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="form-group__button form-group__button--end" aria-label="Add 1">
+      <i class="fa-solid fa-plus" aria-hidden="true"></i>
+    </button>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+$type-scale: (
+  // mostly augmented fourth
+  100: 0.75rem,
+  200: 0.875rem,
+  300: 1rem,
+  400: 1.25rem,
+  500: 2rem,
+  600: 2.5rem,
+  700: 4rem,
+  800: 5.5rem,
+  900: 8rem
+);
+
+$font-families: (
+  title: (
+    "'DM Sans'",
+    system-ui,
+    -apple-system,
+    sans-serif,
+  ),
+  title-alt: (
+    "'Barlow'",
+    system-ui,
+    -apple-system,
+    sans-serif,
+  ),
+  text: (
+    "'DM Sans'",
+    system-ui,
+    -apple-system,
+    sans-serif,
+  ),
+  mono: (
+    "'DM Mono'",
+    monospace,
+  ),
+  icon: (
+    "'Font Awesome 6 Pro'",
+    "'Font Awesome 6 Free'",
+  ),
+);
