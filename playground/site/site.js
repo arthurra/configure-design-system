@@ -140,6 +140,28 @@ function sourceLine(partials, file) {
   return partials.map((p) => `<code>${p}</code>`).join(" ");
 }
 
+// "In the apps" is generated from the usage audit (scripts/usage-audit.py). It has no hand-written text.
+function inTheApps(u) {
+  const n = (x) => x.toLocaleString("en-US");
+  const rows = u.apps.filter((a) => a.elements).map((a) => `<tr><td><code>${esc(a.repository)}</code></td><td>${esc(a.what)}</td><td>${n(a.viewsUsing)} of ${n(a.views)}</td><td>${n(a.elements)}</td></tr>`).join("");
+  return `<h2 id="in-the-apps">In the apps</h2>
+    <p class="prose">The apps contained ${n(u.total.elements)} of these elements, in ${n(u.total.viewsUsing)} of ${n(u.total.views)} views.</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Repository</th><th scope="col">App</th><th scope="col">Views that used it</th><th scope="col">Elements</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="example__note">${esc(u.method)} Measured ${esc(u.measured)}.</p>`;
+}
+
+// Adds the measured use of each modifier to the hand-written modifier table.
+function addUsageColumns(table, u) {
+  if (!table) return;
+  const by = Object.fromEntries(u.modifiers.map((m) => [m.class, m]));
+  table.querySelector("thead tr").insertAdjacentHTML("beforeend", `<th scope="col">Uses in the apps</th><th scope="col">Most common labels</th>`);
+  for (const tr of table.querySelectorAll("tbody tr")) {
+    const m = by[tr.querySelector("code")?.textContent];
+    const labels = (m?.labels ?? []).slice(0, 3).map(([l]) => esc(l)).join(", ");
+    tr.insertAdjacentHTML("beforeend", `<td>${m ? m.uses.toLocaleString("en-US") : "0"}</td><td>${labels || `<span class="planned">No text label</span>`}</td>`);
+  }
+}
+
 function sidebar(files, current) {
   const planned = (items) => items.map((i) => `<li><span>${i} <small class="planned">· planned</small></span></li>`).join("");
   const groups = {};
@@ -191,6 +213,8 @@ async function component() {
   const guideFile = file.replace(".html", ".md");
   const [html, guides, sources] = await Promise.all([text(`examples/${file}`), json("examples/guides.json"), json("src/index.json")]);
   const md = guides.includes(guideFile) ? await text(`examples/${guideFile}`) : null;
+  const usageFile = file.replace(".html", ".usage.json");
+  const usage = guides.includes(usageFile) ? await json(`examples/${usageFile}`) : null;
   const { meta, sections } = parseExample(html);
   const guide = parseGuide(md);
   const tokens = await tokensFor(name, sources);
@@ -210,12 +234,15 @@ async function component() {
       ${decisions.length ? `<dt>Shaped by</dt><dd>${decisions.map((d) => `<a href="../decisions.html">Decision ${d}: ${esc(DECISIONS[d] ?? "")}</a>`).join(", ")}</dd>` : ""}
       <dt>Source</dt><dd>${sourceLine(tokens.partials, file)}</dd>
     </dl>
-    ${guide.sections.length ? "" : `<p class="page__gap">The usage guidance for this component is not written. It is a stage 2 task. The Button page shows a page with guidance.</p>`}
-    ${guidePart("When to use")}${guidePart("When not to use")}
+    ${guide.sections.length ? "" : `<p class="page__gap">The use of this component in the apps is not measured. It is a stage 2 task. The Button page shows a measured page.</p>`}
+    ${usage ? inTheApps(usage) : ""}
+    ${guidePart("Conventions in the apps")}${guidePart("Where the apps did not agree")}
     <h2 id="examples">Examples</h2><div id="examples-list"></div>
-    ${guidePart("Modifiers")}${guidePart("Accessibility")}
+    ${guidePart("Modifiers")}${guidePart("Accessibility")}${guidePart("Changes in the merge")}
     ${tokens.total ? `<h2 id="tokens">Tokens</h2><p class="prose">The partials of this component use ${tokens.total} tokens.</p>
       <dl class="tokens">${tokens.groups.map(([label, list]) => `<dt>${label}</dt><dd>${list.map((t) => `<code>${t}</code>`).join("")}</dd>`).join("")}</dl>` : ""}`;
+
+  if (usage) addUsageColumns(body.querySelector("#modifiers + .prose table"), usage);
 
   const list = body.querySelector("#examples-list");
   for (const s of sections) {

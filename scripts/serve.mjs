@@ -2,7 +2,7 @@
 // Zero-dependency static server for the playground.
 //   node scripts/serve.mjs [port]   → http://localhost:4310/playground/
 // Also serves /examples/index.json: every examples/<group>/<name>.html file,
-// /examples/guides.json: every examples/<group>/<name>.md guidance file,
+// /examples/guides.json: every guidance file (<name>.md) and usage audit (<name>.usage.json),
 // and /src/index.json: every Sass partial, so pages can list the tokens a component uses.
 import { createServer } from "node:http";
 import { readFile, readdir, stat } from "node:fs/promises";
@@ -42,7 +42,7 @@ createServer(async (req, res) => {
     }
     if (url.pathname === "/examples/guides.json") {
       res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" });
-      return res.end(JSON.stringify(await listExamples(".md")));
+      return res.end(JSON.stringify([...(await listExamples(".md")), ...(await listExamples(".usage.json"))].sort()));
     }
     if (url.pathname === "/src/index.json") {
       res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" });

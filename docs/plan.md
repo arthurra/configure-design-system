@@ -101,15 +101,19 @@ Settles the page design before the generator is built around it. Plain HTML in `
 - [x] Home page in neutral chrome: `playground/site/index.html`
 - [x] Component page in neutral chrome: `playground/site/component.html`. One template renders all 30 example files. Button is the only page with guidance
 - [x] Decide the chrome typeface: the system's own
-- [ ] Review and agree the design
+- [ ] Review and agree the design. Reviewed 2026-12-16: the page layout is liked. Open: the voice of the home page copy, and Ryan's view of the evidence-based Button page
 
 What the prototype established, for review:
 
 - The frame loads `dist/configure-tokens.css` only: the system's tokens with none of its element or component rules. `scripts/build-tokens.mjs` writes that file as part of `npm run build`.
 - Each example renders in its own iframe with the full stylesheet. A breakpoint in an example responds to the width of its frame, not the window, so the site needs a width control on layout examples.
-- Proposed page schema: a guidance file next to each example file, `examples/<group>/<name>.md`, with `## When to use`, `## When not to use`, `## Modifiers` and `## Accessibility`, and a `decisions:` line that links the page to the decisions log. `examples/components/button.md` is the sample, and its guidance is a draft.
+- Page schema, revised after review (2026-12-16): guidance must rest on evidence from the apps, or it reads as contrived. Each component gets two files beside its example file:
+  - `<name>.usage.json`, written by `scripts/usage-audit.py`. It counts how the six app repositories used the component: views, elements, modifiers, common labels and accessibility checks. The page shows it under "In the apps" with no hand-written text.
+  - `<name>.md`, the guidance. Its sections are `## Conventions in the apps` (each convention beside its evidence), `## Where the apps did not agree` (no rule is set there without a design decision), `## Modifiers`, `## Accessibility` and `## Changes in the merge`, plus a `decisions:` line that links the page to the decisions log.
+  - `examples/components/button.md` and `button.usage.json` are the sample. The first draft of the Button guidance, written without evidence, had two rules that the apps contradict.
 - The "Tokens" section of a page is generated from the component's partials. The "Came from" line is the `@source` tag.
 - The home page counts its components, examples and tokens from the source. The app screens are placeholders.
+- The home page's live example is the product search layout (`layouts/filters.html`). The first choice, the master list, was replaced after review because of its selected-row styling.
 
 To view: `npm run playground`, then open `http://localhost:4310/playground/site/`.
 - [ ] Write down what the prototype settled, as two guides:
@@ -124,7 +128,8 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 - [ ] Finish the list of technical names in `writing.md` as new terms come up
 - [ ] Add `scripts/check-prose.mjs`: a lint for the countable rules (sentence and paragraph length, contractions, semicolons, Latin abbreviations, the words to replace)
 - [ ] Bring the existing reference copy in line with those rules: `docs/conventions.md`, and the `@summary` and `data-description` text in all 30 example files
-- [ ] Usage guidance for every component: when to use, when not to, accessibility notes. Today each example file has only a one-line summary
+- [ ] Run `scripts/usage-audit.py` for every component and commit each `<name>.usage.json`. The script's checks are written for buttons, so extend them for each component
+- [ ] Write the guidance file for every component from its audit: conventions with evidence, where the apps did not agree, modifiers, accessibility, changes in the merge
 - [ ] Modernize Sass: `sass:map` instead of global `map-get`, and fix the mixed-declaration warnings ahead of Dart Sass 3
 - [ ] Replace the invented `ridgelinemech.com` addresses in examples with `example.com`, in case the domain is real
 
@@ -170,6 +175,9 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 
 | Question | Needed by | Notes |
 |---|---|---|
+| How should the home page copy sound? | Stage 1 | Ryan did not like the tone of the first draft. Options drafted in the portfolio's first-person voice, 2026-12-16 |
+| Should the success CTA match the primary and secondary CTAs? | Stage 2 | The apps used the CTA modifier 5 times, 4 of them on the success intent ("Add To Cart"). Decision 1 gave the primary and secondary CTAs a dark fill and an arrow chip. The success CTA has neither. Its contrast passes (9.42:1) |
+| Which intents does a rule separate: primary and success shared "Save" and "Add" | Stage 2 | From the Button audit. A design decision, not a writing task |
 | Is "so one designer and three engineers could ship" a fair claim? | Stage 4 | The causal framing was drafted for Ryan, not taken from his material |
 | Generator: Eleventy or Astro? | Stage 3 | Eleventy unless interactive pieces are needed |
 | Hosting | Stage 5 | GitHub Pages is the obvious fit for a public repo |
