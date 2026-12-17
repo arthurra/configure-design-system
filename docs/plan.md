@@ -40,6 +40,17 @@ Working headline:
 
 Summary and when to use it, then each example as a live preview in an isolated frame with a show-code toggle and copy button. Below that: modifiers, accessibility notes, the tokens it uses, and a provenance line (where it came from and which decision shaped it).
 
+### Writing style
+
+Two voices, by section:
+
+| Where | Voice |
+|---|---|
+| Component, token, guideline and utility pages; example summaries and notes; usage guidance | ASD-STE100 Simplified Technical English, Issue 9, as the guide |
+| Welcome page and Story section | Everyday voice, matched to the portfolio, résumé and experience profile |
+
+The specification is at <https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf>. It is copyrighted, so keep any local copy out of this repo. The working rules for this project are not written yet: see stage 2.
+
 ### Navigation
 
 A left sidebar grouped as Story, Foundations, Components, Forms, Layouts and Utilities, plus search. Story comes first.
@@ -56,6 +67,7 @@ A left sidebar grouped as Story, Foundations, Components, Forms, Layouts and Uti
 | 2026-12-16 | Product names | "Configure marketplace" everywhere a reader sees it. Atlas was the original app's codename and appears only in the Story section |
 | 2026-12-16 | Repo | Public, so the case study can link to the source as well as the site |
 | 2026-12-16 | Customer data | Not a concern. Configure, Inc. is no longer in business and had no real customers, so no anonymizing pass is planned |
+| 2026-12-16 | Writing style | Reference copy follows ASD-STE100 Simplified Technical English (Issue 9) as its guide. The welcome page and the Story section use a more everyday voice to engage the reader |
 
 ### Facts the copy must respect
 
@@ -91,6 +103,8 @@ Settles the page design before the generator is built around it. Plain HTML in `
 
 - [ ] Example pages for the 18 components without one: back-link, chat, config-list, counter, dashboard, kvp, loading-spinner, media-carousel, media-player, menu, menu-button, pagination, product-tile, social-link, tabs, tile, toggle-tag, tooltip. Their markup is in each partial's `EXAMPLE` comment
 - [ ] Token and typography pages
+- [ ] Read ASD-STE100 Issue 9 from a local copy (the site blocks automated access) and write the working rules for this project into this file, including how design-system terms such as "token" and "modifier" are treated
+- [ ] Bring the existing reference copy in line with those rules: `docs/conventions.md`, and the `@summary` and `data-description` text in all 30 example files
 - [ ] Usage guidance for every component: when to use, when not to, accessibility notes. Today each example file has only a one-line summary
 - [ ] Modernize Sass: `sass:map` instead of global `map-get`, and fix the mixed-declaration warnings ahead of Dart Sass 3
 - [ ] Replace the invented `ridgelinemech.com` addresses in examples with `example.com`, in case the domain is real
@@ -130,6 +144,7 @@ Settles the page design before the generator is built around it. Plain HTML in `
 |---|---|---|
 | Chrome typeface: the system's own (DM Sans, Barlow, DM Mono) or a plain system font? | Stage 1 | Suggested: the system's typefaces and spacing tokens, without its color |
 | Is "so one designer and three engineers could ship" a fair claim? | Stage 4 | The causal framing was drafted for Ryan, not taken from his material |
+| How strictly to apply the ASD-STE100 dictionary of approved words, as opposed to its writing rules? | Stage 2 | Design-system terms are not in an aerospace dictionary. To settle once the specification has been read |
 | Generator: Eleventy or Astro? | Stage 3 | Eleventy unless interactive pieces are needed |
 | Hosting | Stage 5 | GitHub Pages is the obvious fit for a public repo |
 | Do the old apps still run locally, for screenshots? | Stage 4 | Not checked |
