@@ -155,7 +155,7 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 
 ### Stage 5: Launch
 
-- [ ] Create the public repo and push
+- [ ] Make the repo public. It exists as a private backup since 2026-12-16: `github.com/arthurra/configure-design-system`, with `main` and `v0.1` pushed
 - [ ] Choose hosting and publish the site
 - [ ] Quality pass on the site's own frame: responsive layout and accessibility
 - [ ] Final check for secrets and licensed assets before the first push
@@ -171,7 +171,7 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 |---|---|---|
 | Reactions to the prototype | Stage 1 | The page design is his decision |
 | Screens of the Configure marketplace and seller tools | Stage 4 | Existing screenshots, or confirmation that the old apps can run locally |
-| A GitHub repo and a hosting choice | Stage 5 | Creating and pushing need his go-ahead |
+| The go-ahead to make the repo public, and a hosting choice | Stage 5 | The private repo exists. Each push needs his go-ahead |
 | A read of the Story copy for accuracy | Stage 4 | Only he knows what happened |
 
 ## 5. Open questions
