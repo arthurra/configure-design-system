@@ -103,7 +103,7 @@ Settles the page design before the generator is built around it. Plain HTML in `
 - [x] Home page in neutral chrome: `playground/site/index.html`
 - [x] Component page in neutral chrome: `playground/site/component.html`. One template renders all 30 example files. Button is the only page with guidance
 - [x] Decide the chrome typeface: the system's own
-- [ ] Review and agree the design. Reviewed 2026-12-16: the page layout is liked. The first-person home page copy is approved. Open: Ryan's view of the Button page now that the examples come first and the evidence is folded at the end
+- [ ] Review and agree the design. Reviewed 2026-12-16: the page layout is liked. The first-person home page copy is approved. The evidence has its own page, by Ryan's decision. Open: his agreement to the component page as the model
 
 What the prototype established, for review:
 
@@ -112,7 +112,7 @@ What the prototype established, for review:
 - Page schema, revised after review (2026-12-16): guidance must rest on evidence from the apps, or it reads as contrived. Each component gets two files beside its example file:
   - `<name>.usage.json`, written by `scripts/usage-audit.py`. It counts how the six app repositories used the component: views, elements, modifiers, common labels and accessibility checks. The page shows it under "In the apps" with no hand-written text.
   - `<name>.md`, the guidance. Its sections are `## Conventions in the apps` (each convention beside its evidence), `## Where the apps did not agree` (no rule is set there without a design decision), `## Modifiers`, `## Accessibility` and `## Changes in the merge`, plus a `decisions:` line that links the page to the decisions log.
-  - Page order, revised after a second review (2026-12-16): the examples are the subject of the page and come first. Ryan found that the evidence sections, placed above the examples, distracted from them. The order is header, Examples, Modifiers (with one "Uses in the apps" column), Accessibility, Tokens, then "Evidence from the apps" as the last section. Each part of the evidence is closed until the reader opens it: use in each app, conventions, where the apps did not agree, changes in the merge. The header has one line, "In the apps", that links to the evidence.
+  - Page order, decided by Ryan 2026-12-16: the examples are the subject of the component page, and the evidence distracted from them, first above the examples and then folded at the end. The evidence now has a page of its own (`playground/site/evidence.html?c=<group>/<name>`, "Button in the apps"): use in each app, conventions, where the apps did not agree, changes in the merge. The component page is header, Examples, Modifiers (with one "Uses in the apps" column), Accessibility, Tokens. Its header has one line, "In the apps", that links to the evidence page.
   - `examples/components/button.md` and `button.usage.json` are the sample. The first draft of the Button guidance, written without evidence, had two rules that the apps contradict.
 - The "Tokens" section of a page is generated from the component's partials. The "Came from" line is the `@source` tag.
 - The home page counts its components, examples and tokens from the source. The app screens are placeholders.

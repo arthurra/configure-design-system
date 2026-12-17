@@ -161,14 +161,7 @@ code, kbd, pre { font-family: var(--site-ff-mono); font-weight: 500; font-size: 
 
 .example__note { max-width: var(--site-measure); margin-top: var(--space-025); color: var(--site-ink-2); }
 .example .frame { margin-top: var(--space-100); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-.folds { max-width: var(--site-measure); margin-top: var(--space-100); border-bottom: var(--border-width) solid var(--site-rule); }
-.fold { border-top: var(--border-width) solid var(--site-rule); }
-.fold summary { display: flex; align-items: center; gap: var(--space-050); min-height: 2.75rem; font-weight: 500; cursor: pointer; list-style: none; }
-.fold summary::-webkit-details-marker { display: none; }
-.fold summary svg { width: 0.75em; height: 0.75em; color: var(--site-ink-2); transition: rotate var(--transition-duration) var(--transition-timing-function); }
-.fold[open] summary svg { rotate: 90deg; }
-.fold .prose { padding-bottom: var(--space-150); }
-.fold .prose > :first-child { margin-top: 0; }
+.page__back { margin-bottom: var(--space-050); font-size: var(--fs-200); color: var(--site-ink-2); }
 .code { border: var(--border-width) solid var(--site-rule); border-top: 0; border-radius: 0 0 var(--border-radius-700) var(--border-radius-700); background: var(--site-surface); }
 .code summary { display: flex; align-items: center; gap: var(--space-050); min-height: 2.75rem; padding: 0 var(--space-100); font-size: var(--fs-200); font-weight: 500; cursor: pointer; list-style: none; }
 .code summary::-webkit-details-marker { display: none; }

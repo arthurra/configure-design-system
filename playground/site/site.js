@@ -149,20 +149,6 @@ function usePerApp(u) {
     <p class="example__note">${esc(u.method)} Measured ${esc(u.measured)}.</p>`;
 }
 
-// The evidence is the last section of the page, and each part of it is closed until the reader opens it.
-// The examples are the subject of the page. The evidence supports them.
-function evidence(usage, part) {
-  const fold = (label, html) => `<details class="fold"><summary>${CHEVRON} ${label}</summary><div class="prose">${html}</div></details>`;
-  const folds = [
-    usage && fold("Use in each app", usePerApp(usage)),
-    ...["Conventions in the apps", "Where the apps did not agree", "Changes in the merge"].map((t) => part(t) && fold(t, part(t).html)),
-  ].filter(Boolean);
-  if (!folds.length) return `<h2 id="evidence">Evidence from the apps</h2><p class="page__gap">The use of this component in the apps is not measured. It is a stage 2 task. The Button page shows a measured page.</p>`;
-  return `<h2 id="evidence">Evidence from the apps</h2>
-    <p class="prose">The modifier counts and the accessibility notes on this page come from the code of the Configure apps.</p>
-    <div class="folds">${folds.join("")}</div>`;
-}
-
 // Adds the measured use of each modifier to the hand-written modifier table.
 function addUsageColumns(table, u) {
   if (!table) return;
@@ -245,13 +231,12 @@ async function component() {
       <dt>Came from</dt><dd>${esc(meta.source ?? "Not recorded")}</dd>
       ${decisions.length ? `<dt>Shaped by</dt><dd>${decisions.map((d) => `<a href="../decisions.html">Decision ${d}: ${esc(DECISIONS[d] ?? "")}</a>`).join(", ")}</dd>` : ""}
       <dt>Source</dt><dd>${sourceLine(tokens.partials, file)}</dd>
-      ${usage ? `<dt>In the apps</dt><dd><a href="#evidence">${count(usage.total.elements)} uses in ${count(usage.total.viewsUsing)} of ${count(usage.total.views)} views</a></dd>` : ""}
+      ${usage ? `<dt>In the apps</dt><dd><a href="evidence.html?c=${file.replace(".html", "")}">${count(usage.total.elements)} uses in ${count(usage.total.viewsUsing)} of ${count(usage.total.views)} views</a></dd>` : ""}
     </dl>
     <h2 id="examples">Examples</h2><div id="examples-list"></div>
     ${guidePart("Modifiers")}${guidePart("Accessibility")}
     ${tokens.total ? `<h2 id="tokens">Tokens</h2><p class="prose">The partials of this component use ${tokens.total} tokens.</p>
-      <dl class="tokens">${tokens.groups.map(([label, list]) => `<dt>${label}</dt><dd>${list.map((t) => `<code>${t}</code>`).join("")}</dd>`).join("")}</dl>` : ""}
-    ${evidence(usage, part)}`;
+      <dl class="tokens">${tokens.groups.map(([label, list]) => `<dt>${label}</dt><dd>${list.map((t) => `<code>${t}</code>`).join("")}</dd>`).join("")}</dl>` : ""}`;
 
   if (usage) addUsageColumns(body.querySelector("#modifiers + .prose table"), usage);
 
@@ -273,8 +258,39 @@ async function component() {
   const toc = document.getElementById("toc");
   toc.innerHTML = `<h2>On this page</h2>${[...body.querySelectorAll("h2[id], h3[id]")].map((h) => `<a href="#${h.id}"${h.tagName === "H3" ? ' class="sub"' : ""}>${esc(h.textContent)}</a>`).join("")}`;
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
-  // A link to the evidence opens its first part, so the reader lands on content.
-  body.querySelector('a[href="#evidence"]')?.addEventListener("click", () => { const first = body.querySelector(".fold"); if (first) first.open = true; });
 }
 
-({ home, component })[document.body.dataset.page]?.();
+// The evidence page: how the apps used one component. It is a page of its own, linked from the component
+// page's header, so that the component page shows only the component.
+async function evidence() {
+  const files = await json("examples/index.json");
+  const wanted = `${new URLSearchParams(location.search).get("c") ?? "components/button"}.html`;
+  const file = files.includes(wanted) ? wanted : "components/button.html";
+  const back = `component.html?c=${file.replace(".html", "")}`;
+
+  const side = document.getElementById("side");
+  side.innerHTML = sidebar(files, file);
+  wireSidebar(side);
+
+  const [html, guides] = await Promise.all([text(`examples/${file}`), json("examples/guides.json")]);
+  const guideFile = file.replace(".html", ".md"), usageFile = file.replace(".html", ".usage.json");
+  const guide = parseGuide(guides.includes(guideFile) ? await text(`examples/${guideFile}`) : null);
+  const usage = guides.includes(usageFile) ? await json(`examples/${usageFile}`) : null;
+  const title = parseExample(html).meta.component ?? titleOf(file);
+  document.title = `${title} in the apps · Configure Design System`;
+
+  const part = (t) => guide.sections.find((s) => s.title === t);
+  const guidePart = (t, label = t) => (part(t) ? `<h2 id="${slug(label)}">${label}</h2><div class="prose">${part(t).html}</div>` : "");
+  const body = document.getElementById("body");
+  body.innerHTML = `
+    <p class="page__back"><a href="${back}">${esc(title)}</a> <span aria-hidden="true">/</span> In the apps</p>
+    <h1>${esc(title)} in the apps</h1>
+    ${usage ? `<p class="page__summary">The Configure apps contained ${count(usage.total.elements)} of these elements, in ${count(usage.total.viewsUsing)} of ${count(usage.total.views)} views.</p>
+      <h2 id="use-in-each-app">Use in each app</h2>${usePerApp(usage)}`
+      : `<p class="page__gap">The use of this component in the apps is not measured. It is a stage 2 task. The Button page shows a measured page.</p>`}
+    ${guidePart("Conventions in the apps", "Conventions")}${guidePart("Where the apps did not agree")}${guidePart("Changes in the merge")}`;
+
+  document.getElementById("toc").innerHTML = `<h2>On this page</h2>${[...body.querySelectorAll("h2[id]")].map((h) => `<a href="#${h.id}">${esc(h.textContent)}</a>`).join("")}`;
+}
+
+({ home, component, evidence })[document.body.dataset.page]?.();
