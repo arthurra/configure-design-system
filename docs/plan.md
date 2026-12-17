@@ -61,7 +61,7 @@ A left sidebar grouped as Story, Foundations, Components, Forms, Layouts and Uti
 
 | Date | Decision | Outcome |
 |---|---|---|
-| 2026-12-17 | Tag text and border (decision 11) | All tag text at one darkness, about 6:1 on its tint. The default tag's border matches the color tags. Archived stays lighter on purpose. Ryan chose L3 of `playground/options-tag-chip.html` and asked for the border |
+| 2026-12-17 | Tag text and border (decision 11) | All tag text at one darkness, about 6:1 on its tint. The default tag's border matches the color tags. The Archived status takes the default tag. Ryan chose L3 and then A2 of `playground/options-tag-chip.html`, and asked for the border |
 | 2026-12-17 | CTA fills (decision 10) | Each intent has a CTA with a mid-tone fill, a white label and a dark arrow chip. Replaces the dark fills of decision 1. `orange-500` was adjusted to carry a white label. Ryan chose set 7 of `playground/options-success-cta.html`, then a chip three steps from the fill for each intent |
 | 2026-12-15 | Nine visual design decisions | All applied. Log in `provenance.md` §7 and `playground/decisions.html` |
 | 2026-12-16 | Audience | Portfolio reader first, full reference underneath |

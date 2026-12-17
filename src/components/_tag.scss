@@ -133,13 +133,9 @@
   background-color: var(--color-purple-025);
 }
 
-// Archived reads as neutral, not an error. Source: SellerPortal.Python, 2024-11.
-// It keeps the lighter text and border that the default tag had before decision 11.
-.tag[data-status="Archived"] {
-  color: var(--color-text-050);
-  border-color: var(--color-gray-050);
-  background-color: var(--color-gray-025);
-}
+// The Archived status has no rule: it takes the default tag, which reads as
+// neutral and not as an error. SellerPortal.Python gave it a lighter gray in
+// 2024-11. Decision 11 removed that rule, 2026-12.
 
 // Tag button
 
