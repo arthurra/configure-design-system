@@ -68,6 +68,7 @@ A left sidebar grouped as Story, Foundations, Components, Forms, Layouts and Uti
 | 2026-12-16 | Repo | Public, so the case study can link to the source as well as the site |
 | 2026-12-16 | Customer data | Not a concern. Configure, Inc. is no longer in business and had no real customers, so no anonymizing pass is planned |
 | 2026-12-16 | Writing style | Reference copy follows ASD-STE100 Simplified Technical English (Issue 9) as its guide. The welcome page and the Story section use a more everyday voice to engage the reader |
+| 2026-12-16 | Dictionary strictness | Follow every writing rule. Replace a word the dictionary rejects when it gives an alternative. Keep design-system terms as a listed set of technical names. No word-by-word check of every page |
 
 ### Facts the copy must respect
 
@@ -104,7 +105,7 @@ Settles the page design before the generator is built around it. Plain HTML in `
 - [ ] Example pages for the 18 components without one: back-link, chat, config-list, counter, dashboard, kvp, loading-spinner, media-carousel, media-player, menu, menu-button, pagination, product-tile, social-link, tabs, tile, toggle-tag, tooltip. Their markup is in each partial's `EXAMPLE` comment
 - [ ] Token and typography pages
 - [x] Read ASD-STE100 Issue 9 and write the working rules for this project: [`writing.md`](writing.md)
-- [ ] Confirm how strictly to apply the dictionary of approved words, and finish the list of technical names in `writing.md`
+- [ ] Finish the list of technical names in `writing.md` as new terms come up
 - [ ] Add `scripts/check-prose.mjs`: a lint for the countable rules (sentence and paragraph length, contractions, semicolons, Latin abbreviations, the words to replace)
 - [ ] Bring the existing reference copy in line with those rules: `docs/conventions.md`, and the `@summary` and `data-description` text in all 30 example files
 - [ ] Usage guidance for every component: when to use, when not to, accessibility notes. Today each example file has only a one-line summary
@@ -146,7 +147,6 @@ Settles the page design before the generator is built around it. Plain HTML in `
 |---|---|---|
 | Chrome typeface: the system's own (DM Sans, Barlow, DM Mono) or a plain system font? | Stage 1 | Suggested: the system's typefaces and spacing tokens, without its color |
 | Is "so one designer and three engineers could ship" a fair claim? | Stage 4 | The causal framing was drafted for Ryan, not taken from his material |
-| How strictly to apply the ASD-STE100 dictionary of approved words? | Stage 2 | Working assumption in `writing.md`: follow every writing rule, replace words the dictionary rejects when it gives an alternative, and keep design-system terms as a listed set of technical names. Not yet confirmed |
 | Generator: Eleventy or Astro? | Stage 3 | Eleventy unless interactive pieces are needed |
 | Hosting | Stage 5 | GitHub Pages is the obvious fit for a public repo |
 | Do the old apps still run locally, for screenshots? | Stage 4 | Not checked |
