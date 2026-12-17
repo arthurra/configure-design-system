@@ -130,11 +130,11 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 
 ### Stage 2: Complete the source
 
-- [ ] Example pages for the 18 components without one: back-link, chat, config-list, counter, dashboard, kvp, loading-spinner, media-carousel, media-player, menu, menu-button, pagination, product-tile, social-link, tabs, tile, toggle-tag, tooltip. Their markup is in each partial's `EXAMPLE` comment
+- [x] Example pages for the 18 components without one (2026-12-17). Seven partials had an `EXAMPLE` comment. The markup of the others comes from the views of Configure.Client. All 48 example files have a page in the prototype
 - [ ] Token and typography pages
 - [x] Read ASD-STE100 Issue 9 and write the working rules for this project: [`writing.md`](writing.md)
 - [ ] Finish the list of technical names in `writing.md` as new terms come up
-- [ ] Add `scripts/check-prose.mjs`: a lint for the countable rules (sentence and paragraph length, contractions, semicolons, Latin abbreviations, the words to replace)
+- [x] Add `scripts/check-prose.mjs`: a lint for the countable rules (sentence and paragraph length, contractions, semicolons, Latin abbreviations, the words to replace). Run it with `npm run check:prose` (2026-12-17). The 18 new example files pass. The older reference copy has 40 findings in 18 files
 - [ ] Bring the existing reference copy in line with those rules: `docs/conventions.md`, and the `@summary` and `data-description` text in all 30 example files
 - [ ] Find which apps used each component, for its "Used in" line. Change `scripts/usage-audit.py` to take the classes of the markup and to write only the apps. Search for the classes in the partial, not the file name: the first trial searched for `tabs` and `pagination`, and the classes are `tab-container` and `pagination-button`
 - [ ] Write the guidance file for every component from its Sass: `## Modifiers`, `## Accessibility` and the `decisions:` line
@@ -186,6 +186,7 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 
 | Question | Needed by | Notes |
 |---|---|---|
+| Does the success counter pass contrast? | Stage 2 | `counter--success` puts `text-700` on `success-400`, about 2.2:1. The Approvals prototype is the only app that used it. Found 2026-12-17, not changed |
 | Two home page facts to confirm | Stage 4 | "The week I replaced Bootstrap" is from the proof-of-concept case study. "Kept them looking like one product" is an inference drafted for Ryan |
 | Generator: Eleventy or Astro? | Stage 3 | Eleventy unless interactive pieces are needed |
 | Hosting | Stage 5 | GitHub Pages is the obvious fit for a public repo |

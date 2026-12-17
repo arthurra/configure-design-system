@@ -1,0 +1,31 @@
+<!--
+  @component Toggle tag
+  @group components
+  @source Configure.Client · components/_toggle-tag.scss
+  @summary A tag that the user can select and clear. It is a checkbox with the shape of a tag.
+-->
+<section data-example="Clear and selected" data-description="A selected tag has a green fill and an icon. When the pointer is on a selected tag, a line through the text shows that a click clears it.">
+  <div class="flex flex--gap-050">
+    <label for="toggle-tag-fan" class="toggle-tag">
+      <input type="checkbox" id="toggle-tag-fan" class="toggle-tag__input" checked>
+      <span class="toggle-tag__label">
+        <span class="toggle-tag__label-text">HVLS fan</span>
+        <i class="fa-solid fa-xmark toggle-tag__control-icon" aria-hidden="true"></i>
+      </span>
+    </label>
+    <label for="toggle-tag-rtu" class="toggle-tag">
+      <input type="checkbox" id="toggle-tag-rtu" class="toggle-tag__input" checked>
+      <span class="toggle-tag__label">
+        <span class="toggle-tag__label-text">Rooftop unit</span>
+        <i class="fa-solid fa-xmark toggle-tag__control-icon" aria-hidden="true"></i>
+      </span>
+    </label>
+    <label for="toggle-tag-vrf" class="toggle-tag">
+      <input type="checkbox" id="toggle-tag-vrf" class="toggle-tag__input">
+      <span class="toggle-tag__label">
+        <span class="toggle-tag__label-text">VRF system</span>
+        <i class="fa-solid fa-xmark toggle-tag__control-icon" aria-hidden="true"></i>
+      </span>
+    </label>
+  </div>
+</section>

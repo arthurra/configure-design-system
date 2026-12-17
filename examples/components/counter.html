@@ -1,0 +1,31 @@
+<!--
+  @component Counter
+  @group components
+  @source Configure.Client · components/_counter.scss
+  @summary A small number in a pill. It shows how many items are in a list or wait for the user.
+-->
+<section data-example="Default and large">
+  <div class="flex flex--block-center">
+    <span class="counter">3</span>
+    <span class="counter">128</span>
+    <span class="counter counter--lg">3</span>
+  </div>
+</section>
+
+<section data-example="Success" data-description="counter--success has a green fill.">
+  <div class="flex flex--block-center">
+    <span class="counter counter--success">2</span>
+    <span class="counter counter--success counter--lg">12</span>
+  </div>
+</section>
+
+<section data-example="In a tab" data-description="The apps put the counter after the label of a tab or a navigation link.">
+  <ul class="tab-container">
+    <li class="tab-link tab-link--active">
+      <a href="#quotes">Quotes <span class="counter">4</span></a>
+    </li>
+    <li class="tab-link">
+      <a href="#orders">Orders</a>
+    </li>
+  </ul>
+</section>

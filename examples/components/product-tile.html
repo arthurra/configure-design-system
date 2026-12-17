@@ -1,0 +1,48 @@
+<!--
+  @component Product tile
+  @group components
+  @source Configure.Client · components/_product-tile.scss
+  @summary An image of a product category with a caption of two lines.
+-->
+<section data-example="Default" data-description="The image is above the caption. Below the small breakpoint, the image is to the left of the caption.">
+  <ul class="flex flex--gap-100" style="list-style: none; margin: 0; padding: 0">
+    <li>
+      <figure class="product-tile">
+        <img src="https://placehold.co/200x200/f5f5f5/53555c?text=Fan" alt="" class="product-tile__image">
+        <figcaption class="product-tile__caption">
+          <span>HVLS fan</span>
+          <span class="u-color-text-100">3 suppliers</span>
+        </figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure class="product-tile">
+        <img src="https://placehold.co/200x200/f5f5f5/53555c?text=RTU" alt="" class="product-tile__image">
+        <figcaption class="product-tile__caption">
+          <span>Rooftop unit</span>
+          <span class="u-color-text-100">Multiple manufacturers</span>
+        </figcaption>
+      </figure>
+    </li>
+  </ul>
+</section>
+
+<section data-example="Small" data-description="product-tile--small makes the image smaller.">
+  <figure class="product-tile product-tile--small" style="max-width: 10rem">
+    <img src="https://placehold.co/200x200/f5f5f5/53555c?text=Fan" alt="" class="product-tile__image">
+    <figcaption class="product-tile__caption">
+      <span>HVLS fan</span>
+      <span class="u-color-text-100">3 suppliers</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section data-example="Horizontal" data-description="product-tile--horizontal puts the image to the left of the caption at each width and removes the border of the tile.">
+  <figure class="product-tile product-tile--horizontal" style="max-width: 20rem">
+    <img src="https://placehold.co/200x200/f5f5f5/53555c?text=RTU" alt="" class="product-tile__image">
+    <figcaption class="product-tile__caption">
+      <span>Rooftop unit</span>
+      <span class="u-color-text-100">Multiple manufacturers</span>
+    </figcaption>
+  </figure>
+</section>

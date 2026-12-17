@@ -1,0 +1,29 @@
+<!--
+  @component Tooltip
+  @group components
+  @source Configure.Client · components/_tooltip.scss
+  @summary A one-line hint above a control. The text comes from the aria-label of the element.
+-->
+<section data-example="Default" data-description="The tooltip shows when the pointer or the keyboard focus is on the element. If the element is not a control, add tabindex=&quot;0&quot;.">
+  <div class="flex flex--block-center flex--gap-150" style="padding-top: var(--space-300)">
+    <span class="tag tag--info tooltip" aria-label="Quotes are valid for 30 days" tabindex="0">Quote</span>
+    <button class="button button--icon tooltip" aria-label="Download the submittal">
+      <i class="fa-solid fa-download" aria-hidden="true"></i>
+    </button>
+    <button class="button tooltip" aria-label="Request a quote" disabled>Request quote</button>
+  </div>
+</section>
+
+<section data-example="End aligned" data-description="tooltip--end aligns the tooltip with the end edge of the element. Use it for an element at the right edge of a row, so that the tooltip stays in the page.">
+  <div class="flex flex--inline-end" style="padding-top: var(--space-300)">
+    <button class="button button--icon tooltip tooltip--end" aria-label="Remove the file from this quote">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+  </div>
+</section>
+
+<section data-example="Confirmation" data-description="tooltip--alert shows the tooltip for 2 seconds after a click, and not when the pointer is on the element. tooltip--success gives it a green fill.">
+  <div class="flex" style="padding-top: var(--space-300)">
+    <button class="button tooltip tooltip--success tooltip--alert" aria-label="Copied to clipboard">Copy link</button>
+  </div>
+</section>

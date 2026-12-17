@@ -1,0 +1,66 @@
+<!--
+  @component Chat
+  @group components
+  @source Configure.Client · components/_chat.scss
+  @summary A conversation between a user and the product assistant. A message can show text and a grid of results.
+-->
+<section data-example="Conversation" data-description="Each chat__message has an avatar and a body. New messages move into view from below.">
+  <div class="chat">
+    <div class="chat__message">
+      <div class="avatar avatar--sm">DM</div>
+      <span class="chat__message-body">
+        <p class="chat__message-title">Me:</p>
+        <div class="chat__message-text">I need a 5 ton rooftop unit with gas heat for a retail store.</div>
+      </span>
+    </div>
+    <div class="chat__message">
+      <div class="avatar avatar--sm"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></div>
+      <span class="chat__message-body">
+        <p class="chat__message-title">ConfigureNow:</p>
+        <div class="chat__message-text">
+          <p>Two series match that request:</p>
+          <ul>
+            <li>The 48FC series has a 14 SEER rating and ships in 3 weeks.</li>
+            <li>The 48GC series has a 17 SEER rating and ships in 6 weeks.</li>
+          </ul>
+        </div>
+      </span>
+    </div>
+  </div>
+</section>
+
+<section data-example="Message with results" data-description="chat__message-media is a grid below the text. Set the number of columns with the --col custom property. The default is 2.">
+  <div class="chat">
+    <div class="chat__message">
+      <div class="avatar avatar--sm"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></div>
+      <span class="chat__message-body">
+        <p class="chat__message-title">ConfigureNow:</p>
+        <div class="chat__message-text">Three suppliers have the 48FC series in stock.</div>
+        <div class="chat__message-media" style="--col: 3">
+          <span class="tile tile--light">Ridgeline Mechanical</span>
+          <span class="tile tile--light">Summit Air Supply</span>
+          <span class="tile tile--light">Northgate HVAC</span>
+        </div>
+      </span>
+    </div>
+  </div>
+</section>
+
+<section data-example="With a sidebar" data-description="chat-container is a grid of two columns around the chat. chat-container--has-sidebar opens the second column, for example for the selected products.">
+  <div class="chat-container chat-container--has-sidebar">
+    <div>
+      <div class="chat">
+        <div class="chat__message">
+          <div class="avatar avatar--sm">DM</div>
+          <span class="chat__message-body">
+            <p class="chat__message-title">Me:</p>
+            <div class="chat__message-text">Add the 48FC to my project.</div>
+          </span>
+        </div>
+      </div>
+    </div>
+    <aside class="tile">
+      <span>1 product in Building C</span>
+    </aside>
+  </div>
+</section>

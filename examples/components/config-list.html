@@ -1,0 +1,62 @@
+<!--
+  @component Config list
+  @group components
+  @source Configure.Client · components/_config-list.scss
+  @summary The list of option groups in the product configurator. Each group has a title and a row of options.
+-->
+<section data-example="Option groups" data-description="The title shows the name of the group and the selected value. Each option is a select tile.">
+  <ul class="config-list" style="max-width: 32rem">
+    <li class="config-list-group" aria-labelledby="config-voltage-title" aria-describedby="config-voltage-value">
+      <div class="config-list-group__title">
+        <span id="config-voltage-title" class="config-list-group__title-key">Voltage:</span>
+        <span id="config-voltage-value" class="config-list-group__title-value">208–230V</span>
+      </div>
+      <div class="config-list__variation-list-container">
+        <ul class="config-list__variation-list">
+          <li><button class="config-list__variation-button select-tile">115V</button></li>
+          <li><button class="config-list__variation-button select-tile select-tile--active">208–230V</button></li>
+          <li><button class="config-list__variation-button select-tile">460V</button></li>
+        </ul>
+      </div>
+    </li>
+    <li class="config-list-group" aria-labelledby="config-heat-title" aria-describedby="config-heat-value">
+      <div class="config-list-group__title">
+        <span id="config-heat-title" class="config-list-group__title-key">Heat:</span>
+        <span id="config-heat-value" class="config-list-group__title-value">Gas</span>
+      </div>
+      <div class="config-list__variation-list-container">
+        <ul class="config-list__variation-list">
+          <li><button class="config-list__variation-button select-tile select-tile--active">Gas</button></li>
+          <li><button class="config-list__variation-button select-tile">Electric</button></li>
+        </ul>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section data-example="List that scrolls" data-description="If a group has more than three options, add config-list__variation-list-container--scroll. The app adds is-scrolling after the first scroll and is-max-scroll at the end of the list.">
+  <ul class="config-list" style="max-width: 32rem">
+    <li class="config-list-group" aria-labelledby="config-capacity-title" aria-describedby="config-capacity-value">
+      <div class="config-list-group__title">
+        <span id="config-capacity-title" class="config-list-group__title-key">Capacity:</span>
+        <span id="config-capacity-value" class="config-list-group__title-value">5 ton</span>
+      </div>
+      <div class="config-list__variation-list-container config-list__variation-list-container--scroll">
+        <button class="config-list__variation-scroll-button" aria-label="Scroll list backward">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <ul class="config-list__variation-list">
+          <li><button class="config-list__variation-button select-tile">3 ton</button></li>
+          <li><button class="config-list__variation-button select-tile">4 ton</button></li>
+          <li><button class="config-list__variation-button select-tile select-tile--active">5 ton</button></li>
+          <li><button class="config-list__variation-button select-tile">6 ton</button></li>
+          <li><button class="config-list__variation-button select-tile">7.5 ton</button></li>
+          <li><button class="config-list__variation-button select-tile">10 ton</button></li>
+        </ul>
+        <button class="config-list__variation-scroll-button" aria-label="Scroll list forward">
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </li>
+  </ul>
+</section>

@@ -1,0 +1,49 @@
+<!--
+  @component Tile
+  @group components
+  @source Configure.Client · components/_tile.scss
+  @summary A small box with a border that groups content on a white surface, for example in a card.
+-->
+<section data-example="Default and light" data-description="The default tile has a light gray fill. tile--light has a white fill.">
+  <div class="flex flex--gap-100">
+    <div class="tile flex--block-center">
+      <div class="avatar avatar--sm">DM</div>
+      <span>Dana Morales</span>
+    </div>
+    <span class="tile tile--light">Pricing and availability upon request</span>
+  </div>
+</section>
+
+<section data-example="Dashed" data-description="tile--dashed has a dashed border. Use it for an empty area.">
+  <div class="tile tile--dashed" style="max-width: 24rem">
+    <span>No documents. Add a submittal or a cut sheet.</span>
+  </div>
+</section>
+
+<section data-example="Info and danger" data-description="tile--info has a blue fill. tile--danger has a red fill, bold text and an icon.">
+  <div class="flex flex--gap-100">
+    <div class="tile tile--info">This quote is valid for 30 days.</div>
+    <div class="tile tile--danger">The supplier declined this request.</div>
+  </div>
+</section>
+
+<section data-example="Link" data-description="tile--link makes the full tile a link, with a blue edge when the pointer is on it. tile__icon gives the icon a muted color.">
+  <div class="flex flex--gap-100">
+    <a href="#submittal" class="tile tile--link">
+      <span class="tile__icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></span>
+      <span>48FC submittal data</span>
+    </a>
+    <a href="#installation" class="tile tile--link">
+      <span class="tile__icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></span>
+      <span>Installation instructions</span>
+    </a>
+  </div>
+</section>
+
+<section data-example="Segment" data-description="tile__segment is a row at the bottom of a tile, with a line above it. If the segment is a link, it has a blue fill when the pointer is on it.">
+  <div class="tile flex flex--column" style="max-width: 20rem">
+    <span>Ridgeline Mechanical</span>
+    <span class="u-color-text-100">3 products match the request.</span>
+    <a href="#products" class="tile__segment u-text-center">Show the products</a>
+  </div>
+</section>

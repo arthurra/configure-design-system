@@ -1,0 +1,25 @@
+<!--
+  @component Media carousel
+  @group components
+  @source Configure.Client · components/_media-carousel.scss
+  @summary One image at a time, with buttons for the previous and the next image and a row of markers.
+-->
+<section data-example="Default" data-description="marker--active shows the position of the current image. If there is only one image, leave out the buttons and the markers.">
+  <div class="media-carousel" style="max-width: 28rem">
+    <figure class="media-carousel__media-container">
+      <img src="https://placehold.co/800x640/f5f5f5/53555c?text=Rooftop+unit" alt="Rooftop unit, front view">
+    </figure>
+    <button class="media-carousel__button media-carousel__button--prev" aria-label="Previous image">
+      <i class="fa-solid fa-angle-left" aria-hidden="true"></i>
+    </button>
+    <button class="media-carousel__button media-carousel__button--next" aria-label="Next image">
+      <i class="fa-solid fa-angle-right" aria-hidden="true"></i>
+    </button>
+    <div class="media-carousel__paginator">
+      <div class="marker marker--active"></div>
+      <div class="marker"></div>
+      <div class="marker"></div>
+      <div class="marker"></div>
+    </div>
+  </div>
+</section>

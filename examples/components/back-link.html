@@ -1,0 +1,20 @@
+<!--
+  @component Back link
+  @group components
+  @source Configure.Client · components/_back-link.scss
+  @summary A link that goes back to the parent page. It is above the first card of a page.
+-->
+<section data-example="Above a card" data-stage="app" data-description="The link has a light color for the dark background of the apps. Its position is absolute, so the container must have a relative position.">
+  <div style="position: relative; margin-top: var(--space-200)">
+    <a href="/orders" class="back-link">
+      <i class="fa-solid fa-angle-left" aria-hidden="true"></i>
+      Back to orders
+    </a>
+    <div class="card">
+      <div class="card__body">
+        <h1 class="card__title">Order details</h1>
+        <p>Rooftop unit replacement, Building C</p>
+      </div>
+    </div>
+  </div>
+</section>

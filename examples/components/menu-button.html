@@ -1,0 +1,76 @@
+<!--
+  @component Menu button
+  @group components
+  @source Configure.Client · components/_menu-button.scss
+  @summary A button that opens a small menu of actions. The menu opens when the pointer or the keyboard focus is on the button.
+-->
+<section data-example="Default" data-description="The menu opens below the button and aligns with its right edge. menu-button__menu-item--success and menu-button__menu-item--danger give an item the color of its intent.">
+  <div class="flex flex--inline-end flex--block-start" style="min-height: 15rem">
+    <div class="menu-button">
+      <button id="menu-quote" class="button button--icon" aria-label="Quote options">
+        <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
+      </button>
+      <section class="menu-button__menu" aria-labelledby="menu-quote">
+        <button class="menu-button__menu-item">
+          <i class="fa-solid fa-pen" aria-hidden="true"></i>
+          Edit
+        </button>
+        <button class="menu-button__menu-item menu-button__menu-item--success">
+          <i class="fa-solid fa-check" aria-hidden="true"></i>
+          Approve
+        </button>
+        <button class="menu-button__menu-item menu-button__menu-item--danger">
+          <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+          Delete
+        </button>
+        <button class="menu-button__menu-item" disabled>
+          <i class="fa-solid fa-box-archive" aria-hidden="true"></i>
+          Archive
+        </button>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section data-example="Menu positions" data-description="menu-button__menu--right aligns the menu with the left edge of the button. menu-button__menu--center puts it in the center. menu-button__menu--top opens it above the button.">
+  <div class="flex flex--inline-between flex--block-center" style="min-height: 16rem">
+    <div class="menu-button">
+      <button id="menu-right" class="button">Right</button>
+      <section class="menu-button__menu menu-button__menu--right" aria-labelledby="menu-right">
+        <button class="menu-button__menu-item">Duplicate quote</button>
+        <button class="menu-button__menu-item">Export PDF</button>
+      </section>
+    </div>
+    <div class="menu-button">
+      <button id="menu-top" class="button">Top</button>
+      <section class="menu-button__menu menu-button__menu--top" aria-labelledby="menu-top">
+        <button class="menu-button__menu-item">Duplicate quote</button>
+        <button class="menu-button__menu-item">Export PDF</button>
+      </section>
+    </div>
+    <div class="menu-button">
+      <button id="menu-center" class="button">Center</button>
+      <section class="menu-button__menu menu-button__menu--center" aria-labelledby="menu-center">
+        <button class="menu-button__menu-item">Duplicate quote</button>
+        <button class="menu-button__menu-item">Export PDF</button>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section data-example="Below a form group" data-description="menu-button--form-group opens the menu while the keyboard focus is in the field. Use it for a list of suggestions.">
+  <div style="min-height: 14rem; max-width: 24rem">
+    <div class="menu-button menu-button--form-group">
+      <div class="form-group">
+        <label for="menu-supplier" class="form-group__label">
+          <span class="form-group__label-text">Supplier</span>
+        </label>
+        <input type="text" id="menu-supplier" class="form-group__input" autocomplete="off" value="Ri">
+      </div>
+      <section class="menu-button__menu" aria-label="Suppliers">
+        <button class="menu-button__menu-item">Ridgeline Mechanical</button>
+        <button class="menu-button__menu-item">Rivercrest Supply</button>
+      </section>
+    </div>
+  </div>
+</section>

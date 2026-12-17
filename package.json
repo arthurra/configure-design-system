@@ -16,6 +16,7 @@
     "build:tokens": "node scripts/build-tokens.mjs",
     "watch": "sass --watch --no-source-map src/index.scss:dist/configure.css",
     "check": "npm run build && node scripts/check-tokens.mjs",
+    "check:prose": "node scripts/check-prose.mjs",
     "playground": "node scripts/serve.mjs"
   },
   "devDependencies": {

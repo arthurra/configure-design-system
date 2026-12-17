@@ -1,0 +1,22 @@
+<!--
+  @component Pagination
+  @group components
+  @source Configure.Client · components/_pagination.scss
+  @summary A row of buttons that moves between the pages of a list.
+-->
+<section data-example="Default" data-description="pagination-button--active marks the current page. u-hide-mobile hides the middle pages on a small screen.">
+  <nav class="pagination-container" aria-label="Pages">
+    <button class="button pagination-button" aria-label="Previous page">
+      <i class="fa-solid fa-angle-left" aria-hidden="true"></i>
+    </button>
+    <button class="button pagination-button pagination-button--active" aria-current="page">1</button>
+    <button class="button pagination-button u-hide-mobile">2</button>
+    <button class="button pagination-button u-hide-mobile">3</button>
+    <button class="button pagination-button u-hide-mobile">4</button>
+    <button class="button pagination-button u-hide-mobile">5</button>
+    <button class="button pagination-button">6</button>
+    <button class="button pagination-button" aria-label="Next page">
+      <i class="fa-solid fa-angle-right" aria-hidden="true"></i>
+    </button>
+  </nav>
+</section>

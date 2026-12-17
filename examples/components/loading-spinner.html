@@ -1,0 +1,41 @@
+<!--
+  @component Loading spinner
+  @group components
+  @source Configure.Client · components/_loading-spinner.scss
+  @summary A grid of nine squares that moves while the app gets data.
+-->
+<section data-example="Default" data-description="The grid has nine loading-spinner elements, with the classes loading-spinner1 to loading-spinner9. Add role=&quot;status&quot; and a label so that a screen reader tells the user.">
+  <div class="loading-spinner-container" role="status" aria-label="Loading">
+    <div class="loading-spinner-grid">
+      <div class="loading-spinner loading-spinner1"></div>
+      <div class="loading-spinner loading-spinner2"></div>
+      <div class="loading-spinner loading-spinner3"></div>
+      <div class="loading-spinner loading-spinner4"></div>
+      <div class="loading-spinner loading-spinner5"></div>
+      <div class="loading-spinner loading-spinner6"></div>
+      <div class="loading-spinner loading-spinner7"></div>
+      <div class="loading-spinner loading-spinner8"></div>
+      <div class="loading-spinner loading-spinner9"></div>
+    </div>
+  </div>
+</section>
+
+<section data-example="Full screen" data-stage="tall" data-description="loading-spinner-container--fullscreen puts the spinner in the center of the window, above a blurred page.">
+  <div class="u-p-150">
+    <h2>Quotes</h2>
+    <p>The page content stays below the spinner.</p>
+  </div>
+  <div class="loading-spinner-container loading-spinner-container--fullscreen loading" role="status" aria-label="Loading">
+    <div class="loading-spinner-grid">
+      <div class="loading-spinner loading-spinner1"></div>
+      <div class="loading-spinner loading-spinner2"></div>
+      <div class="loading-spinner loading-spinner3"></div>
+      <div class="loading-spinner loading-spinner4"></div>
+      <div class="loading-spinner loading-spinner5"></div>
+      <div class="loading-spinner loading-spinner6"></div>
+      <div class="loading-spinner loading-spinner7"></div>
+      <div class="loading-spinner loading-spinner8"></div>
+      <div class="loading-spinner loading-spinner9"></div>
+    </div>
+  </div>
+</section>

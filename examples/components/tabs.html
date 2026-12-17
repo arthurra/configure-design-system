@@ -1,0 +1,44 @@
+<!--
+  @component Tabs
+  @group components
+  @source Configure.Client · components/_tabs.scss
+  @summary A row of links that changes the content below it. An orange line marks the selected tab.
+-->
+<section data-example="Links" data-description="tab-link--active marks the selected tab. A tab can contain a counter.">
+  <ul class="tab-container">
+    <li class="tab-link tab-link--active"><a href="#quotes" aria-current="page">Quotes <span class="counter">4</span></a></li>
+    <li class="tab-link"><a href="#purchase-orders">Purchase orders</a></li>
+    <li class="tab-link"><a href="#purchased">Purchased</a></li>
+    <li class="tab-link"><a href="#archived">Archived</a></li>
+  </ul>
+</section>
+
+<section data-example="Buttons" data-description="If a tab changes the view and does not go to a new page, use a button. The class active marks the selected button.">
+  <ul class="tab-container" role="tablist">
+    <li class="tab-link" role="presentation"><button class="active" role="tab" aria-selected="true">Unit prices</button></li>
+    <li class="tab-link" role="presentation"><button role="tab" aria-selected="false">Series prices</button></li>
+    <li class="tab-link" role="presentation"><button role="tab" aria-selected="false">Packages</button></li>
+  </ul>
+</section>
+
+<section data-example="In a card header" data-stage="app" data-description="In a card__header, the tabs have no line of their own and align with the bottom edge of the header.">
+  <div class="card">
+    <header class="card__header">
+      <h2 class="card__title">Orders</h2>
+      <ul class="tab-container">
+        <li class="tab-link tab-link--active"><a href="#open" aria-current="page">Open</a></li>
+        <li class="tab-link"><a href="#closed">Closed</a></li>
+      </ul>
+    </header>
+    <div class="card__body">
+      <p>3 open orders.</p>
+    </div>
+  </div>
+</section>
+
+<section data-example="No scroll" data-description="Below the medium breakpoint, the tabs scroll horizontally. tab-container--noscroll stops the scroll, so that a menu in a tab can open.">
+  <ul class="tab-container tab-container--noscroll">
+    <li class="tab-link tab-link--active"><a href="#details" aria-current="page">Details</a></li>
+    <li class="tab-link"><a href="#documents">Documents</a></li>
+  </ul>
+</section>
