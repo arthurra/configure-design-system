@@ -71,6 +71,7 @@ A left sidebar grouped as Story, Foundations, Components, Forms, Layouts and Uti
 | 2026-12-16 | Dictionary strictness | Follow every writing rule. Replace a word the dictionary rejects when it gives an alternative. Keep design-system terms as a listed set of technical names. No word-by-word check of every page |
 | 2026-12-16 | Accessibility target | WCAG 2.2 AA for the site's own frame. Components follow the accessibility rules in `conventions.md` |
 | 2026-12-16 | UI framework | None for the site's frame. It is built with native HTML and the system's own tokens. Web Awesome and the WAI-ARIA Authoring Practices are references for behaviour only. Pagefind (search) and Shiki (code highlighting) are proposed for stage 3 |
+| 2026-12-16 | Frame typeface | The system's own: DM Sans for text and DM Mono for code, with the system's spacing tokens and without its color. Compared with a plain system font on the prototype |
 
 ### Facts the copy must respect
 
@@ -99,7 +100,7 @@ Settles the page design before the generator is built around it. Plain HTML in `
 
 - [x] Home page in neutral chrome: `playground/site/index.html`
 - [x] Component page in neutral chrome: `playground/site/component.html`. One template renders all 30 example files. Button is the only page with guidance
-- [ ] Decide the chrome typeface (see open questions)
+- [x] Decide the chrome typeface: the system's own
 - [ ] Review and agree the design
 
 What the prototype established, for review:
@@ -109,7 +110,6 @@ What the prototype established, for review:
 - Proposed page schema: a guidance file next to each example file, `examples/<group>/<name>.md`, with `## When to use`, `## When not to use`, `## Modifiers` and `## Accessibility`, and a `decisions:` line that links the page to the decisions log. `examples/components/button.md` is the sample, and its guidance is a draft.
 - The "Tokens" section of a page is generated from the component's partials. The "Came from" line is the `@source` tag.
 - The home page counts its components, examples and tokens from the source. The app screens are placeholders.
-- The footer has a switch that compares the two candidate typefaces for the frame. Remove it when the typeface is decided.
 
 To view: `npm run playground`, then open `http://localhost:4310/playground/site/`.
 - [ ] Write down what the prototype settled, as two guides:
@@ -170,7 +170,6 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 
 | Question | Needed by | Notes |
 |---|---|---|
-| Chrome typeface: the system's own (DM Sans, Barlow, DM Mono) or a plain system font? | Stage 1 | Suggested: the system's typefaces and spacing tokens, without its color |
 | Is "so one designer and three engineers could ship" a fair claim? | Stage 4 | The causal framing was drafted for Ryan, not taken from his material |
 | Generator: Eleventy or Astro? | Stage 3 | Eleventy unless interactive pieces are needed |
 | Hosting | Stage 5 | GitHub Pages is the obvious fit for a public repo |

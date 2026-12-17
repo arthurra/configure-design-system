@@ -78,20 +78,6 @@ function mountFrame(section, label) {
   return figure;
 }
 
-/* ---------- Frame typeface switch (prototype control) ---------- */
-
-function typeSwitch() {
-  const apply = (v) => {
-    document.documentElement.dataset.frameType = v;
-    for (const b of document.querySelectorAll("[data-set-type]")) b.setAttribute("aria-pressed", String(b.dataset.setType === v));
-  };
-  apply(localStorage.getItem("frame-type") ?? "system");
-  document.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-set-type]"); if (!b) return;
-    localStorage.setItem("frame-type", b.dataset.setType); apply(b.dataset.setType);
-  });
-}
-
 /* ---------- Home ---------- */
 
 async function home() {
@@ -251,5 +237,4 @@ async function component() {
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 }
 
-typeSwitch();
 ({ home, component })[document.body.dataset.page]?.();

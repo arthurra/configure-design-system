@@ -15,16 +15,8 @@
   --site-ink-2: var(--color-gray-500);
   --site-ff: var(--ff-text);
   --site-ff-mono: var(--ff-mono);
-  --site-mono-weight: 500;
   --site-measure: 68ch;
   --site-bar: 3.75rem;
-}
-
-/* Typeface comparison (prototype control, see the footer) */
-:root[data-frame-type="plain"] {
-  --site-ff: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --site-ff-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --site-mono-weight: 400;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -52,7 +44,7 @@ a:hover { text-decoration-color: currentColor; }
 
 :focus-visible { outline: 0.125rem solid var(--site-ink); outline-offset: 0.125rem; border-radius: var(--border-radius-400); }
 
-code, kbd, pre { font-family: var(--site-ff-mono); font-weight: var(--site-mono-weight); font-size: 0.875em; }
+code, kbd, pre { font-family: var(--site-ff-mono); font-weight: 500; font-size: 0.875em; }
 :not(pre) > code { padding: 0.1em 0.35em; background: var(--site-sunken); border-radius: var(--border-radius-400); overflow-wrap: anywhere; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -79,7 +71,7 @@ code, kbd, pre { font-family: var(--site-ff-mono); font-weight: var(--site-mono-
 .action--sm { min-height: 2rem; padding: 0 var(--space-100); font-size: var(--fs-200); font-weight: 500; }
 .action svg { width: 1em; height: 1em; flex: none; }
 
-.planned { color: var(--site-ink-2); font-size: var(--fs-200); }
+.planned { color: var(--site-ink-2); font-size: var(--fs-200); font-weight: 400; }
 
 /* Live example frame */
 .frame { border: var(--border-width) solid var(--site-rule); border-radius: var(--border-radius-700); overflow: hidden; background: var(--site-bg); }
@@ -125,9 +117,6 @@ code, kbd, pre { font-family: var(--site-ff-mono); font-weight: var(--site-mono-
 .next__list p { color: var(--site-ink-2); }
 
 .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-100) var(--space-200); margin-top: var(--space-300); padding: var(--space-150) var(--space-200); color: var(--site-ink-2); background: var(--site-surface); border-top: var(--border-width) solid var(--site-rule); font-size: var(--fs-200); }
-.foot__switch { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-050); }
-.foot__switch button { min-height: 2rem; padding: 0 var(--space-100); color: var(--site-ink); background: var(--site-bg); border: var(--border-width) solid var(--site-rule-strong); border-radius: var(--border-radius-400); font: inherit; cursor: pointer; }
-.foot__switch button[aria-pressed="true"] { color: var(--site-bg); background: var(--site-ink); border-color: var(--site-ink); }
 
 /* ---------- Reference page ---------- */
 
