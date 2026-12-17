@@ -136,9 +136,9 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 - [ ] Finish the list of technical names in `writing.md` as new terms come up
 - [ ] Add `scripts/check-prose.mjs`: a lint for the countable rules (sentence and paragraph length, contractions, semicolons, Latin abbreviations, the words to replace)
 - [ ] Bring the existing reference copy in line with those rules: `docs/conventions.md`, and the `@summary` and `data-description` text in all 30 example files
-- [ ] Find which apps used each component and write its "Used in" line. Search for the classes in the partial, not the file name: the first trial searched for `tabs` and `pagination`, and the classes are `tab-container` and `pagination-button`
+- [ ] Find which apps used each component, for its "Used in" line. Change `scripts/usage-audit.py` to take the classes of the markup and to write only the apps. Search for the classes in the partial, not the file name: the first trial searched for `tabs` and `pagination`, and the classes are `tab-container` and `pagination-button`
 - [ ] Write the guidance file for every component from its Sass: `## Modifiers`, `## Accessibility` and the `decisions:` line
-- [ ] Revise `docs/site-design.md` and the "Component pages" section of `docs/conventions.md` to the decision of 2026-12-17: the "Used in" line, no counts, no evidence page for each component. Change the prototype (`playground/site/`) to match
+- [x] Revise `docs/site-design.md` and the "Component pages" section of `docs/conventions.md` to the decision of 2026-12-17, and change the prototype to match (2026-12-17)
 - [ ] Correct the origin of the input group: an unused stub in Atlas, finished in the merge
 - [ ] Modernize Sass: `sass:map` instead of global `map-get`, and fix the mixed-declaration warnings ahead of Dart Sass 3
 - [ ] Replace the invented `ridgelinemech.com` addresses in examples with `example.com`, in case the domain is real

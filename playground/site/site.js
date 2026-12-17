@@ -151,15 +151,9 @@ function usePerApp(u) {
     <p class="example__note">${esc(u.method)} Measured ${esc(u.measured)}.</p>`;
 }
 
-// Adds the measured use of each modifier to the hand-written modifier table.
-function addUsageColumns(table, u) {
-  if (!table) return;
-  const by = Object.fromEntries(u.modifiers.map((m) => [m.class, m]));
-  table.querySelector("thead tr").insertAdjacentHTML("beforeend", `<th scope="col">Uses in the apps</th>`);
-  for (const tr of table.querySelectorAll("tbody tr")) {
-    const m = by[tr.querySelector("code")?.textContent];
-    tr.insertAdjacentHTML("beforeend", `<td>${m ? count(m.uses) : "0"}</td>`);
-  }
+// The apps that used the component, by product name. The usage file lists each repository; two repositories can be one product.
+function usedIn(u) {
+  return [...new Set(u.apps.filter((a) => a.viewsUsing).map((a) => a.what.split(/,| \(/)[0]))];
 }
 
 function sidebar(files, current) {
@@ -233,14 +227,12 @@ async function component() {
       <dt>Came from</dt><dd>${esc(meta.source ?? "Not recorded")}</dd>
       ${decisions.length ? `<dt>Shaped by</dt><dd>${decisions.map((d) => `<a href="../decisions.html">Decision ${d}: ${esc(DECISIONS[d] ?? "")}</a>`).join(", ")}</dd>` : ""}
       <dt>Source</dt><dd>${sourceLine(tokens.partials, file)}</dd>
-      ${usage ? `<dt>In the apps</dt><dd><a href="evidence.html?c=${file.replace(".html", "")}">${count(usage.total.elements)} uses in ${count(usage.total.viewsUsing)} of ${count(usage.total.views)} views</a></dd>` : ""}
+      ${usage && usedIn(usage).length ? `<dt>Used in</dt><dd>${usedIn(usage).map(esc).join(", ")}</dd>` : ""}
     </dl>
     <h2 id="examples">Examples</h2><div id="examples-list"></div>
     ${guidePart("Modifiers")}${guidePart("Accessibility")}
     ${tokens.total ? `<h2 id="tokens">Tokens</h2><p class="prose">The partials of this component use ${tokens.total} tokens.</p>
       <dl class="tokens">${tokens.groups.map(([label, list]) => `<dt>${label}</dt><dd>${list.map((t) => `<code>${t}</code>`).join("")}</dd>`).join("")}</dl>` : ""}`;
-
-  if (usage) addUsageColumns(body.querySelector("#modifiers + .prose table"), usage);
 
   const list = body.querySelector("#examples-list");
   for (const s of sections) {

@@ -112,7 +112,6 @@ $colors: (
     "025": hsl(209, 92%, 95%),
     "050": hsl(205, 93%, 78%),
     100: hsl(205, 86%, 62%),
-    300: hsl(206, 80%, 48%), // Was the CTA arrow chip (decision 1K). No rule uses it after decision 10.
     400: hsl(208, 79%, 33%),
     500: hsl(208, 79%, 26%),
     700: hsl(208, 79%, 18%),
@@ -128,7 +127,7 @@ $colors: (
   warning: (
     "025": var(--color-yellow-025),
     "050": var(--color-yellow-050),
-    100: var(--color-yellow-200),
+    100: var(--color-yellow-400), // Was yellow-200 (1.71:1 on white). The tag border, its one use, now matches the other intents (2.13:1). Decision 11, 2026-12.
     400: var(--color-yellow-500),
     500: var(--color-yellow-600),
     700: var(--color-yellow-700),

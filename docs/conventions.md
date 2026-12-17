@@ -132,7 +132,7 @@ The docs site makes each component page from the files of the component. Do not 
 |---|---|---|
 | `examples/<group>/<name>.html` | A person | The examples and the header tags |
 | `examples/<group>/<name>.md` | A person | The guidance |
-| `examples/<group>/<name>.usage.json` | `scripts/usage-audit.py` | How the apps used the component |
+| `examples/<group>/<name>.usage.json` | `scripts/usage-audit.py` | Which apps used the component |
 | `src/**/_<name>.scss` | A person | The styles. The site reads the tokens from them. |
 
 Each part of the page has one source.
@@ -144,23 +144,25 @@ Each part of the page has one source.
 | "Came from" | `@source` |
 | "Shaped by" | `decisions:` in the guidance file |
 | "Source" | The paths of the partials |
-| "In the apps" | The totals in the usage file |
+| "Used in" | The apps in the usage file that have a view with the component |
 | Examples | The `<section data-example>` elements |
-| Modifiers | `## Modifiers` in the guidance file. The site adds the "Uses in the apps" column from the usage file. |
+| Modifiers | `## Modifiers` in the guidance file |
 | Accessibility | `## Accessibility` in the guidance file |
 | Tokens | Each `var(--token)` in the partials |
 
 ### Usage file
 
-Measure the apps before you write the guidance.
+The usage file records which apps used the component. The site shows the names of those apps in the "Used in" line. It does not show counts.
 
 ```bash
 python3 scripts/usage-audit.py button examples/components/button.usage.json
 ```
 
-The script counts each element that has the class of the block in the view templates of the six app repositories. Its result has the totals, the use in each app, the use of each modifier with its common labels, and the checks. Do not edit the result.
+The script looks for the class of the block in the view templates of the six app repositories. Do not edit the result.
 
-The checks in the script are for the button. Add the checks that a different component needs before you measure it.
+Give the script the class that the markup uses, not the name of the file. The file `_tabs.scss` styles the class `tab-container`. A search for the wrong class finds no use.
+
+A component that no app used has no "Used in" line. It keeps its page.
 
 ### Guidance file
 
@@ -178,36 +180,20 @@ decisions: 1, 2, 3
 ## Accessibility
 
 - If a button has only an icon, add an `aria-label` that names the action.
-
-## Conventions in the apps
-
-| Convention | Evidence |
-|---|---|
-| An icon button has a label. | 676 of the 683 icon buttons had an `aria-label` or a `title`. |
-
-## Where the apps did not agree
-
-- 30 of the 125 views that had a primary button had more than one.
-
-## Changes in the merge
-
-- `button--white` became `button--outline`. Atlas used it 30 times.
 ```
 
-| Section | Shows on | Rule |
-|---|---|---|
-| `decisions:` | Component page | The numbers of the decisions in the decisions log that changed the component. |
-| `## Modifiers` | Component page | A table with one row for each modifier in the Sass. Put the modifier that the apps used most first. |
-| `## Accessibility` | Component page | What the markup must have. If the apps give evidence, include the number. |
-| `## Conventions in the apps` | Evidence page | A table. Each convention has its evidence from the usage file in the same row. |
-| `## Where the apps did not agree` | Evidence page | The cases where the code shows no one convention. Do not set a rule for these cases. |
-| `## Changes in the merge` | Evidence page | What the merge removed, renamed or added, and how frequently the apps used it. |
+| Section | Rule |
+|---|---|
+| `decisions:` | The numbers of the decisions in the decisions log that changed the component. |
+| `## Modifiers` | A table with one row for each modifier in the Sass. Write what the modifier does. |
+| `## Accessibility` | What the markup must have. |
 
-Three rules apply to all the sections:
+Two rules apply to all the sections:
 
-1. Do not write a convention that the usage file does not support. General knowledge of interface design is not evidence.
-2. If the apps did not agree, a rule is a design decision. Record the question in `plan.md` and let Ryan decide.
-3. Write the text to the rules in `writing.md`.
+1. Write what the Sass and the markup do. Do not tell the reader when to use the component. Guidance that does not come from the apps is not evidence.
+2. Write the text to the rules in `writing.md`.
+
+The guidance file of the button has three more sections: `## Conventions in the apps`, `## Where the apps did not agree` and `## Changes in the merge`. They are the source of the audit page in the Story section. Other components do not have them.
 
 ## Building
 

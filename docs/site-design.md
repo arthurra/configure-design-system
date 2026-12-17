@@ -109,24 +109,19 @@ The live example is the list and detail screen of the master list, with no row s
 The order of the sections is:
 
 1. Title and summary.
-2. Origin lines: "Came from", "Shaped by", "Source" and "In the apps".
+2. Origin lines: "Came from", "Shaped by", "Source" and "Used in".
 3. Examples.
 4. Modifiers.
 5. Accessibility.
 6. Tokens.
 
-The page has no other sections. The "In the apps" line is the only link to the evidence.
+The page has no other sections. The "Used in" line gives the names of the apps that used the component. The page shows no counts of use, and it does not tell the reader when to use the component.
 
-### Evidence page
+### Audit page
 
-Each component that has a usage audit has an evidence page. Its title is the component name and "in the apps". The order of its sections is:
+Components do not have an evidence page. One page in the Story section shows the audit of the button: the use in each app, the conventions, where the apps did not agree, and the changes in the merge. Its draft is `playground/site/evidence.html`.
 
-1. Use in each app.
-2. Conventions.
-3. Where the apps did not agree.
-4. Changes in the merge.
-
-`conventions.md` gives the source files of the component page and the evidence page.
+`conventions.md` gives the source files of the component page.
 
 ## 8. Text
 
