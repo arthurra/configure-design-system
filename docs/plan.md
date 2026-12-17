@@ -31,10 +31,12 @@ In order:
 3. **The apps it supported.** Real screens from the Configure marketplace and the seller tools, showing the same components in different products.
 4. **Three ways in:** the story, the decisions, the components.
 
-Working headline:
+Home page copy, approved by Ryan 2026-12-16. It is first person, in the voice of the portfolio. The full text is in `playground/site/index.html`.
 
 > **The design system behind the Configure suite.**
-> One token foundation in code, shared by Configure's Blazor and Flask apps. The same tokens and components ran the Configure marketplace and its seller tools, so one designer and three engineers could ship a family of products with no Figma-to-production handoff.
+> I built this system in code across five years of work on Configure, starting the week I replaced Bootstrap in the first prototype. It grew into the tokens and components behind the Configure marketplace and its seller tools, and it let me design in the browser alongside three engineers and ship without a handoff from Figma.
+
+The Clipboards line, the "Where to go next" list and the page's meta description still have their first-draft wording.
 
 ### Component page
 
@@ -101,7 +103,7 @@ Settles the page design before the generator is built around it. Plain HTML in `
 - [x] Home page in neutral chrome: `playground/site/index.html`
 - [x] Component page in neutral chrome: `playground/site/component.html`. One template renders all 30 example files. Button is the only page with guidance
 - [x] Decide the chrome typeface: the system's own
-- [ ] Review and agree the design. Reviewed 2026-12-16: the page layout is liked. Open: the voice of the home page copy, and Ryan's view of the evidence-based Button page
+- [ ] Review and agree the design. Reviewed 2026-12-16: the page layout is liked. The first-person home page copy is approved. Open: Ryan's view of the evidence-based Button page
 
 What the prototype established, for review:
 
@@ -175,10 +177,9 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 
 | Question | Needed by | Notes |
 |---|---|---|
-| How should the home page copy sound? | Stage 1 | Ryan did not like the tone of the first draft. Options drafted in the portfolio's first-person voice, 2026-12-16 |
 | Should the success CTA match the primary and secondary CTAs? | Stage 2 | The apps used the CTA modifier 5 times, 4 of them on the success intent ("Add To Cart"). Decision 1 gave the primary and secondary CTAs a dark fill and an arrow chip. The success CTA has neither. Its contrast passes (9.42:1) |
 | Which intents does a rule separate: primary and success shared "Save" and "Add" | Stage 2 | From the Button audit. A design decision, not a writing task |
-| Is "so one designer and three engineers could ship" a fair claim? | Stage 4 | The causal framing was drafted for Ryan, not taken from his material |
+| Two home page facts to confirm | Stage 4 | "The week I replaced Bootstrap" is from the proof-of-concept case study. "Kept them looking like one product" is an inference drafted for Ryan |
 | Generator: Eleventy or Astro? | Stage 3 | Eleventy unless interactive pieces are needed |
 | Hosting | Stage 5 | GitHub Pages is the obvious fit for a public repo |
 | Do the old apps still run locally, for screenshots? | Stage 4 | Not checked |

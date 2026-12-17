@@ -24,7 +24,7 @@
   <main class="home" id="main">
     <section class="lead">
       <h1>The design system behind the Configure suite.</h1>
-      <p><strong>One token foundation in code, shared by Configure's Blazor and Flask apps.</strong> The same tokens and components ran the Configure marketplace and its seller tools, so one designer and three engineers could ship a family of products with no Figma-to-production handoff.</p>
+      <p>I built this system in code across five years of work on Configure, starting the week I replaced Bootstrap in the first prototype. It grew into the tokens and components behind the Configure marketplace and its seller tools, and it let me design in the browser alongside three engineers and ship without a handoff from Figma.</p>
       <div class="lead__actions">
         <a class="action" href="component.html">Browse the components</a>
         <a href="../decisions.html">See the design decisions</a>
@@ -32,13 +32,13 @@
     </section>
 
     <figure class="specimen" id="specimen" data-example="layouts/filters.html#Product search">
-      <figcaption>A live example from the system, not a screenshot. It renders from the same source files as every page on this site.</figcaption>
+      <figcaption>This is the product search layout, running live from the same source files as the rest of the site.</figcaption>
     </figure>
 
     <section class="scale" aria-labelledby="scale-title">
       <div>
-        <h2 id="scale-title">Built in code, at the scale of a product suite</h2>
-        <p>The first two figures cover the Configure suite from 2020 to 2025. The last two are counted from this repository's source.</p>
+        <h2 id="scale-title">The size of the work</h2>
+        <p>The first two numbers come from the git history of the Configure apps between 2020 and 2025. The other two are counted from this repository each time the site is built.</p>
       </div>
       <dl class="facts">
         <div><dt>lines of hand-authored CSS and SCSS</dt><dd>About 25,000</dd></div>
@@ -50,19 +50,19 @@
 
     <section class="apps" aria-labelledby="apps-title">
       <h2 id="apps-title">The apps it supported</h2>
-      <p class="apps__intro">Each app was built by a small team on a different schedule, and one of them on a different stack. They shared one visual language because they shared one set of styles.</p>
+      <p class="apps__intro">I was the only designer, working with three engineers, and the apps were built at different times on two different stacks. Sharing one set of styles kept them looking like one product.</p>
       <div class="apps__list">
         <article class="app">
           <div class="screen">Screen to come: the Configure marketplace</div>
           <h3>Configure marketplace</h3>
           <p class="app__stack">Blazor</p>
-          <p>The marketplace started as Atlas, the proof of concept, and relaunched as Configure. Storefronts, search and the activity feed all drew on the same components.</p>
+          <p>The marketplace started as Atlas, the proof of concept we built with KLH Engineers' development team, and relaunched as Configure in 2023. Storefronts, search and the activity feed were all built from the same components.</p>
         </article>
         <article class="app">
           <div class="screen">Screen to come: the seller portal</div>
           <h3>Seller tools</h3>
           <p class="app__stack">Blazor, then Flask</p>
-          <p>The seller portal began in Blazor and moved to Flask. It kept the same look by loading the marketplace's compiled stylesheet: one file, two stacks.</p>
+          <p>The seller portal began in Blazor and moved to Flask in 2024. The Flask app loaded the stylesheet compiled for the marketplace, so both apps kept the same look.</p>
         </article>
         <p class="apps__also">It also ran the Clipboards approvals concept, a 2022 browser prototype built for a founder pitch that never shipped.</p>
       </div>
