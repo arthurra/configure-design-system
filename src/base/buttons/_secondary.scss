@@ -33,19 +33,21 @@
     background-color: #fff;
   }
 
-  // Matches the primary CTA: dark fill, matching edge, white text, arrow chip.
-  // Decision 1K, 2026-12.
+  // Mid-tone fill, white label (7.24:1) and a dark arrow chip. The fill is the
+  // lightest step of the intent that carries a white label. Decision 10, 2026-12.
   &.button--cta {
-    @include button-cta-arrow(var(--color-secondary-300));
+    @include button-cta-arrow(var(--color-secondary-700));
   }
 
   &.button--cta:not(:focus-visible) {
     color: #fff;
     text-shadow: var(--text-shadow-400);
-    background-color: var(--color-secondary-700);
-    border-color: var(--color-secondary-700);
+    background-color: var(--color-secondary-400);
+    border-color: var(--color-secondary-400);
+    box-shadow: none;
 
     &:hover {
+      @include glow-shadow(secondary);
       color: var(--color-text-700);
       background-color: var(--color-secondary-025);
       border-color: var(--color-secondary-400);
@@ -53,6 +55,7 @@
     }
 
     &:active {
+      @include glow-shadow();
       background-color: #fff;
     }
   }

@@ -30,11 +30,26 @@
     background-color: #fff;
   }
 
+  // Mid-tone fill, white label (5.08:1) and a dark arrow chip. The fill is the
+  // lightest step of the intent that carries a white label. Decision 10, 2026-12.
+  &.button--cta {
+    @include button-cta-arrow(var(--color-success-700));
+  }
+
   &.button--cta:not(:focus-visible) {
-    @include glow-shadow(success);
-    color: var(--color-text-700);
-    background-color: var(--color-success-025);
+    color: #fff;
+    text-shadow: var(--text-shadow-400);
+    background-color: var(--color-success-400);
     border-color: var(--color-success-400);
+    box-shadow: none;
+
+    &:hover {
+      @include glow-shadow(success);
+      color: var(--color-text-700);
+      background-color: var(--color-success-025);
+      border-color: var(--color-success-400);
+      text-shadow: none;
+    }
 
     &:active {
       @include glow-shadow();

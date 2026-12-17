@@ -140,10 +140,10 @@
   }
 }
 
-// Call-to-action arrow chip. Decision 1K, 2026-12.
-// A white arrow on a bright chip at the end of a CTA. The arrow is an icon, so
-// it needs 3:1 against the chip (primary-400 3.09:1, secondary-300 3.79:1). It
-// stays the same on hover. Disabled and icon-only CTAs don't get one.
+// Call-to-action arrow chip. Decision 1K, revised by decision 10, 2026-12.
+// A white arrow on a dark chip at the end of a CTA. The arrow is an icon, so it
+// needs 3:1 against the chip. Each chip is a dark step of its intent, and the
+// lowest ratio is 10.73:1. It stays the same on hover. Disabled and icon-only CTAs don't get one.
 @mixin button-cta-arrow($chip) {
   &:not(.button--icon, .disabled, [disabled]) {
     gap: var(--space-100);

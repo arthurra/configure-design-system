@@ -61,6 +61,7 @@ A left sidebar grouped as Story, Foundations, Components, Forms, Layouts and Uti
 
 | Date | Decision | Outcome |
 |---|---|---|
+| 2026-12-17 | CTA fills (decision 10) | Each intent has a CTA with a mid-tone fill, a white label and a dark arrow chip. Replaces the dark fills of decision 1. `orange-500` was adjusted to carry a white label. Ryan chose set 7 of `playground/options-success-cta.html` |
 | 2026-12-15 | Nine visual design decisions | All applied. Log in `provenance.md` §7 and `playground/decisions.html` |
 | 2026-12-16 | Audience | Portfolio reader first, full reference underneath |
 | 2026-12-16 | Relation to the portfolio | Separate jobs. The portfolio case study is the short narrative and links here. This site's Story section is the long version |
@@ -184,7 +185,7 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 
 | Question | Needed by | Notes |
 |---|---|---|
-| Which fills does the full set of CTAs get? | Stage 2 | Ryan chose a mid-tone fill for the success CTA on 2026-12-17 (`green-400`, chip `green-700`, label 5.08:1) and asked for a danger CTA to go with it. He then asked to see the primary and secondary CTAs stepped down to match, which would revise decision 1. The sets with measured contrast are in `playground/options-success-cta.html`. Secondary, success and danger pass at step 400. Orange does not: `orange-400` is 3.09:1 and `orange-500` is 4.41:1 |
+| Does the primary tag pass contrast? | Stage 2 | `tag--primary` puts `primary-500` text on `primary-025`. Decision 10 raised it from about 3.8:1 to 4.09:1, which is still below 4.5:1. Found 2026-12-17, not changed |
 | Two home page facts to confirm | Stage 4 | "The week I replaced Bootstrap" is from the proof-of-concept case study. "Kept them looking like one product" is an inference drafted for Ryan |
 | Generator: Eleventy or Astro? | Stage 3 | Eleventy unless interactive pieces are needed |
 | Hosting | Stage 5 | GitHub Pages is the obvious fit for a public repo |

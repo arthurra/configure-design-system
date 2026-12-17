@@ -30,11 +30,27 @@
     background-color: #fff;
   }
 
+  // Mid-tone fill, white label (6.32:1) and a dark arrow chip. danger-400 also
+  // carries white (4.82:1), but it is as bright as the primary fill and only 19
+  // degrees of hue away. One step darker keeps the two apart. Decision 10, 2026-12.
+  &.button--cta {
+    @include button-cta-arrow(var(--color-danger-800));
+  }
+
   &.button--cta:not(:focus-visible) {
-    @include glow-shadow(danger);
-    color: var(--color-text-700);
-    background-color: var(--color-danger-025);
-    border-color: var(--color-danger-400);
+    color: #fff;
+    text-shadow: var(--text-shadow-400);
+    background-color: var(--color-danger-500);
+    border-color: var(--color-danger-500);
+    box-shadow: none;
+
+    &:hover {
+      @include glow-shadow(danger);
+      color: var(--color-text-700);
+      background-color: var(--color-danger-025);
+      border-color: var(--color-danger-400);
+      text-shadow: none;
+    }
 
     &:active {
       @include glow-shadow();

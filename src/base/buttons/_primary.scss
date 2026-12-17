@@ -30,19 +30,21 @@
     background-color: #fff;
   }
 
-  // Dark fill with white text and an orange arrow chip. White on primary-400
-  // was 3.09:1; on primary-900 it's 14.6:1. Decision 1K, 2026-12.
+  // Mid-tone fill, white label (4.68:1) and a dark arrow chip. The fill is the
+  // lightest step of the intent that carries a white label. Decision 10, 2026-12.
   &.button--cta {
-    @include button-cta-arrow(var(--color-primary-400));
+    @include button-cta-arrow(var(--color-primary-900));
   }
 
   &.button--cta:not(:focus-visible) {
     color: #fff;
     text-shadow: var(--text-shadow-400);
-    background-color: var(--color-primary-900);
-    border-color: var(--color-primary-900);
+    background-color: var(--color-primary-500);
+    border-color: var(--color-primary-500);
+    box-shadow: none;
 
     &:hover {
+      @include glow-shadow(primary);
       color: var(--color-text-700);
       background-color: var(--color-primary-025);
       border-color: var(--color-primary-400);
@@ -50,6 +52,7 @@
     }
 
     &:active {
+      @include glow-shadow();
       background-color: #fff;
     }
   }

@@ -36,7 +36,7 @@ $colors: (
     200: hsl(22, 96%, 67%),
     300: hsl(21, 96%, 60%),
     400: hsl(17, 96%, 56%),
-    500: hsl(17, 76%, 46%),
+    500: hsl(17, 90%, 43%), // Was hsl(17, 76%, 46%), which carried white at 4.41:1. Now 4.68:1. Decision 10, 2026-12.
     600: hsl(18, 76%, 37%),
     700: hsl(19, 76%, 28%),
     800: hsl(20, 75%, 21%),
@@ -105,13 +105,13 @@ $colors: (
     400: var(--color-orange-400),
     500: var(--color-orange-500),
     700: var(--color-orange-700),
-    900: var(--color-orange-900), // CTA fill: as dark as secondary-700. Decision 1K, 2026-12.
+    900: var(--color-orange-900), // CTA arrow chip. Decision 10, 2026-12.
   ),
   secondary: (
     "025": hsl(209, 92%, 95%),
     "050": hsl(205, 93%, 78%),
     100: hsl(205, 86%, 62%),
-    300: hsl(206, 80%, 48%), // CTA arrow chip: carries a white arrow at 3.79:1. Decision 1K, 2026-12.
+    300: hsl(206, 80%, 48%), // Was the CTA arrow chip (decision 1K). No rule uses it after decision 10.
     400: hsl(208, 79%, 33%),
     500: hsl(208, 79%, 26%),
     700: hsl(208, 79%, 18%),
@@ -139,6 +139,7 @@ $colors: (
     400: var(--color-red-400),
     500: var(--color-red-500),
     700: var(--color-red-700),
+    800: var(--color-red-800), // CTA arrow chip. Decision 10, 2026-12.
   ),
   info: (
     "025": var(--color-blue-025),

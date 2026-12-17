@@ -49,7 +49,7 @@
     <div class="card__body dp-intro">
       <p class="u-text-h6"><a href="./">← Playground</a></p>
       <h1>Decisions</h1>
-      <p><strong>All nine design decisions are made</strong> and built into <code>dist/configure.css</code>. Each row links to the playground example that shows the result; the reasoning and the options that were passed on are in <code>docs/provenance.md</code> §7.</p>
+      <p><strong>All ten design decisions are made</strong> and built into <code>dist/configure.css</code>. Each row links to the playground example that shows the result; the reasoning and the options that were passed on are in <code>docs/provenance.md</code> §7.</p>
     </div>
   </section>
 
@@ -73,6 +73,7 @@
             <tr><td>7</td><td>Original-spec badge</td><td>7C</td><td>New <code>select-tile--original</code> shows a “Spec” text badge inside the tile; <code>--recommended</code> still works as an alias. The text comes from <code>--select-tile-original-label</code>. <a href="./#components-select-tile-list-html">Select tile</a></td></tr>
             <tr><td>8</td><td>Filters on phones</td><td>8B</td><td>New <code>filter-layout--drawer</code>: below <code>medium</code> the sidebar becomes a slide-in panel opened by a Filters button, from the same markup. <a href="./#layouts-filters-html">Filter layout</a> (narrow the window to try it)</td></tr>
             <tr><td>9</td><td>Radio card check badge</td><td>9A</td><td>Kept the fixed green corner check. <a href="./#forms-radio-html">Radio</a></td></tr>
+            <tr><td>10</td><td>CTA fills</td><td>Set 7</td><td>2026-12-17. Replaces the dark fills of decision 1: they were cohesive but had little effect. Each intent now has a CTA with a mid-tone fill, a white label and a dark arrow chip: primary <code>primary-500</code> / <code>primary-900</code> (4.68:1), secondary <code>secondary-400</code> / <code>secondary-700</code> (7.24:1), success <code>success-400</code> / <code>success-700</code> (5.08:1), danger <code>danger-500</code> / new <code>danger-800</code> (6.32:1). <code>orange-500</code> changed from hsl(17, 76%, 46%) to hsl(17, 90%, 43%) so that it carries a white label. Danger is one step darker than the others to keep it apart from the orange. The sets that were compared are in <a href="options-success-cta.html">CTA fills</a>. <a href="./#components-button-html">Button</a></td></tr>
           </tbody>
         </table>
       </div>
