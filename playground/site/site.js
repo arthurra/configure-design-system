@@ -1,0 +1,255 @@
+// Docs site prototype. Everything here stands in for what the generator will do at build time:
+// read examples/, src/ and the guidance files, and write static pages.
+
+const ROOT = "../../";
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const text = async (path) => { const r = await fetch(ROOT + path); return r.ok ? r.text() : null; };
+const json = async (path) => (await fetch(ROOT + path)).json();
+const titleOf = (file) => { const n = file.split("/")[1].replace(".html", "").replace(/-/g, " "); return n[0].toUpperCase() + n.slice(1); };
+
+const ARROW = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg>`;
+const CHEVRON = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>`;
+
+// Prototype data. In the generator this comes from docs/provenance.md, section 7.
+const DECISIONS = { 1: "CTA contrast", 2: "Secondary button contrast", 3: "Muted text", 4: "Italic h4", 5: "Tile font", 6: "Breakpoints", 7: "Original-spec badge", 8: "Filter sidebar on small screens", 9: "Radio card check badge" };
+
+/* ---------- Example files ---------- */
+
+function parseExample(html) {
+  const doc = new DOMParser().parseFromString(`<body>${html}</body>`, "text/html");
+  const header = [...doc.body.childNodes].find((n) => n.nodeType === 8)?.textContent ?? "";
+  const meta = Object.fromEntries([...header.matchAll(/@(\w+)\s+(.+)/g)].map((m) => [m[1], m[2].trim()]));
+  const sections = [...doc.querySelectorAll("section[data-example]")].map((s) => ({
+    name: s.dataset.example, description: s.dataset.description ?? "", stage: s.dataset.stage ?? "", html: s.innerHTML,
+  }));
+  return { meta, sections };
+}
+
+function dedent(s) {
+  const lines = s.replace(/^\n+|\s+$/g, "").split("\n");
+  const n = Math.min(...lines.filter((l) => l.trim()).map((l) => l.match(/^ */)[0].length));
+  return lines.map((l) => l.slice(n)).join("\n");
+}
+
+// Each example is a complete document that loads the whole design system. Nothing from the
+// site's frame reaches it, and nothing from the system reaches the frame.
+function frameDocument(section) {
+  const stage = section.stage;
+  const body = stage === "app" ? "padding:1.5rem" : stage === "tall" ? "padding:0;height:100vh;background:#fff" : "padding:1.5rem;background:#fff";
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="${ROOT}dist/configure.css">
+<style>html{overflow:hidden}body{margin:0;min-height:0;${body}}</style></head>
+<body>${section.html}
+<script>
+document.addEventListener("click", function (e) {
+  if (e.target.closest("a[href]")) e.preventDefault();
+  var layout = e.target.closest(".filter-layout--drawer"); if (!layout) return;
+  var toggle = layout.querySelector(".filter-layout__toggle");
+  if (e.target.closest(".filter-layout__toggle")) {
+    layout.classList.add("filter-layout--open"); toggle.setAttribute("aria-expanded", "true");
+    requestAnimationFrame(function () { requestAnimationFrame(function () { var b = layout.querySelector(".filter-layout__drawer-header button"); if (b) b.focus(); }); });
+  } else if (e.target.closest(".filter-layout__overlay, .filter-layout__drawer-header button, .filter-layout__drawer-footer button")) {
+    layout.classList.remove("filter-layout--open"); if (toggle) { toggle.setAttribute("aria-expanded", "false"); toggle.focus(); }
+  }
+});
+document.addEventListener("submit", function (e) { e.preventDefault(); });
+<\/script></body></html>`;
+}
+
+function mountFrame(section, label) {
+  const figure = document.createElement("div");
+  figure.className = "frame";
+  if (section.stage) figure.dataset.stage = section.stage;
+  const iframe = document.createElement("iframe");
+  iframe.title = label;
+  iframe.loading = "lazy";
+  iframe.srcdoc = frameDocument(section);
+  if (section.stage !== "tall") {
+    iframe.addEventListener("load", () => {
+      const body = iframe.contentDocument.body;
+      const fit = () => { iframe.style.height = `${Math.ceil(body.getBoundingClientRect().height)}px`; };
+      new ResizeObserver(fit).observe(body);
+      fit();
+    });
+  }
+  figure.append(iframe);
+  return figure;
+}
+
+/* ---------- Frame typeface switch (prototype control) ---------- */
+
+function typeSwitch() {
+  const apply = (v) => {
+    document.documentElement.dataset.frameType = v;
+    for (const b of document.querySelectorAll("[data-set-type]")) b.setAttribute("aria-pressed", String(b.dataset.setType === v));
+  };
+  apply(localStorage.getItem("frame-type") ?? "system");
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-set-type]"); if (!b) return;
+    localStorage.setItem("frame-type", b.dataset.setType); apply(b.dataset.setType);
+  });
+}
+
+/* ---------- Home ---------- */
+
+async function home() {
+  const files = await json("examples/index.json");
+  const parsed = await Promise.all(files.map(async (f) => parseExample(await text(`examples/${f}`))));
+
+  const count = (id, n) => { const el = document.getElementById(id); if (el) el.textContent = n.toLocaleString("en-US"); };
+  count("count-pages", files.length);
+  count("count-examples", parsed.reduce((n, p) => n + p.sections.length, 0));
+  const tokens = await text("dist/configure-tokens.css");
+  count("count-tokens", (tokens.match(/^\s*--[\w-]+:/gm) ?? []).length);
+
+  const host = document.getElementById("specimen");
+  const [file, name] = host.dataset.example.split("#");
+  const section = parsed[files.indexOf(file)]?.sections.find((s) => s.name === name);
+  if (section) host.prepend(mountFrame(section, `Live example: ${titleOf(file)}, ${name}`));
+}
+
+/* ---------- Guidance files (a small Markdown subset: h2, paragraphs, lists, tables) ---------- */
+
+const inline = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+
+function parseGuide(md) {
+  const out = { data: {}, sections: [] };
+  if (!md) return out;
+  const fm = md.match(/^---\n([\s\S]*?)\n---\n/);
+  if (fm) { for (const [, k, v] of fm[1].matchAll(/^(\w+):\s*(.+)$/gm)) out.data[k] = v.trim(); md = md.slice(fm[0].length); }
+  let current = null;
+  for (const block of md.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean)) {
+    if (block.startsWith("## ")) { current = { title: block.slice(3).trim(), html: "" }; out.sections.push(current); continue; }
+    if (!current) continue;
+    const lines = block.split("\n");
+    if (lines.every((l) => l.startsWith("- "))) current.html += `<ul>${lines.map((l) => `<li>${inline(l.slice(2))}</li>`).join("")}</ul>`;
+    else if (lines.every((l) => l.startsWith("|"))) {
+      const rows = lines.filter((l) => !/^\|[\s|-]+\|$/.test(l)).map((l) => l.replace(/^\||\|$/g, "").split("|").map((c) => inline(c.trim())));
+      current.html += `<div class="table-wrap"><table><thead><tr>${rows[0].map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${rows.slice(1).map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    } else current.html += `<p>${inline(lines.join(" "))}</p>`;
+  }
+  return out;
+}
+
+/* ---------- Reference page ---------- */
+
+const TOKEN_GROUPS = [["Color", /^--color-/], ["Space", /^--space-/], ["Type", /^--(fs|ff)-/], ["Border", /^--border/], ["Elevation", /^--(elevation|inset-shadow|box-shadow|text-shadow)-/], ["Motion", /^--(transition|ease)-/], ["Layer", /^--z-/], ["Size", /^--(input|button)-/]];
+
+async function tokensFor(name, sources) {
+  const partials = sources.filter((p) => p.endsWith(`/_${name}.scss`) || p.includes(`/${name}s/`));
+  const css = (await Promise.all(partials.map((p) => text(p)))).join("\n");
+  const local = new Set([...css.matchAll(/^\s*(--[\w-]+)\s*:/gm)].map((m) => m[1]));
+  const used = [...new Set([...css.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]))].filter((t) => !local.has(t)).sort();
+  const groups = TOKEN_GROUPS.map(([label, re]) => [label, used.filter((t) => re.test(t))]).filter(([, list]) => list.length);
+  return { partials, groups, total: used.length };
+}
+
+// A component with many partials in one folder shows the folder and a count.
+function sourceLine(partials, file) {
+  if (!partials.length) return `<code>examples/${file}</code>`;
+  const dir = partials[0].slice(0, partials[0].lastIndexOf("/") + 1);
+  if (partials.length > 3 && partials.every((p) => p.startsWith(dir))) return `<code>${dir}</code> (${partials.length} partials)`;
+  return partials.map((p) => `<code>${p}</code>`).join(" ");
+}
+
+function sidebar(files, current) {
+  const planned = (items) => items.map((i) => `<li><span>${i} <small class="planned">· planned</small></span></li>`).join("");
+  const groups = {};
+  for (const f of files) (groups[f.split("/")[0]] ??= []).push(f);
+  const live = Object.entries(groups).map(([g, list]) => `<h2>${g[0].toUpperCase() + g.slice(1)}</h2><ul>${list.map((f) =>
+    `<li data-name="${esc(titleOf(f).toLowerCase())}"><a href="component.html?c=${f.replace(".html", "")}"${f === current ? ' aria-current="page"' : ""}>${esc(titleOf(f))}</a></li>`).join("")}</ul>`).join("");
+  return `<summary>Menu ${CHEVRON}</summary><div class="side__inner">
+    <label for="filter">Filter the pages</label><input id="filter" type="search" autocomplete="off">
+    <p class="side__empty" id="filter-empty" hidden>No page has that name.</p>
+    <nav aria-label="Pages">
+      <h2>Story</h2><ul>${planned(["Overview", "The audit", "The merge"])}<li><a href="../decisions.html">Decisions</a></li></ul>
+      <h2>Foundations</h2><ul>${planned(["Color", "Typography", "Spacing", "Elevation", "Motion"])}</ul>
+      ${live}
+      <h2>Guidelines</h2><ul>${planned(["Conventions", "Writing rules"])}</ul>
+    </nav></div>`;
+}
+
+function wireSidebar(side) {
+  const wide = matchMedia("(min-width: 60.01em)");
+  const sync = () => { side.open = wide.matches; };
+  sync(); wide.addEventListener("change", sync);
+  const input = side.querySelector("#filter"), empty = side.querySelector("#filter-empty");
+  input.addEventListener("input", () => {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    for (const ul of side.querySelectorAll("nav ul")) {
+      let any = false;
+      for (const li of ul.children) {
+        const match = !q || (li.dataset.name ?? "").includes(q);
+        li.hidden = !match; any ||= match;
+        if (match && li.dataset.name) shown++;
+      }
+      ul.hidden = !any; ul.previousElementSibling.hidden = !any;
+    }
+    empty.hidden = !q || shown > 0;
+  });
+}
+
+async function component() {
+  const files = await json("examples/index.json");
+  const wanted = `${new URLSearchParams(location.search).get("c") ?? "components/button"}.html`;
+  const file = files.includes(wanted) ? wanted : "components/button.html";
+  const name = file.split("/")[1].replace(".html", "");
+
+  const side = document.getElementById("side");
+  side.innerHTML = sidebar(files, file);
+  wireSidebar(side);
+
+  const guideFile = file.replace(".html", ".md");
+  const [html, guides, sources] = await Promise.all([text(`examples/${file}`), json("examples/guides.json"), json("src/index.json")]);
+  const md = guides.includes(guideFile) ? await text(`examples/${guideFile}`) : null;
+  const { meta, sections } = parseExample(html);
+  const guide = parseGuide(md);
+  const tokens = await tokensFor(name, sources);
+  const title = meta.component ?? titleOf(file);
+  document.title = `${title} · Configure Design System`;
+
+  const body = document.getElementById("body");
+  const part = (t) => guide.sections.find((s) => s.title === t);
+  const guidePart = (t) => (part(t) ? `<h2 id="${slug(t)}">${t}</h2><div class="prose">${part(t).html}</div>` : "");
+  const decisions = (guide.data.decisions ?? "").split(",").map((d) => d.trim()).filter(Boolean);
+
+  body.innerHTML = `
+    <h1>${esc(title)}</h1>
+    <p class="page__summary">${esc(meta.summary ?? "")}</p>
+    <dl class="origin">
+      <dt>Came from</dt><dd>${esc(meta.source ?? "Not recorded")}</dd>
+      ${decisions.length ? `<dt>Shaped by</dt><dd>${decisions.map((d) => `<a href="../decisions.html">Decision ${d}: ${esc(DECISIONS[d] ?? "")}</a>`).join(", ")}</dd>` : ""}
+      <dt>Source</dt><dd>${sourceLine(tokens.partials, file)}</dd>
+    </dl>
+    ${guide.sections.length ? "" : `<p class="page__gap">The usage guidance for this component is not written. It is a stage 2 task. The Button page shows a page with guidance.</p>`}
+    ${guidePart("When to use")}${guidePart("When not to use")}
+    <h2 id="examples">Examples</h2><div id="examples-list"></div>
+    ${guidePart("Modifiers")}${guidePart("Accessibility")}
+    ${tokens.total ? `<h2 id="tokens">Tokens</h2><p class="prose">The partials of this component use ${tokens.total} tokens.</p>
+      <dl class="tokens">${tokens.groups.map(([label, list]) => `<dt>${label}</dt><dd>${list.map((t) => `<code>${t}</code>`).join("")}</dd>`).join("")}</dl>` : ""}`;
+
+  const list = body.querySelector("#examples-list");
+  for (const s of sections) {
+    const el = document.createElement("div");
+    el.className = "example";
+    el.innerHTML = `<h3 id="example-${slug(s.name)}">${esc(s.name)}</h3>${s.description ? `<p class="example__note">${esc(s.description)}</p>` : ""}`;
+    el.append(mountFrame(s, `Live example: ${s.name}`));
+    const code = dedent(s.html);
+    el.insertAdjacentHTML("beforeend", `<details class="code"><summary>${CHEVRON} Code</summary><div class="code__body"><pre tabindex="0"><code>${esc(code)}</code></pre><button class="action action--quiet action--sm" type="button" data-copy>Copy</button></div></details>`);
+    el.querySelector("[data-copy]").addEventListener("click", async (e) => {
+      await navigator.clipboard.writeText(code);
+      e.currentTarget.textContent = "Copied"; const b = e.currentTarget; setTimeout(() => { b.textContent = "Copy"; }, 2000);
+    });
+    list.append(el);
+  }
+
+  const toc = document.getElementById("toc");
+  toc.innerHTML = `<h2>On this page</h2>${[...body.querySelectorAll("h2[id], h3[id]")].map((h) => `<a href="#${h.id}"${h.tagName === "H3" ? ' class="sub"' : ""}>${esc(h.textContent)}</a>`).join("")}`;
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+}
+
+typeSwitch();
+({ home, component })[document.body.dataset.page]?.();

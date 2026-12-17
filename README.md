@@ -20,8 +20,9 @@ src/
   utilities/          u-* helpers (spacing, color, flex, grid, text, position, animation…)
 assets/images/        background tile
 examples/<group>/     documentation examples (components, forms, layouts, utilities): 30 pages, 104 examples
-playground/           zero-dependency viewer for the examples (prototype of the docs app)
-scripts/              serve.mjs (playground server), check-tokens.mjs (token lint)
+playground/           zero-dependency viewer for the examples
+playground/site/      prototype of the docs site: home page and component page
+scripts/              serve.mjs (playground server), check-tokens.mjs (token lint), build-tokens.mjs (tokens-only CSS)
 docs/                 merge analysis, provenance, conventions, legacy artifacts
 ```
 

@@ -97,10 +97,21 @@ Work runs in this order. In stage 2, only the Sass modernization can overlap wit
 
 Settles the page design before the generator is built around it. Plain HTML in `playground/`.
 
-- [ ] Home page in neutral chrome
-- [ ] One component page in neutral chrome
+- [x] Home page in neutral chrome: `playground/site/index.html`
+- [x] Component page in neutral chrome: `playground/site/component.html`. One template renders all 30 example files. Button is the only page with guidance
 - [ ] Decide the chrome typeface (see open questions)
 - [ ] Review and agree the design
+
+What the prototype established, for review:
+
+- The frame loads `dist/configure-tokens.css` only: the system's tokens with none of its element or component rules. `scripts/build-tokens.mjs` writes that file as part of `npm run build`.
+- Each example renders in its own iframe with the full stylesheet. A breakpoint in an example responds to the width of its frame, not the window, so the site needs a width control on layout examples.
+- Proposed page schema: a guidance file next to each example file, `examples/<group>/<name>.md`, with `## When to use`, `## When not to use`, `## Modifiers` and `## Accessibility`, and a `decisions:` line that links the page to the decisions log. `examples/components/button.md` is the sample, and its guidance is a draft.
+- The "Tokens" section of a page is generated from the component's partials. The "Came from" line is the `@source` tag.
+- The home page counts its components, examples and tokens from the source. The app screens are placeholders.
+- The footer has a switch that compares the two candidate typefaces for the frame. Remove it when the typeface is decided.
+
+To view: `npm run playground`, then open `http://localhost:4310/playground/site/`.
 - [ ] Write down what the prototype settled, as two guides:
   - Site design rules: the frame's typeface, greys, spacing, layout and example frames, in `docs/site-design.md`
   - Page schema: the fields a component page needs (when to use, when not to, accessibility notes, the decision link) and how an example file carries them, added to the examples format in `conventions.md`

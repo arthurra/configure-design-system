@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configure Design System</title>
+  <meta name="description" content="The design system behind the Configure suite: one token foundation in code, shared by Configure's Blazor and Flask apps.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+  <link rel="stylesheet" href="../../dist/configure-tokens.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body data-page="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="bar__name" href="index.html" aria-current="page">Configure <span>Design System</span></a>
+    <nav class="bar__nav" aria-label="Site">
+      <a href="../decisions.html">Decisions</a>
+      <a href="component.html">Components</a>
+    </nav>
+  </header>
+
+  <main class="home" id="main">
+    <section class="lead">
+      <h1>The design system behind the Configure suite.</h1>
+      <p><strong>One token foundation in code, shared by Configure's Blazor and Flask apps.</strong> The same tokens and components ran the Configure marketplace and its seller tools, so one designer and three engineers could ship a family of products with no Figma-to-production handoff.</p>
+      <div class="lead__actions">
+        <a class="action" href="component.html">Browse the components</a>
+        <a href="../decisions.html">See the design decisions</a>
+      </div>
+    </section>
+
+    <figure class="specimen" id="specimen" data-example="components/master-list.html#List/detail screen">
+      <figcaption>A live example from the system, not a screenshot. It renders from the same source files as every page on this site.</figcaption>
+    </figure>
+
+    <section class="scale" aria-labelledby="scale-title">
+      <div>
+        <h2 id="scale-title">Built in code, at the scale of a product suite</h2>
+        <p>The first two figures cover the Configure suite from 2020 to 2025. The last two are counted from this repository's source.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>lines of hand-authored CSS and SCSS</dt><dd>About 25,000</dd></div>
+        <div><dt>Blazor views and components built on it</dt><dd>About 450</dd></div>
+        <div><dt>components and form elements documented here, with <span id="count-examples">…</span> live examples</dt><dd id="count-pages">…</dd></div>
+        <div><dt>design tokens, from color to motion</dt><dd id="count-tokens">…</dd></div>
+      </dl>
+    </section>
+
+    <section class="apps" aria-labelledby="apps-title">
+      <h2 id="apps-title">The apps it supported</h2>
+      <p class="apps__intro">Each app was built by a small team on a different schedule, and one of them on a different stack. They shared one visual language because they shared one set of styles.</p>
+      <div class="apps__list">
+        <article class="app">
+          <div class="screen">Screen to come: the Configure marketplace</div>
+          <h3>Configure marketplace</h3>
+          <p class="app__stack">Blazor</p>
+          <p>The marketplace started as Atlas, the proof of concept, and relaunched as Configure. Storefronts, search and the activity feed all drew on the same components.</p>
+        </article>
+        <article class="app">
+          <div class="screen">Screen to come: the seller portal</div>
+          <h3>Seller tools</h3>
+          <p class="app__stack">Blazor, then Flask</p>
+          <p>The seller portal began in Blazor and moved to Flask. It kept the same look by loading the marketplace's compiled stylesheet: one file, two stacks.</p>
+        </article>
+        <p class="apps__also">It also ran the Clipboards approvals concept, a 2022 browser prototype built for a founder pitch that never shipped.</p>
+      </div>
+    </section>
+
+    <section class="next" aria-labelledby="next-title">
+      <h2 id="next-title">Where to go next</h2>
+      <ul class="next__list">
+        <li>
+          <b>The story <small class="planned">· not written yet</small></b>
+          <p>How the copies of the system living in each app were audited and merged into one source.</p>
+        </li>
+        <li>
+          <a href="../decisions.html">The decisions <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+          <p>Nine design calls made during the merge, each with the options that lost and the reason.</p>
+        </li>
+        <li>
+          <a href="component.html">The components <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+          <p>Every component rendered live, with the markup to copy and the tokens it uses.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Prototype of the documentation site. <a href="../index.html">Earlier playground</a></span>
+    <div class="foot__switch" role="group" aria-label="Frame typeface">
+      <span>Frame typeface:</span>
+      <button type="button" data-set-type="system">The system's (DM Sans)</button>
+      <button type="button" data-set-type="plain">Plain system font</button>
+    </div>
+  </footer>
+  <script type="module" src="site.js"></script>
+</body>
+</html>
