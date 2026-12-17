@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Options: primary tag and primary chip · Configure Design System</title>
+  <title>Options: tags and primary chip · Configure Design System</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="../dist/configure.css">
   <style>
@@ -24,6 +24,16 @@
     /* Tag options */
     .t2 .tag--primary { color: var(--color-orange-600); }
     .t3 .tag--primary { color: var(--color-primary-700); }
+    /* Levelled set: each text color is the step of its hue nearest 6:1 on its own tint. */
+    .lv .tag--primary { color: var(--color-orange-600); }
+    .lv .tag--secondary { color: var(--color-secondary-400); }
+    .lv .tag--purple { color: var(--color-purple-500); }
+    .lv .tag[data-status="Purchase Order"] { color: var(--color-purple-500); }
+    .lv-gray .tag:not([class*="tag--"]):not([data-status]) { color: var(--color-text-100); }
+    .op-stage--col { display: grid; gap: var(--space-100); }
+    .op-table { font-size: var(--fs-200); }
+    .op-table td, .op-table th { padding: var(--space-025) var(--space-100) var(--space-025) 0; text-align: left; }
+    .op-table b { font-family: var(--ff-mono); }
     /* Chip option */
     .p2 .button--primary.button--cta::after { background-color: var(--color-orange-800); }
   </style>
@@ -36,6 +46,12 @@
     <h2>1. Text color of the primary tag</h2>
     <p>The primary tag is the only tag that fails. Its text is 12px, so it needs 4.5:1. Each stage shows it with the other tags.</p>
     <div class="op-options" id="tags"></div>
+  </section>
+
+  <section class="op" style="padding:0">
+    <h2>3. All tag text at one darkness</h2>
+    <p>The number under each set is the range of text contrast across the tags. A narrow range means the tags have the same weight.</p>
+    <div class="op-options" id="levels" style="grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr))"></div>
   </section>
 
   <section class="op" style="padding:0">
@@ -62,6 +78,20 @@
     const el = tags.lastElementChild, cs = getComputedStyle(el.querySelector(".tag--primary")), r = ratio(cs.color, cs.backgroundColor);
     el.querySelector("[data-ratio]").innerHTML = line("Text on tag", r, 4.5);
     window.results.push({ code: o.code, r });
+  }
+
+  const ALL = `<ul class="tag-container"><li class="tag">Default</li><li class="tag tag--primary">Featured</li><li class="tag tag--secondary">Distributor</li><li class="tag tag--success">In stock</li><li class="tag tag--warning">Lead time 6 wks</li><li class="tag tag--danger">Discontinued</li><li class="tag tag--info">New</li><li class="tag tag--purple">Promotion</li></ul><ul class="tag-container"><li class="tag" data-status="Request">Request</li><li class="tag" data-status="Quote">Quote</li><li class="tag" data-status="Purchase Order">Purchase Order</li><li class="tag" data-status="Purchased">Purchased</li><li class="tag" data-status="Archived">Archived</li></ul>`;
+  const levels = document.getElementById("levels");
+  for (const o of [
+    { code: "L1", cls: "op-stage--col", title: "As it is now", note: "Secondary and purple are the darkest. Primary and default are the lightest." },
+    { code: "L2", cls: "op-stage--col lv", title: "Levelled, gray tags as they are", note: "Primary to orange-600 (this is T2), secondary to secondary-400, purple and Purchase Order to purple-500. The default and Archived tags stay a lighter gray, as neutral tags." },
+    { code: "L3", cls: "op-stage--col lv lv-gray", title: "Levelled, default tag included", note: "As L2, and the default tag goes from text-050 to text-100. Archived stays lighter: the Flask seller portal made it neutral on purpose." },
+  ]) {
+    levels.insertAdjacentHTML("beforeend", card(o, ALL));
+    const el = levels.lastElementChild, rows = [...el.querySelectorAll(".tag")].map(t => { t.style.transition = "none"; const cs = getComputedStyle(t); return { name: t.textContent, r: ratio(cs.color, cs.backgroundColor) }; });
+    const col = rows.filter(r => !["Default", "Archived"].includes(r.name)).map(r => r.r), all = rows.map(r => r.r);
+    el.querySelector("[data-ratio]").innerHTML = `<span class="op-ratio">Color tags <b>${Math.min(...col).toFixed(2)} to ${Math.max(...col).toFixed(2)}:1</b> · all tags <b>${Math.min(...all).toFixed(2)} to ${Math.max(...all).toFixed(2)}:1</b>${Math.min(...all) < 4.5 ? ' <span class="fail">one fails 4.5:1</span>' : ""}</span>`;
+    window.results.push({ code: o.code, rows });
   }
 
   const BTNS = `<button class="button button--primary button--cta">Place order</button><button class="button button--danger button--cta">Delete project</button>`;
