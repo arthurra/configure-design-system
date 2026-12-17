@@ -30,10 +30,12 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-050);
-  // text-050 (5.2:1) instead of text-025 (4.0:1) for AA contrast. Source: SellerPortal.Python, 2024-11.
-  color: var(--color-text-050);
+  // Each tag sets its text in the step of its hue nearest 6:1 on its own tint,
+  // and its border in step 100. Decision 11, 2026-12.
+  color: var(--color-text-100);
   background-color: var(--color-gray-025);
   border: var(--border);
+  border-color: var(--color-gray-100);
   border-radius: var(--border-radius-400);
   text-indent: 0;
   cursor: default;
@@ -78,13 +80,13 @@
 }
 
 .tag--primary {
-  color: var(--color-primary-500);
+  color: var(--color-primary-600);
   border-color: var(--color-primary-100);
   background-color: var(--color-primary-025);
 }
 
 .tag--secondary {
-  color: var(--color-secondary-500);
+  color: var(--color-secondary-400);
   border-color: var(--color-secondary-100);
   background-color: var(--color-secondary-025);
 }
@@ -126,12 +128,13 @@
 
 .tag[data-status="Purchase Order"],
 .tag[data-status="Purchase_Order"] {
-  color: var(--color-purple-700);
+  color: var(--color-purple-500);
   border-color: var(--color-purple-100);
   background-color: var(--color-purple-025);
 }
 
 // Archived reads as neutral, not an error. Source: SellerPortal.Python, 2024-11.
+// It keeps the lighter text and border that the default tag had before decision 11.
 .tag[data-status="Archived"] {
   color: var(--color-text-050);
   border-color: var(--color-gray-050);
@@ -166,7 +169,7 @@
 }
 
 .tag--purple {
-  color: var(--color-purple-600);
+  color: var(--color-purple-500);
   border-color: var(--color-purple-100);
   background-color: var(--color-purple-025);
 }
