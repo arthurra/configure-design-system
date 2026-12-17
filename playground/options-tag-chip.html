@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Options: primary tag and primary chip · Configure Design System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../dist/configure.css">
+  <style>
+    /* Page chrome. Everything inside .op-stage is the real system plus one option's override. */
+    body { background: var(--color-gray-010); }
+    .op { display: grid; gap: var(--space-200); max-width: 64rem; margin: 0 auto; padding: var(--space-200); }
+    .op p { max-width: 75ch; }
+    .op-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--space-150); }
+    .op-option { display: grid; align-content: start; gap: var(--space-050); }
+    .op-head { display: flex; align-items: center; gap: var(--space-050); }
+    .op-code { padding: var(--space-025) var(--space-050); font: 700 var(--fs-200)/1 var(--ff-mono); color: #fff; background: var(--color-secondary-700); border-radius: var(--border-radius-100); }
+    .op-stage { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-100); padding: var(--space-150); background: #fff; border: var(--border); border-radius: var(--border-radius-400); }
+    .op-ratio { font-size: var(--fs-300); color: var(--color-text-400); }
+    .op-ratio b { font-family: var(--ff-mono); }
+    .op-ratio .fail { color: var(--color-danger-500); }
+    .op-note { color: var(--color-text-400); font-size: var(--fs-300); }
+
+    /* Tag options */
+    .t2 .tag--primary { color: var(--color-orange-600); }
+    .t3 .tag--primary { color: var(--color-primary-700); }
+    /* Chip option */
+    .p2 .button--primary.button--cta::after { background-color: var(--color-orange-800); }
+  </style>
+</head>
+<body>
+<main class="op">
+  <h1>Primary tag and primary chip</h1>
+
+  <section class="op" style="padding:0">
+    <h2>1. Text color of the primary tag</h2>
+    <p>The primary tag is the only tag that fails. Its text is 12px, so it needs 4.5:1. Each stage shows it with the other tags.</p>
+    <div class="op-options" id="tags"></div>
+  </section>
+
+  <section class="op" style="padding:0">
+    <h2>2. Arrow chip of the primary CTA</h2>
+    <p>The chips of the other three CTAs are three steps darker than their fill. The primary chip is four steps darker.</p>
+    <div class="op-options" id="chips"></div>
+  </section>
+</main>
+<script>
+  const lum = s => { const [r, g, b] = s.match(/[\d.]+/g).slice(0, 3).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return +((Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)).toFixed(2); };
+  const line = (name, r, min) => `<span class="op-ratio"><span class="${r >= min ? "" : "fail"}">${name} <b>${r.toFixed(2)}:1</b>${r >= min ? "" : " fails " + min + ":1"}</span></span>`;
+  const card = (o, stage) => `<div class="op-option"><div class="op-head"><span class="op-code">${o.code}</span><h3 class="h5">${o.title}</h3></div><div class="op-stage ${o.cls}">${stage}</div><div data-ratio></div><p class="op-note">${o.note}</p></div>`;
+  window.results = [];
+
+  const TAGS = `<ul class="tag-container"><li class="tag tag--primary">Featured</li><li class="tag tag--secondary">Distributor</li><li class="tag tag--success">In stock</li><li class="tag tag--warning">Lead time 6 wks</li><li class="tag tag--danger">Discontinued</li></ul>`;
+  const tags = document.getElementById("tags");
+  for (const o of [
+    { code: "T1", cls: "", title: "As it is now", note: "primary-500, the adjusted orange." },
+    { code: "T2", cls: "t2", title: "One step darker", note: "orange-600. The primary intent has no 600 step, so this adds primary-600." },
+    { code: "T3", cls: "t3", title: "Two steps darker", note: "primary-700, a step that exists. The warning tag already uses its 700 step for the same cause." },
+  ]) {
+    tags.insertAdjacentHTML("beforeend", card(o, TAGS));
+    const el = tags.lastElementChild, cs = getComputedStyle(el.querySelector(".tag--primary")), r = ratio(cs.color, cs.backgroundColor);
+    el.querySelector("[data-ratio]").innerHTML = line("Text on tag", r, 4.5);
+    window.results.push({ code: o.code, r });
+  }
+
+  const BTNS = `<button class="button button--primary button--cta">Place order</button><button class="button button--danger button--cta">Delete project</button>`;
+  const chips = document.getElementById("chips");
+  for (const o of [
+    { code: "P1", cls: "", title: "As it is now", note: "Chip primary-900 (orange-900), four steps from the fill." },
+    { code: "P2", cls: "p2", title: "Three steps, as the others", note: "Chip orange-800. The primary intent has no 800 step, so this replaces primary-900 with primary-800." },
+  ]) {
+    chips.insertAdjacentHTML("beforeend", card(o, BTNS));
+    const el = chips.lastElementChild, b = el.querySelector(".button--primary"), a = getComputedStyle(b, "::after"), r = ratio(a.color, a.backgroundColor), f = ratio(a.backgroundColor, getComputedStyle(b).backgroundColor);
+    el.querySelector("[data-ratio]").innerHTML = line("Arrow on chip", r, 3) + " " + `<span class="op-ratio">Chip against fill <b>${f.toFixed(2)}:1</b></span>`;
+    window.results.push({ code: o.code, r, f });
+  }
+</script>
+</body>
+</html>
