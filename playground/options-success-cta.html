@@ -63,6 +63,9 @@
     /* 4. As 3, with a new orange that keeps the hue and saturation of orange-400 and is dark enough for white. */
     .opt--mid-tuned .button--primary { --fill: hsl(17, 90%, 43%); }
 
+    /* 7. A deeper red, to separate danger from the orange. */
+    .opt--red-500 .button--danger { --fill: var(--color-red-500); --chip: var(--color-red-800); }
+
     /* 5. For reference: orange-500, the nearest ramp step. It fails. */
     .opt--mid-500 .button--primary { --fill: var(--color-orange-500); }
   </style>
@@ -93,6 +96,8 @@
     { code: "3", cls: "opt opt--mid", title: "All mid-tone, colors from the ramps as they are", note: "Secondary, success and danger: fill 400, chip 700. Orange-400 carries white at 3.09:1 and orange-500 at 4.41:1, so the first orange that passes is orange-600." },
     { code: "4", cls: "opt opt--mid opt--mid-tuned", title: "All mid-tone, with a new orange", note: "As set 3. The primary fill is a new color, hsl(17, 90%, 43%): the hue of orange-400, made dark enough for a white label. It would be a new step in the primary ramp." },
     { code: "5", cls: "opt opt--mid opt--mid-500", title: "For reference: orange-500", note: "As set 3 with the primary fill on orange-500, the nearest step in the ramp. The label fails." },
+    { code: "6", cls: "opt opt--mid opt--mid-tuned", title: "Three CTAs, and danger stays a plain button", plainDanger: true, note: "As set 4 with no danger CTA. The apps put the CTA modifier on the success intent 4 times and the secondary intent 1 time, and on the danger intent 0 times. The new orange would replace orange-500." },
+    { code: "7", cls: "opt opt--mid opt--mid-tuned opt--red-500", title: "Four CTAs, with a deeper red", note: "As set 4 with the danger fill one step darker (red-500, chip red-800), to move it away from the orange." },
   ];
   const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
   const rgb = s => s.match(/[\d.]+/g).slice(0, 3).map(Number);
@@ -107,6 +112,7 @@
     sec.querySelector("h2").textContent = o.title;
     sec.querySelector(".op-note").textContent = o.note;
     host.append(n);
+    if (o.plainDanger) sec.querySelector(".button--danger").classList.remove("button--cta");
     for (const cell of sec.querySelectorAll(".op-cell")) {
       const b = cell.querySelector("button"), cs = getComputedStyle(b), after = getComputedStyle(b, "::after");
       const label = ratio(cs.color, cs.backgroundColor);
