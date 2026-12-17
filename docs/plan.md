@@ -82,7 +82,7 @@ A left sidebar grouped as Story, Foundations, Components, Forms, Layouts and Uti
 
 ## 3. Stages
 
-Work runs in this order. Stage 2 does not depend on stage 1, so the two can overlap.
+Work runs in this order. In stage 2, only the Sass modernization can overlap with stage 1. The example pages and usage guidance wait for the page schema that stage 1 produces, so they are written once.
 
 ### Stage 0: Foundation (done)
 
@@ -99,6 +99,10 @@ Settles the page design before the generator is built around it. Plain HTML in `
 - [ ] One component page in neutral chrome
 - [ ] Decide the chrome typeface (see open questions)
 - [ ] Review and agree the design
+- [ ] Write down what the prototype settled, as two guides:
+  - Site design rules: the frame's typeface, greys, spacing, layout and example frames, in `docs/site-design.md`
+  - Page schema: the fields a component page needs (when to use, when not to, accessibility notes, the decision link) and how an example file carries them, added to the examples format in `conventions.md`
+- [ ] Set the accessibility target for the site's own frame (proposed: WCAG 2.2 AA)
 
 ### Stage 2: Complete the source
 
