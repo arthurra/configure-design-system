@@ -140,25 +140,37 @@ function sourceLine(partials, file) {
   return partials.map((p) => `<code>${p}</code>`).join(" ");
 }
 
-// "In the apps" is generated from the usage audit (scripts/usage-audit.py). It has no hand-written text.
-function inTheApps(u) {
-  const n = (x) => x.toLocaleString("en-US");
-  const rows = u.apps.filter((a) => a.elements).map((a) => `<tr><td><code>${esc(a.repository)}</code></td><td>${esc(a.what)}</td><td>${n(a.viewsUsing)} of ${n(a.views)}</td><td>${n(a.elements)}</td></tr>`).join("");
-  return `<h2 id="in-the-apps">In the apps</h2>
-    <p class="prose">The apps contained ${n(u.total.elements)} of these elements, in ${n(u.total.viewsUsing)} of ${n(u.total.views)} views.</p>
-    <div class="table-wrap"><table><thead><tr><th scope="col">Repository</th><th scope="col">App</th><th scope="col">Views that used it</th><th scope="col">Elements</th></tr></thead><tbody>${rows}</tbody></table></div>
+const count = (x) => x.toLocaleString("en-US");
+
+// The per-app table is generated from the usage audit (scripts/usage-audit.py). It has no hand-written text.
+function usePerApp(u) {
+  const rows = u.apps.filter((a) => a.elements).map((a) => `<tr><td><code>${esc(a.repository)}</code></td><td>${esc(a.what)}</td><td>${count(a.viewsUsing)} of ${count(a.views)}</td><td>${count(a.elements)}</td></tr>`).join("");
+  return `<div class="table-wrap"><table><thead><tr><th scope="col">Repository</th><th scope="col">App</th><th scope="col">Views that used it</th><th scope="col">Elements</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p class="example__note">${esc(u.method)} Measured ${esc(u.measured)}.</p>`;
+}
+
+// The evidence is the last section of the page, and each part of it is closed until the reader opens it.
+// The examples are the subject of the page. The evidence supports them.
+function evidence(usage, part) {
+  const fold = (label, html) => `<details class="fold"><summary>${CHEVRON} ${label}</summary><div class="prose">${html}</div></details>`;
+  const folds = [
+    usage && fold("Use in each app", usePerApp(usage)),
+    ...["Conventions in the apps", "Where the apps did not agree", "Changes in the merge"].map((t) => part(t) && fold(t, part(t).html)),
+  ].filter(Boolean);
+  if (!folds.length) return `<h2 id="evidence">Evidence from the apps</h2><p class="page__gap">The use of this component in the apps is not measured. It is a stage 2 task. The Button page shows a measured page.</p>`;
+  return `<h2 id="evidence">Evidence from the apps</h2>
+    <p class="prose">The modifier counts and the accessibility notes on this page come from the code of the Configure apps.</p>
+    <div class="folds">${folds.join("")}</div>`;
 }
 
 // Adds the measured use of each modifier to the hand-written modifier table.
 function addUsageColumns(table, u) {
   if (!table) return;
   const by = Object.fromEntries(u.modifiers.map((m) => [m.class, m]));
-  table.querySelector("thead tr").insertAdjacentHTML("beforeend", `<th scope="col">Uses in the apps</th><th scope="col">Most common labels</th>`);
+  table.querySelector("thead tr").insertAdjacentHTML("beforeend", `<th scope="col">Uses in the apps</th>`);
   for (const tr of table.querySelectorAll("tbody tr")) {
     const m = by[tr.querySelector("code")?.textContent];
-    const labels = (m?.labels ?? []).slice(0, 3).map(([l]) => esc(l)).join(", ");
-    tr.insertAdjacentHTML("beforeend", `<td>${m ? m.uses.toLocaleString("en-US") : "0"}</td><td>${labels || `<span class="planned">No text label</span>`}</td>`);
+    tr.insertAdjacentHTML("beforeend", `<td>${m ? count(m.uses) : "0"}</td>`);
   }
 }
 
@@ -233,14 +245,13 @@ async function component() {
       <dt>Came from</dt><dd>${esc(meta.source ?? "Not recorded")}</dd>
       ${decisions.length ? `<dt>Shaped by</dt><dd>${decisions.map((d) => `<a href="../decisions.html">Decision ${d}: ${esc(DECISIONS[d] ?? "")}</a>`).join(", ")}</dd>` : ""}
       <dt>Source</dt><dd>${sourceLine(tokens.partials, file)}</dd>
+      ${usage ? `<dt>In the apps</dt><dd><a href="#evidence">${count(usage.total.elements)} uses in ${count(usage.total.viewsUsing)} of ${count(usage.total.views)} views</a></dd>` : ""}
     </dl>
-    ${guide.sections.length ? "" : `<p class="page__gap">The use of this component in the apps is not measured. It is a stage 2 task. The Button page shows a measured page.</p>`}
-    ${usage ? inTheApps(usage) : ""}
-    ${guidePart("Conventions in the apps")}${guidePart("Where the apps did not agree")}
     <h2 id="examples">Examples</h2><div id="examples-list"></div>
-    ${guidePart("Modifiers")}${guidePart("Accessibility")}${guidePart("Changes in the merge")}
+    ${guidePart("Modifiers")}${guidePart("Accessibility")}
     ${tokens.total ? `<h2 id="tokens">Tokens</h2><p class="prose">The partials of this component use ${tokens.total} tokens.</p>
-      <dl class="tokens">${tokens.groups.map(([label, list]) => `<dt>${label}</dt><dd>${list.map((t) => `<code>${t}</code>`).join("")}</dd>`).join("")}</dl>` : ""}`;
+      <dl class="tokens">${tokens.groups.map(([label, list]) => `<dt>${label}</dt><dd>${list.map((t) => `<code>${t}</code>`).join("")}</dd>`).join("")}</dl>` : ""}
+    ${evidence(usage, part)}`;
 
   if (usage) addUsageColumns(body.querySelector("#modifiers + .prose table"), usage);
 
@@ -262,6 +273,8 @@ async function component() {
   const toc = document.getElementById("toc");
   toc.innerHTML = `<h2>On this page</h2>${[...body.querySelectorAll("h2[id], h3[id]")].map((h) => `<a href="#${h.id}"${h.tagName === "H3" ? ' class="sub"' : ""}>${esc(h.textContent)}</a>`).join("")}`;
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  // A link to the evidence opens its first part, so the reader lands on content.
+  body.querySelector('a[href="#evidence"]')?.addEventListener("click", () => { const first = body.querySelector(".fold"); if (first) first.open = true; });
 }
 
 ({ home, component })[document.body.dataset.page]?.();
