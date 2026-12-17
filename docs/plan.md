@@ -1,0 +1,136 @@
+# Plan
+
+Where this project is going, what has been decided, and what is left. This file is the single record of the plan. Update it in the same commit as the work it describes: tick the box, add the decision, or move the open question.
+
+Last updated: 2026-12-16
+
+## 1. Where we want to end up
+
+A public documentation site for the Configure design system, in a public repo, linked from a case study on Ryan's portfolio.
+
+The site has two jobs, in this order:
+
+1. **Case study evidence.** A portfolio reader can see the scale of the system, and how it supported a family of Configure apps, in about two minutes.
+2. **Reference.** Someone building a screen can find a component, see it live, copy the markup and understand when to use it. The reference is complete, which is what makes the story credible.
+
+The source files are the documentation. The site renders them and nothing is written twice.
+
+| Page type | Generated from |
+|---|---|
+| Component pages | `examples/<group>/<name>.html` and their `@component`, `@summary`, `@source`, `data-example` metadata |
+| Token pages (color, type, spacing, elevation, motion) | `src/tokens/*.scss` |
+| Guidelines | `docs/conventions.md` |
+| Story (audit, merge, decisions) | `docs/merge-analysis.md`, `docs/provenance.md`, `playground/decisions.html` |
+
+### Home page
+
+In order:
+
+1. **Headline** (working copy below).
+2. **Stats strip.** About 25,000 lines of hand-authored CSS and SCSS and about 450 Blazor views and components (the Configure suite, 2020 to 2025), plus counts of components, examples and tokens generated from the source at build time.
+3. **The apps it supported.** Real screens from the Configure marketplace and the seller tools, showing the same components in different products.
+4. **Three ways in:** the story, the decisions, the components.
+
+Working headline:
+
+> **The design system behind the Configure suite.**
+> One token foundation in code, shared by Configure's Blazor and Flask apps. The same tokens and components ran the Configure marketplace and its seller tools, so one designer and three engineers could ship a family of products with no Figma-to-production handoff.
+
+### Component page
+
+Summary and when to use it, then each example as a live preview in an isolated frame with a show-code toggle and copy button. Below that: modifiers, accessibility notes, the tokens it uses, and a provenance line (where it came from and which decision shaped it).
+
+### Navigation
+
+A left sidebar grouped as Story, Foundations, Components, Forms, Layouts and Utilities, plus search. Story comes first.
+
+## 2. Decisions
+
+| Date | Decision | Outcome |
+|---|---|---|
+| 2026-12-15 | Nine visual design decisions | All applied. Log in `provenance.md` §7 and `playground/decisions.html` |
+| 2026-12-16 | Audience | Portfolio reader first, full reference underneath |
+| 2026-12-16 | Relation to the portfolio | Separate jobs. The portfolio case study is the short narrative and links here. This site's Story section is the long version |
+| 2026-12-16 | Headline | Combines what the system made possible with the family of apps it ran. Copy must match the portfolio, résumé and experience profile |
+| 2026-12-16 | Look | Neutral chrome: a plain white and grey frame. The system's color appears only in examples, token swatches and app screens |
+| 2026-12-16 | Product names | "Configure marketplace" everywhere a reader sees it. Atlas was the original app's codename and appears only in the Story section |
+| 2026-12-16 | Repo | Public, so the case study can link to the source as well as the site |
+| 2026-12-16 | Customer data | Not a concern. Configure, Inc. is no longer in business and had no real customers, so no anonymizing pass is planned |
+
+### Facts the copy must respect
+
+- Scale numbers are "about 25,000 lines of hand-authored CSS and SCSS" and "about 450 Blazor views and components", attributed to the Configure suite, 2020 to 2025.
+- Ryan was the sole designer and primary UI author alongside three engineers. Never "solo".
+- Never claim one design system across every app. DemandPortal (Bid Day) runs on Blazorise with the Bootstrap 5 provider and does not load this system. Checked in code on 2026-12-16.
+- The consumers are the Configure marketplace (Atlas, Configure/Web, Configure.Client), the seller portal (Blazor, then Flask) and the Approvals prototype, which never shipped.
+- The Flask seller portal linked `site.css` straight from the Configure.Client deployment: one compiled stylesheet serving two stacks.
+- The $1.5M in seed funding belongs to the Atlas proof of concept, not to the design system.
+- No Font Awesome Pro files and no `nuget.config` in this repo, ever.
+
+## 3. Stages
+
+Work runs in this order. Stage 2 does not depend on stage 1, so the two can overlap.
+
+### Stage 0: Foundation (done)
+
+- [x] Merge every copy into one source (v0.1)
+- [x] Resolve the nine open design decisions
+- [x] Start the git repo
+- [x] Agree the end state (section 1)
+
+### Stage 1: Prototype
+
+Settles the page design before the generator is built around it. Plain HTML in `playground/`.
+
+- [ ] Home page in neutral chrome
+- [ ] One component page in neutral chrome
+- [ ] Decide the chrome typeface (see open questions)
+- [ ] Review and agree the design
+
+### Stage 2: Complete the source
+
+- [ ] Example pages for the 18 components without one: back-link, chat, config-list, counter, dashboard, kvp, loading-spinner, media-carousel, media-player, menu, menu-button, pagination, product-tile, social-link, tabs, tile, toggle-tag, tooltip. Their markup is in each partial's `EXAMPLE` comment
+- [ ] Token and typography pages
+- [ ] Usage guidance for every component: when to use, when not to, accessibility notes. Today each example file has only a one-line summary
+- [ ] Modernize Sass: `sass:map` instead of global `map-get`, and fix the mixed-declaration warnings ahead of Dart Sass 3
+- [ ] Replace the invented `ridgelinemech.com` addresses in examples with `example.com`, in case the domain is real
+
+### Stage 3: Docs app build
+
+- [ ] Choose the generator (Eleventy is the working assumption)
+- [ ] Page templates from the agreed prototype
+- [ ] Component pages generated from `examples/`
+- [ ] Token pages generated from `src/tokens/`
+- [ ] Guideline pages from `docs/conventions.md`
+- [ ] Search index built at generation time
+- [ ] Provenance line per component, from `@source` plus a new tag linking to a design decision
+
+### Stage 4: Story and home content
+
+- [ ] Home page: headline, stats strip, three ways in
+- [ ] "The apps it supported": source the screens (existing screen grabs, or run the old apps locally)
+- [ ] Story pages: the audit, the merge, the evolution from Atlas to Configure
+- [ ] Decision pages from `playground/decisions.html`
+
+### Stage 5: Launch
+
+- [ ] Create the public repo and push
+- [ ] Choose hosting and publish the site
+- [ ] Quality pass on the site's own frame: responsive layout and accessibility
+- [ ] Final check for secrets and licensed assets before the first push
+
+### Stage 6: Portfolio case study
+
+- [ ] Write the case study in `~/src/portfolio/_case-studies/`, linking to the site and the repo
+- [ ] Screenshots of the live site
+
+## 4. Open questions
+
+| Question | Needed by | Notes |
+|---|---|---|
+| Chrome typeface: the system's own (DM Sans, Barlow, DM Mono) or a plain system font? | Stage 1 | Suggested: the system's typefaces and spacing tokens, without its color |
+| Is "so one designer and three engineers could ship" a fair claim? | Stage 4 | The causal framing was drafted for Ryan, not taken from his material |
+| Generator: Eleventy or Astro? | Stage 3 | Eleventy unless interactive pieces are needed |
+| Hosting | Stage 5 | GitHub Pages is the obvious fit for a public repo |
+| Do the old apps still run locally, for screenshots? | Stage 4 | Not checked |
+| The résumé and experience profile call 2023 to 2025 work "the Atlas marketplace". Align with "Configure marketplace"? | Stage 6 | Neither file has been changed |

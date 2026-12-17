@@ -1,6 +1,6 @@
 # Configure Design System
 
-Tokens, base styles, components and layouts for the Configure apps: the buyer portal, seller portal, demand portal, approvals and Atlas. Until now the system lived as hand-copied folders inside each app. This project merges every copy into one source of truth, and it'll become the basis of a documentation site.
+Tokens, base styles, components and layouts for the Configure apps: the Configure marketplace (first as Atlas, the original app's codename, then as the relaunched Configure app in Configure/Web and Configure.Client), the seller portal in Blazor and Flask, and the Approvals prototype. DemandPortal (Bid Day) isn't a consumer: it runs on Blazorise and Bootstrap 5. Until now the system lived as hand-copied folders inside each app. This project merges every copy into one source of truth, and it'll become the basis of a documentation site.
 
 - **Baseline:** Configure.Client `Client/Client/Styles` (working tree, Sep 2025), the most mature copy.
 - **Folded in:** later extensions from SellerPortal.Python, patterns that only existed in Atlas (generation 1), restored bits from Configure/Web, and unmerged branch work.
@@ -53,8 +53,12 @@ Before adding or porting anything, read [`docs/conventions.md`](docs/conventions
 
 ## Roadmap
 
-1. ~~Merge every copy into one source~~ (v0.1, this)
-2. ~~Resolve the open design decisions~~ Done 2026-12-15: all nine applied (`docs/provenance.md` §7, `playground/decisions.html`)
-3. Example pages for the 18 components that don't have one yet: back-link, chat, config-list, counter, dashboard, kvp, loading-spinner, media-carousel, media-player, menu, menu-button, pagination, product-tile, social-link, tabs, tile, toggle-tag, tooltip. Their markup is already in each partial's `EXAMPLE` comment; tokens and typography need pages too
-4. Modernize Sass: `sass:map` instead of global `map-get`, and fix the mixed-declaration warnings ahead of Dart Sass 3
-5. Documentation app: token pages generated from `tokens/`, component pages from `examples/`, plus usage guidance, rationale and the evolution story
+The full plan, the decisions behind it and the progress checklist live in [`docs/plan.md`](docs/plan.md). In short:
+
+0. ~~Foundation: merge every copy, resolve the design decisions~~ (v0.1)
+1. Prototype the docs site's home page and a component page
+2. Complete the source: the 18 missing example pages, token pages, usage guidance, Sass modernization
+3. Build the docs app
+4. Story and home content
+5. Launch publicly
+6. Portfolio case study
