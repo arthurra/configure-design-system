@@ -184,7 +184,7 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 
 | Question | Needed by | Notes |
 |---|---|---|
-| Which fill does the success CTA get? | Stage 2 | The apps used the CTA modifier 5 times, 4 of them on the success intent ("Add To Cart"). Ryan wants a mid-tone fill if it passes contrast, and expects that a dark fill has less effect. Options with measured contrast are in `playground/options-success-cta.html` (2026-12-17) |
+| Which fills does the full set of CTAs get? | Stage 2 | Ryan chose a mid-tone fill for the success CTA on 2026-12-17 (`green-400`, chip `green-700`, label 5.08:1) and asked for a danger CTA to go with it. He then asked to see the primary and secondary CTAs stepped down to match, which would revise decision 1. The sets with measured contrast are in `playground/options-success-cta.html`. Secondary, success and danger pass at step 400. Orange does not: `orange-400` is 3.09:1 and `orange-500` is 4.41:1 |
 | Two home page facts to confirm | Stage 4 | "The week I replaced Bootstrap" is from the proof-of-concept case study. "Kept them looking like one product" is an inference drafted for Ryan |
 | Generator: Eleventy or Astro? | Stage 3 | Eleventy unless interactive pieces are needed |
 | Hosting | Stage 5 | GitHub Pages is the obvious fit for a public repo |

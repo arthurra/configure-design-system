@@ -3,33 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Options: success CTA · Configure Design System</title>
+  <title>Options: CTA fills · Configure Design System</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="../dist/configure.css">
   <style>
-    /* Page chrome. Everything inside .op-stage is the real system plus one option's override. */
+    /* Page chrome. Everything inside .op-stage is the real system plus one set's override. */
     body { background: var(--color-gray-010); }
     .op { display: grid; gap: var(--space-200); max-width: 76rem; margin: 0 auto; padding: var(--space-200); }
     .op p { max-width: 75ch; }
-    .op-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: var(--space-150); }
-    .op-option { display: grid; align-content: start; gap: var(--space-100); min-width: 0; }
+    .op-set { display: grid; gap: var(--space-100); }
     .op-head { display: flex; align-items: center; gap: var(--space-050); }
     .op-code { padding: var(--space-025) var(--space-050); font: 700 var(--fs-200)/1 var(--ff-mono); color: #fff; background: var(--color-secondary-700); border-radius: var(--border-radius-100); }
-    .op-stage { display: grid; gap: var(--space-150); padding: var(--space-150); background: #fff; border: var(--border); border-radius: var(--border-radius-400); }
-    .op-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-100); }
-    .op-label { font-size: var(--fs-200); color: var(--color-text-050); }
-    .op-buy { display: grid; gap: var(--space-100); padding: var(--space-150); background: #fff; border: var(--border); border-radius: var(--border-radius-400); }
-    .op-price { font: 700 var(--fs-600)/1 var(--ff-sans, inherit); }
-    .op-ratios { display: grid; gap: var(--space-025); font-size: var(--fs-300); }
+    .op-stage { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-150); padding: var(--space-150); background: #fff; border: var(--border); border-radius: var(--border-radius-400); }
+    .op-cell { display: grid; justify-items: start; align-content: start; gap: var(--space-050); min-width: 0; }
+    .op-ratios { display: grid; gap: var(--space-025); font-size: var(--fs-200); color: var(--color-text-400); }
     .op-ratios b { font-family: var(--ff-mono); }
-    .op-note { color: var(--color-text-100); font-size: var(--fs-300); }
+    .op-ratios .fail { color: var(--color-danger-500); }
+    .op-note { color: var(--color-text-400); font-size: var(--fs-300); }
+    @media (max-width: 52rem) { .op-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-    /* ---- The options. Each repeats decision 1K's recipe (white label, arrow chip, light hover) on a different green. ---- */
-    .opt .button--success.button--cta:not(.button--icon, .disabled, [disabled]) {
+    /* ---- The sets. Each button reads its fill and chip from two custom properties. ---- */
+    .opt .button--cta:not(.button--icon, .disabled, [disabled]) {
       gap: var(--space-100);
       padding-inline-end: var(--space-025);
     }
-    .opt .button--success.button--cta:not(.button--icon, .disabled, [disabled])::after {
+    .opt .button--cta:not(.button--icon, .disabled, [disabled])::after {
       content: "\f061" / "";
       display: grid;
       place-items: center;
@@ -42,78 +40,85 @@
       background-color: var(--chip);
       border-radius: 50%;
     }
-    .opt .button--success.button--cta:not(:focus-visible):not(:hover):not(:active) {
+    .opt .button--cta:not(:focus-visible):not(:hover):not(:active) {
       color: #fff;
       text-shadow: var(--text-shadow-400);
       background-color: var(--fill);
       border-color: var(--fill);
       box-shadow: none;
     }
-    .opt--dark { --fill: var(--color-green-800); --chip: var(--color-green-300); }
-    .opt--mid  { --fill: var(--color-green-400); --chip: var(--color-green-700); }
-    .opt--mid5 { --fill: var(--color-green-500); --chip: var(--color-green-800); }
+
+    /* 2. Dark: decision 1K carried to success and danger. */
+    .opt--dark .button--primary   { --fill: var(--color-orange-900);    --chip: var(--color-orange-400); }
+    .opt--dark .button--secondary { --fill: var(--color-secondary-700); --chip: var(--color-secondary-300); }
+    .opt--dark .button--success   { --fill: var(--color-green-800);     --chip: var(--color-green-300); }
+    .opt--dark .button--danger    { --fill: var(--color-red-800);       --chip: var(--color-red-400); }
+
+    /* 3. Mid-tone from the ramps as they are: fill 400, chip 700. Orange-400 fails, so primary takes orange-600. */
+    .opt--mid .button--primary    { --fill: var(--color-orange-600);    --chip: var(--color-orange-900); }
+    .opt--mid .button--secondary  { --fill: var(--color-secondary-400); --chip: var(--color-secondary-700); }
+    .opt--mid .button--success    { --fill: var(--color-green-400);     --chip: var(--color-green-700); }
+    .opt--mid .button--danger     { --fill: var(--color-red-400);       --chip: var(--color-red-700); }
+
+    /* 4. As 3, with a new orange that keeps the hue and saturation of orange-400 and is dark enough for white. */
+    .opt--mid-tuned .button--primary { --fill: hsl(17, 90%, 43%); }
+
+    /* 5. For reference: orange-500, the nearest ramp step. It fails. */
+    .opt--mid-500 .button--primary { --fill: var(--color-orange-500); }
   </style>
 </head>
 <body>
 <main class="op">
-  <h1>Success CTA: which fill?</h1>
-  <p>Each card shows the success CTA beside the primary and secondary CTAs, then alone in a purchase block. Point at a button to see its hover state. Ratios are measured from the rendered colors.</p>
+  <h1>CTA fills: the full set</h1>
+  <p>Each row is one set of four CTAs: primary, secondary, success and danger. Point at a button to see its hover state, which is the same light fill in every set. Ratios are measured from the rendered colors. The label needs 4.5:1 and the arrow needs 3:1.</p>
+  <div id="sets" class="op"  style="padding:0"></div>
 
-  <div class="op-options" id="options"></div>
-
-  <template id="card">
-    <section class="op-option">
+  <template id="set">
+    <section class="op-set">
       <div class="op-head"><span class="op-code"></span><h2 class="h4"></h2></div>
       <div class="op-stage">
-        <div>
-          <p class="op-label">With the other CTAs</p>
-          <div class="op-row">
-            <button class="button button--primary button--cta">Place order</button>
-            <button class="button button--secondary button--cta">Start a project</button>
-            <button class="button button--success button--cta" data-probe>Add To Cart</button>
-          </div>
-        </div>
-        <div class="op-buy">
-          <span class="op-price">$4,280.00</span>
-          <span class="op-label">In stock. Ships in 2 business days.</span>
-          <div class="op-row">
-            <button class="button">Save for later</button>
-            <button class="button button--success button--cta">Add To Cart</button>
-          </div>
-        </div>
+        <div class="op-cell"><button class="button button--primary button--cta">Place order</button><div class="op-ratios"></div></div>
+        <div class="op-cell"><button class="button button--secondary button--cta">Start a project</button><div class="op-ratios"></div></div>
+        <div class="op-cell"><button class="button button--success button--cta">Add To Cart</button><div class="op-ratios"></div></div>
+        <div class="op-cell"><button class="button button--danger button--cta">Delete project</button><div class="op-ratios"></div></div>
       </div>
-      <div class="op-ratios"></div>
       <p class="op-note"></p>
     </section>
   </template>
 </main>
 <script>
-  const OPTIONS = [
-    { code: "A", cls: "", title: "As it is now", note: "Light fill, dark label, green glow, no arrow. This is the hover state of the other two CTAs, used at rest." },
-    { code: "B", cls: "opt opt--dark", title: "Dark fill", note: "green-800 fill, green-300 chip. The same recipe and the same darkness as the primary and secondary CTAs." },
-    { code: "C", cls: "opt opt--mid", title: "Mid-tone fill", note: "green-400 fill, green-700 chip. The lightest green on the ramp that carries a white label at 4.5:1." },
-    { code: "D", cls: "opt opt--mid5", title: "Mid-tone fill, one step darker", note: "green-500 fill, green-800 chip. More margin on the label." },
+  const SETS = [
+    { code: "1", cls: "", title: "As it is now", note: "Primary and secondary: dark fill from decision 1. Success and danger: light fill, glow, no arrow." },
+    { code: "2", cls: "opt opt--dark", title: "All dark", note: "Decision 1 carried to success and danger: fills matched in darkness, lighter chip." },
+    { code: "3", cls: "opt opt--mid", title: "All mid-tone, colors from the ramps as they are", note: "Secondary, success and danger: fill 400, chip 700. Orange-400 carries white at 3.09:1 and orange-500 at 4.41:1, so the first orange that passes is orange-600." },
+    { code: "4", cls: "opt opt--mid opt--mid-tuned", title: "All mid-tone, with a new orange", note: "As set 3. The primary fill is a new color, hsl(17, 90%, 43%): the hue of orange-400, made dark enough for a white label. It would be a new step in the primary ramp." },
+    { code: "5", cls: "opt opt--mid opt--mid-500", title: "For reference: orange-500", note: "As set 3 with the primary fill on orange-500, the nearest step in the ramp. The label fails." },
   ];
   const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
   const rgb = s => s.match(/[\d.]+/g).slice(0, 3).map(Number);
-  const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((p, q) => q - p); return ((x + 0.05) / (y + 0.05)).toFixed(2); };
-  const verdict = (r, min) => `${r}:1 ${r >= min ? "passes" : "FAILS"} ${min}:1`;
-  const host = document.getElementById("options"), tpl = document.getElementById("card");
+  const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((p, q) => q - p); return +((x + 0.05) / (y + 0.05)).toFixed(2); };
+  const line = (name, r, min) => `<span class="${r >= min ? "" : "fail"}">${name} <b>${r.toFixed(2)}:1</b>${r >= min ? "" : " fails " + min + ":1"}</span>`;
+  const host = document.getElementById("sets"), tpl = document.getElementById("set");
   window.results = [];
-  for (const o of OPTIONS) {
+  for (const o of SETS) {
     const n = tpl.content.cloneNode(true), sec = n.querySelector("section");
     if (o.cls) sec.querySelector(".op-stage").className += " " + o.cls;
     sec.querySelector(".op-code").textContent = o.code;
     sec.querySelector("h2").textContent = o.title;
     sec.querySelector(".op-note").textContent = o.note;
     host.append(n);
-    const b = sec.querySelector("[data-probe]"), cs = getComputedStyle(b), after = getComputedStyle(b, "::after");
-    const label = ratio(cs.color, cs.backgroundColor), page = ratio(cs.backgroundColor, "rgb(255,255,255)"), edge = ratio(cs.borderTopColor, "rgb(255,255,255)");
-    const rows = [`Label on fill: <b>${verdict(label, 4.5)}</b>`, `Button against white page: <b>${verdict(Math.max(page, edge), 3)}</b>`];
-    const r = { code: o.code, label, page, edge, fill: cs.backgroundColor, color: cs.color, fontSize: cs.fontSize, fontWeight: cs.fontWeight };
-    if (after.content !== "none" && o.cls) { r.arrow = ratio(after.color, after.backgroundColor); rows.push(`Arrow on chip: <b>${verdict(r.arrow, 3)}</b>`); }
-    sec.querySelector(".op-ratios").innerHTML = rows.map(t => `<span>${t}</span>`).join("");
-    window.results.push(r);
+    for (const cell of sec.querySelectorAll(".op-cell")) {
+      const b = cell.querySelector("button"), cs = getComputedStyle(b), after = getComputedStyle(b, "::after");
+      const label = ratio(cs.color, cs.backgroundColor);
+      const rows = [line("Label", label, 4.5)];
+      const r = { set: o.code, button: b.textContent, fill: cs.backgroundColor, label };
+      if (after.content !== "none" && after.backgroundColor !== "rgba(0, 0, 0, 0)") {
+        r.arrow = ratio(after.color, after.backgroundColor);
+        rows.push(line("Arrow", r.arrow, 3));
+      }
+      cell.querySelector(".op-ratios").innerHTML = rows.join("");
+      window.results.push(r);
+    }
   }
 </script>
 </body>
