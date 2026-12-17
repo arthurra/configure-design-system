@@ -92,7 +92,9 @@ async function home() {
 
   const host = document.getElementById("specimen");
   const [file, name] = host.dataset.example.split("#");
-  const section = parsed[files.indexOf(file)]?.sections.find((s) => s.name === name);
+  let section = parsed[files.indexOf(file)]?.sections.find((s) => s.name === name);
+  // data-no-selection shows a list with no open record: the example's aria-current is removed.
+  if (section && "noSelection" in host.dataset) section = { ...section, html: section.html.replace(/\s+aria-current="[^"]*"/g, "") };
   if (section) host.prepend(mountFrame(section, `Live example: ${titleOf(file)}, ${name}`));
 }
 

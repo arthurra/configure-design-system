@@ -116,7 +116,7 @@ What the prototype established, for review:
   - `examples/components/button.md` and `button.usage.json` are the sample. The first draft of the Button guidance, written without evidence, had two rules that the apps contradict.
 - The "Tokens" section of a page is generated from the component's partials. The "Came from" line is the `@source` tag.
 - The home page counts its components, examples and tokens from the source. The app screens are placeholders.
-- The home page's live example is the product search layout (`layouts/filters.html`). The first choice, the master list, was replaced after review because of its selected-row styling.
+- The home page's live example is the master list's list and detail screen with no row selected (`data-no-selection` on the figure removes the example's `aria-current`). Ryan chose it 2026-12-16, after he rejected the selected row, the product search layout, the activity feed, the comparison table, the line items table and the quote card.
 
 To view: `npm run playground`, then open `http://localhost:4310/playground/site/`.
 - [ ] Write down what the prototype settled, as two guides:
