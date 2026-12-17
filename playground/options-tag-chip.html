@@ -55,6 +55,12 @@
   </section>
 
   <section class="op" style="padding:0">
+    <h2>4. The Archived tag</h2>
+    <p>Each stage shows the status tags on a white surface, then on the gray of a card header or a table row.</p>
+    <div class="op-options" id="archived"></div>
+  </section>
+
+  <section class="op" style="padding:0">
     <h2>2. Arrow chip of the primary CTA</h2>
     <p>The chips of the other three CTAs are three steps darker than their fill. The primary chip is four steps darker.</p>
     <div class="op-options" id="chips"></div>
@@ -92,6 +98,21 @@
     const col = rows.filter(r => !["Default", "Archived"].includes(r.name)).map(r => r.r), all = rows.map(r => r.r);
     el.querySelector("[data-ratio]").innerHTML = `<span class="op-ratio">Color tags <b>${Math.min(...col).toFixed(2)} to ${Math.max(...col).toFixed(2)}:1</b> · all tags <b>${Math.min(...all).toFixed(2)} to ${Math.max(...all).toFixed(2)}:1</b>${Math.min(...all) < 4.5 ? ' <span class="fail">one fails 4.5:1</span>' : ""}</span>`;
     window.results.push({ code: o.code, rows });
+  }
+
+  const STATUS = a => { const row = `<ul class="tag-container"><li class="tag" data-status="Draft">Draft</li><li class="tag" data-status="Request">Request</li><li class="tag" data-status="Quote">Quote</li><li class="tag" data-status="Purchased">Purchased</li>${a}</ul>`; return row + `<div style="padding: var(--space-100); background: var(--color-gray-025); border-radius: var(--border-radius-400)">${row}</div>`; };
+  const archived = document.getElementById("archived");
+  for (const o of [
+    { code: "A1", cls: "op-stage--col", title: "As it is now", a: `<li class="tag" data-status="Archived">Archived</li>`, note: "Its own style: text-050 and a gray-050 border. No other tag uses these." },
+    { code: "A2", cls: "op-stage--col", title: "As the default tag", a: `<li class="tag">Archived</li>`, note: "Gray fill, text-100, gray-100 border." },
+    { code: "A3", cls: "op-stage--col", title: "As the on-white tag", a: `<li class="tag tag--light">Archived</li>`, note: "White fill, text-100, gray-100 border." },
+  ]) {
+    archived.insertAdjacentHTML("beforeend", card(o, STATUS(o.a)));
+    const el = archived.lastElementChild, t = [...el.querySelectorAll(".tag")].filter(x => x.textContent === "Archived");
+    t.forEach(x => x.style.transition = "none");
+    const cs = getComputedStyle(t[0]), r = ratio(cs.color, cs.backgroundColor), onGray = ratio(cs.backgroundColor, "rgb(244, 244, 246)");
+    el.querySelector("[data-ratio]").innerHTML = line("Text on tag", r, 4.5);
+    window.results.push({ code: o.code, r, bg: cs.backgroundColor });
   }
 
   const BTNS = `<button class="button button--primary button--cta">Place order</button><button class="button button--danger button--cta">Delete project</button>`;
