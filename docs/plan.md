@@ -2,7 +2,7 @@
 
 Where this project is going, what has been decided, and what is left. This file is the single record of the plan. Update it in the same commit as the work it describes: tick the box, add the decision, or move the open question.
 
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 ## 1. Where we want to end up
 
@@ -40,7 +40,7 @@ The Clipboards line, the "Where to go next" list and the page's meta description
 
 ### Component page
 
-Summary and when to use it, then each example as a live preview in an isolated frame with a show-code toggle and copy button. Below that: modifiers, accessibility notes, the tokens it uses, and a provenance line (where it came from and which decision shaped it).
+Summary, then each example as a live preview in an isolated frame with a show-code toggle and copy button. Below that: modifiers, accessibility notes, the tokens it uses, and the origin lines (where it came from, which decision shaped it, and which apps used it). The page has no usage counts and no "when to use" section (decided 2026-12-17).
 
 ### Writing style
 
@@ -73,6 +73,8 @@ A left sidebar grouped as Story, Foundations, Components, Forms, Layouts and Uti
 | 2026-12-16 | Dictionary strictness | Follow every writing rule. Replace a word the dictionary rejects when it gives an alternative. Keep design-system terms as a listed set of technical names. No word-by-word check of every page |
 | 2026-12-16 | Accessibility target | WCAG 2.2 AA for the site's own frame. Components follow the accessibility rules in `conventions.md` |
 | 2026-12-16 | UI framework | None for the site's frame. It is built with native HTML and the system's own tokens. Web Awesome and the WAI-ARIA Authoring Practices are references for behaviour only. Pagefind (search) and Shiki (code highlighting) are proposed for stage 3 |
+| 2026-12-17 | Evidence from the apps | No usage counts on component pages: no total and no "Uses in the apps" column. Counts from templates are easy to get wrong, and the portfolio reader does not read them. Each component page has one "Used in" line that names the apps. No evidence page for each component. The Button audit, which is done, becomes one Story page about how the conventions were measured. This replaces the per-component audit and evidence page of 2026-12-16 |
+| 2026-12-17 | Blocks with no use in the apps | They keep their entry. The input group has styles in Atlas (a stub from 2021) and no markup in any app. It was finished in the merge and it stays |
 | 2026-12-16 | Frame typeface | The system's own: DM Sans for text and DM Mono for code, with the system's spacing tokens and without its color. Compared with a plain system font on the prototype |
 
 ### Facts the copy must respect
@@ -112,6 +114,7 @@ What the prototype established, for review:
 - Page schema, revised after review (2026-12-16): guidance must rest on evidence from the apps, or it reads as contrived. Each component gets two files beside its example file:
   - `<name>.usage.json`, written by `scripts/usage-audit.py`. It counts how the six app repositories used the component: views, elements, modifiers, common labels and accessibility checks. The page shows it under "In the apps" with no hand-written text.
   - `<name>.md`, the guidance. Its sections are `## Conventions in the apps` (each convention beside its evidence), `## Where the apps did not agree` (no rule is set there without a design decision), `## Modifiers`, `## Accessibility` and `## Changes in the merge`, plus a `decisions:` line that links the page to the decisions log.
+  - Superseded in part on 2026-12-17 (section 2, "Evidence from the apps"): the usage file, the counts and the evidence page for each component are not built for other components.
   - Page order, decided by Ryan 2026-12-16: the examples are the subject of the component page, and the evidence distracted from them, first above the examples and then folded at the end. The evidence now has a page of its own (`playground/site/evidence.html?c=<group>/<name>`, "Button in the apps"): use in each app, conventions, where the apps did not agree, changes in the merge. The component page is header, Examples, Modifiers (with one "Uses in the apps" column), Accessibility, Tokens. Its header has one line, "In the apps", that links to the evidence page.
   - `examples/components/button.md` and `button.usage.json` are the sample. The first draft of the Button guidance, written without evidence, had two rules that the apps contradict.
 - The "Tokens" section of a page is generated from the component's partials. The "Came from" line is the `@source` tag.
@@ -131,8 +134,10 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 - [ ] Finish the list of technical names in `writing.md` as new terms come up
 - [ ] Add `scripts/check-prose.mjs`: a lint for the countable rules (sentence and paragraph length, contractions, semicolons, Latin abbreviations, the words to replace)
 - [ ] Bring the existing reference copy in line with those rules: `docs/conventions.md`, and the `@summary` and `data-description` text in all 30 example files
-- [ ] Run `scripts/usage-audit.py` for every component and commit each `<name>.usage.json`. The script's checks are written for buttons, so extend them for each component
-- [ ] Write the guidance file for every component from its audit: conventions with evidence, where the apps did not agree, modifiers, accessibility, changes in the merge
+- [ ] Find which apps used each component and write its "Used in" line. Search for the classes in the partial, not the file name: the first trial searched for `tabs` and `pagination`, and the classes are `tab-container` and `pagination-button`
+- [ ] Write the guidance file for every component from its Sass: `## Modifiers`, `## Accessibility` and the `decisions:` line
+- [ ] Revise `docs/site-design.md` and the "Component pages" section of `docs/conventions.md` to the decision of 2026-12-17: the "Used in" line, no counts, no evidence page for each component. Change the prototype (`playground/site/`) to match
+- [ ] Correct the origin of the input group: an unused stub in Atlas, finished in the merge
 - [ ] Modernize Sass: `sass:map` instead of global `map-get`, and fix the mixed-declaration warnings ahead of Dart Sass 3
 - [ ] Replace the invented `ridgelinemech.com` addresses in examples with `example.com`, in case the domain is real
 
@@ -151,6 +156,7 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 - [ ] Home page: headline, stats strip, three ways in
 - [ ] "The apps it supported": source the screens (existing screen grabs, or run the old apps locally)
 - [ ] Story pages: the audit, the merge, the evolution from Atlas to Configure
+- [ ] Story page from the Button audit (`examples/components/button.md`, `button.usage.json`, `playground/site/evidence.html`): how the conventions were measured in 492 views
 - [ ] Decision pages from `playground/decisions.html`
 
 ### Stage 5: Launch
@@ -178,8 +184,7 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 
 | Question | Needed by | Notes |
 |---|---|---|
-| Should the success CTA match the primary and secondary CTAs? | Stage 2 | The apps used the CTA modifier 5 times, 4 of them on the success intent ("Add To Cart"). Decision 1 gave the primary and secondary CTAs a dark fill and an arrow chip. The success CTA has neither. Its contrast passes (9.42:1) |
-| Which intents does a rule separate: primary and success shared "Save" and "Add" | Stage 2 | From the Button audit. A design decision, not a writing task |
+| Which fill does the success CTA get? | Stage 2 | The apps used the CTA modifier 5 times, 4 of them on the success intent ("Add To Cart"). Ryan wants a mid-tone fill if it passes contrast, and expects that a dark fill has less effect. Options with measured contrast are in `playground/options-success-cta.html` (2026-12-17) |
 | Two home page facts to confirm | Stage 4 | "The week I replaced Bootstrap" is from the proof-of-concept case study. "Kept them looking like one product" is an inference drafted for Ryan |
 | Generator: Eleventy or Astro? | Stage 3 | Eleventy unless interactive pieces are needed |
 | Hosting | Stage 5 | GitHub Pages is the obvious fit for a public repo |
