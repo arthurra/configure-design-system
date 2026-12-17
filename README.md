@@ -23,7 +23,7 @@ examples/<group>/     documentation examples (components, forms, layouts, utilit
 playground/           zero-dependency viewer for the examples
 playground/site/      prototype of the docs site: home page and component page
 scripts/              serve.mjs (playground server), check-tokens.mjs (token lint), build-tokens.mjs (tokens-only CSS), usage-audit.py (how the apps used a component)
-docs/                 merge analysis, provenance, conventions, legacy artifacts
+docs/                 plan, conventions, writing rules, site design rules, merge analysis, provenance, legacy artifacts
 ```
 
 ## Use
@@ -50,7 +50,7 @@ npm run playground   # http://localhost:4310/playground/
 
 Without npm, any Dart Sass ≥ 1.80 works: `sass --no-source-map src/index.scss dist/configure.css`. The playground server only needs Node.
 
-Before adding or porting anything, read [`docs/conventions.md`](docs/conventions.md). It covers naming, tokens, accessibility, the partial template and the examples format.
+Before adding or porting anything, read [`docs/conventions.md`](docs/conventions.md). It covers naming, tokens, accessibility, the partial template and the examples format. [`docs/writing.md`](docs/writing.md) controls the text of the docs site, and [`docs/site-design.md`](docs/site-design.md) controls its look and its pages.
 
 ## Roadmap
 

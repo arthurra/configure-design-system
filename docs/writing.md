@@ -132,6 +132,8 @@ The welcome page and the Story section do not follow sections 2 to 8. They tell 
 
 They still follow the voice of the portfolio, the résumé and the experience profile: warm, factual, confident without swagger. They do not use em dashes.
 
+They use the first person: "I" for Ryan's work and "we" for work with the team. They do not use slogans, a third-person brand voice or the pattern "not X, but Y". Ryan approves this copy before it goes on a page, so show a draft first.
+
 ## 10. What these rules do not control
 
 The specification does not control text format, abbreviations or units. `conventions.md` controls the names, the tokens and the format of the examples.

@@ -103,7 +103,7 @@ Settles the page design before the generator is built around it. Plain HTML in `
 - [x] Home page in neutral chrome: `playground/site/index.html`
 - [x] Component page in neutral chrome: `playground/site/component.html`. One template renders all 30 example files. Button is the only page with guidance
 - [x] Decide the chrome typeface: the system's own
-- [ ] Review and agree the design. Reviewed 2026-12-16: the page layout is liked. The first-person home page copy is approved. The evidence has its own page, by Ryan's decision. Open: his agreement to the component page as the model
+- [x] Review and agree the design. Reviewed 2026-12-16 across several rounds: the page layout, the first-person home page copy, the home page's live example and the separate evidence page are Ryan's decisions. He asked for the guides after the last round
 
 What the prototype established, for review:
 
@@ -119,9 +119,9 @@ What the prototype established, for review:
 - The home page's live example is the master list's list and detail screen with no row selected (`data-no-selection` on the figure removes the example's `aria-current`). Ryan chose it 2026-12-16, after he rejected the selected row, the product search layout, the activity feed, the comparison table, the line items table and the quote card.
 
 To view: `npm run playground`, then open `http://localhost:4310/playground/site/`.
-- [ ] Write down what the prototype settled, as two guides:
-  - Site design rules: the frame's typeface, greys, spacing, layout and example frames, in `docs/site-design.md`
-  - Page schema: the fields a component page needs (when to use, when not to, accessibility notes, the decision link) and how an example file carries them, added to the examples format in `conventions.md`
+- [x] Write down what the prototype settled, as two guides (2026-12-16):
+  - Site design rules: `docs/site-design.md`
+  - Page schema: "Component pages" in `docs/conventions.md` (the files of a component page, the usage file, the guidance file and its rules)
 
 ### Stage 2: Complete the source
 
