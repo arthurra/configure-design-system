@@ -105,7 +105,7 @@ $colors: (
     400: var(--color-orange-400),
     500: var(--color-orange-500),
     700: var(--color-orange-700),
-    900: var(--color-orange-900), // CTA arrow chip. Decision 10, 2026-12.
+    800: var(--color-orange-800), // CTA arrow chip, three steps from the fill as in each intent. Decision 10, 2026-12.
   ),
   secondary: (
     "025": hsl(209, 92%, 95%),
