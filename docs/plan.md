@@ -69,6 +69,7 @@ A left sidebar grouped as Story, Foundations, Components, Forms, Layouts and Uti
 | 2026-12-16 | Customer data | Not a concern. Configure, Inc. is no longer in business and had no real customers, so no anonymizing pass is planned |
 | 2026-12-16 | Writing style | Reference copy follows ASD-STE100 Simplified Technical English (Issue 9) as its guide. The welcome page and the Story section use a more everyday voice to engage the reader |
 | 2026-12-16 | Dictionary strictness | Follow every writing rule. Replace a word the dictionary rejects when it gives an alternative. Keep design-system terms as a listed set of technical names. No word-by-word check of every page |
+| 2026-12-16 | Accessibility target | WCAG 2.2 AA for the site's own frame. Components follow the accessibility rules in `conventions.md` |
 
 ### Facts the copy must respect
 
@@ -102,7 +103,6 @@ Settles the page design before the generator is built around it. Plain HTML in `
 - [ ] Write down what the prototype settled, as two guides:
   - Site design rules: the frame's typeface, greys, spacing, layout and example frames, in `docs/site-design.md`
   - Page schema: the fields a component page needs (when to use, when not to, accessibility notes, the decision link) and how an example file carries them, added to the examples format in `conventions.md`
-- [ ] Set the accessibility target for the site's own frame (proposed: WCAG 2.2 AA)
 
 ### Stage 2: Complete the source
 
