@@ -45,6 +45,10 @@
   border-style: solid;
   border-width: 0.4rem 0.25rem;
   border-radius: 2px;
+  // Same layer as form-group__icon. The reset lifts a focused element to
+  // --z-raised, and a select is a grid item, so without this the focused
+  // field covered its arrows. Fixed 2026-12-18.
+  z-index: var(--z-control);
   pointer-events: none;
   transition: border-color var(--transition-duration)
     var(--transition-timing-function);
