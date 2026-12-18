@@ -116,6 +116,8 @@ Show realistic content: product, quote and order language from the Configure app
 
 If an example uses a file of this repository, write its path from the root of the repository: `assets/images/configure-icon.png`. The site and the playground find the file from that path.
 
+Give an icon the Font Awesome style that the apps used for it. Most icons are `fa-regular`. If the apps did not use the icon, use `fa-regular`. The preview pages load Font Awesome 6 Pro from a kit.
+
 Show components on the surface they're used on. Cards are layout containers that sit on the app's dark textured background, so an example built from cards gets `data-stage="app"` on its `<section>`. On a white surface, inside a card, group content with a tile (`.tile`, `.tile--light`), never a card.
 
 ### Attributes of an example

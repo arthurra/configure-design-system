@@ -35,7 +35,7 @@ docs/                 plan, conventions, writing rules, site design rules, merge
 <link rel="stylesheet" href="dist/integrations/datatables.css">
 ```
 
-**Icons.** Components reference Font Awesome 6 glyphs through `var(--ff-icon)` ("Font Awesome 6 Pro", falling back to "Font Awesome 6 Free"). No icon font is bundled: load FA 6 Free, or a Pro kit you're licensed for, in the app.
+**Icons.** Components reference Font Awesome 6 glyphs through `var(--ff-icon)` ("Font Awesome 6 Pro", falling back to "Font Awesome 6 Free"). No icon font is bundled: load FA 6 Free, or a Pro kit you're licensed for, in the app. Every glyph the styles draw exists in Free. The examples use Pro, mostly the regular style, as the Configure apps did; with Free, an example icon that Free does not have shows as blank.
 
 **Fonts.** DM Sans, Barlow and DM Mono load from Google Fonts in `base/_font.scss`.
 

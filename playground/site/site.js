@@ -38,7 +38,7 @@ function frameDocument(section) {
   const stage = section.stage;
   const body = stage === "app" ? "padding:1.5rem" : stage === "tall" ? "padding:0;height:100vh;background:#fff" : "padding:1.5rem;background:#fff";
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://kit.fontawesome.com/ae56b1ba10.js" crossorigin="anonymous"><\/script>
 <link rel="stylesheet" href="${ROOT}dist/configure.css">
 <style>html{overflow:hidden}body{margin:0;min-height:0;${body}}</style></head>
 <body>${section.html.replaceAll('src="assets/', `src="${ROOT}assets/`)}

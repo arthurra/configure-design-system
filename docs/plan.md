@@ -61,6 +61,7 @@ A left sidebar grouped as Story, Foundations, Components, Forms, Layouts and Uti
 
 | Date | Decision | Outcome |
 |---|---|---|
+| 2026-12-18 | Icons: Font Awesome Pro through a kit | The apps used Font Awesome 6 Pro, mostly the regular style. The preview pages load Ryan's Pro kit (a hosted script, version 6, web font), so no Pro file is in this repository. Each example icon has the style the apps used for that icon: 109 regular, 24 solid, 5 brands. An icon the apps did not use is regular. The CSS still uses only codepoints that Font Awesome Free has, so a Free user gets every icon that the styles draw. Before the site is public: lock the kit to the site's domain and to localhost, and tell the reader that the examples use Pro. Ryan's decision |
 | 2026-12-17 | Tag text and border (decision 11) | All tag text at one darkness, about 6:1 on its tint. The default tag's border matches the color tags. The Archived status takes the default tag. Ryan chose L3 and then A2 of `playground/options-tag-chip.html`, and asked for the border |
 | 2026-12-17 | CTA fills (decision 10) | Each intent has a CTA with a mid-tone fill, a white label and a dark arrow chip. Replaces the dark fills of decision 1. `orange-500` was adjusted to carry a white label. Ryan chose set 7 of `playground/options-success-cta.html`, then a chip three steps from the fill for each intent |
 | 2026-12-15 | Nine visual design decisions | All applied. Log in `provenance.md` §7 and `playground/decisions.html` |
@@ -187,7 +188,6 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 
 | Question | Needed by | Notes |
 |---|---|---|
-| Which Font Awesome does the site load? | Stage 3 | The apps used Pro, mostly the regular style (about 2,040 regular and 180 solid icons in the views). The examples use Free solid (131 of 138 icons), so they look heavier than the apps. Pro files cannot be in this repository. A Font Awesome kit, locked to the site's domain, gives Pro on the site with no files here. Raised 2026-12-18 |
 | Does the success counter pass contrast? | Stage 2 | `counter--success` puts `text-700` on `success-400`, about 2.2:1. The Approvals prototype is the only app that used it. Found 2026-12-17, not changed |
 | Two home page facts to confirm | Stage 4 | "The week I replaced Bootstrap" is from the proof-of-concept case study. "Kept them looking like one product" is an inference drafted for Ryan |
 | Generator: Eleventy or Astro? | Stage 3 | Eleventy unless interactive pieces are needed |
