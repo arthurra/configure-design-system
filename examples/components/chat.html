@@ -4,63 +4,145 @@
   @source Configure.Client · components/_chat.scss
   @summary A conversation between a user and the product assistant. A message can show text and a grid of results.
 -->
-<section data-example="Conversation" data-description="Each chat__message has an avatar and a body. New messages move into view from below.">
-  <div class="chat">
-    <div class="chat__message">
-      <div class="avatar avatar--sm">DM</div>
-      <span class="chat__message-body">
-        <p class="chat__message-title">Me:</p>
-        <div class="chat__message-text">I need a 5 ton rooftop unit with gas heat for a retail store.</div>
-      </span>
-    </div>
-    <div class="chat__message">
-      <div class="avatar avatar--sm"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></div>
-      <span class="chat__message-body">
-        <p class="chat__message-title">ConfigureNow:</p>
-        <div class="chat__message-text">
-          <p>Two series match that request:</p>
-          <ul>
-            <li>The 48FC series has a 14 SEER rating and ships in 3 weeks.</li>
-            <li>The 48GC series has a 17 SEER rating and ships in 6 weeks.</li>
-          </ul>
-        </div>
-      </span>
-    </div>
-  </div>
-</section>
-
-<section data-example="Message with results" data-description="chat__message-media is a grid below the text. Set the number of columns with the --col custom property. The default is 2.">
-  <div class="chat">
-    <div class="chat__message">
-      <div class="avatar avatar--sm"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></div>
-      <span class="chat__message-body">
-        <p class="chat__message-title">ConfigureNow:</p>
-        <div class="chat__message-text">Three suppliers have the 48FC series in stock.</div>
-        <div class="chat__message-media" style="--col: 3">
-          <span class="tile tile--light">Ridgeline Mechanical</span>
-          <span class="tile tile--light">Summit Air Supply</span>
-          <span class="tile tile--light">Northgate HVAC</span>
-        </div>
-      </span>
-    </div>
-  </div>
-</section>
-
-<section data-example="With a sidebar" data-description="chat-container is a grid of two columns around the chat. chat-container--has-sidebar opens the second column, for example for the selected products.">
-  <div class="chat-container chat-container--has-sidebar">
-    <div>
+<section data-example="Conversation" data-stage="app" data-description="The chat is in the body of a card, and the form is in the footer. Each chat__message has an avatar and a body. New messages move into view from below.">
+  <div class="card" style="max-width: 44rem">
+    <header class="card__header flex flex--baseline">
+      <h3 class="card__title">ConfigureNow</h3>
+      <p>Find products in plain language.</p>
+    </header>
+    <section class="card__body">
       <div class="chat">
         <div class="chat__message">
-          <div class="avatar avatar--sm">DM</div>
+          <div class="avatar avatar--sm u-mt-025">
+            <img src="https://placehold.co/96x96/png?text=DM" alt="Dana Morales">
+          </div>
           <span class="chat__message-body">
-            <p class="chat__message-title">Me:</p>
-            <div class="chat__message-text">Add the 48FC to my project.</div>
+            <p class="chat__message-title u-mt-100">Me:</p>
+            <div class="chat__message-text">I need a 5 ton rooftop unit with gas heat for a retail store.</div>
+          </span>
+        </div>
+        <div class="chat__message">
+          <div class="avatar avatar--sm u-mt-025">
+            <img src="https://placehold.co/96x96/e4e9ed/082f56/png?text=CN" alt="ConfigureNow">
+          </div>
+          <span class="chat__message-body">
+            <p class="chat__message-title u-mt-100">ConfigureNow:</p>
+            <div class="chat__message-text">Two series match that request. The 48FC ships in 3 weeks and the 48GC ships in 6 weeks.</div>
           </span>
         </div>
       </div>
+    </section>
+    <footer class="card__footer flex flex--column flex--stretch">
+      <form class="flex flex--nowrap">
+        <div class="form-group flex-grow">
+          <label for="chat-input-1" class="form-group__label u-sr-only">Enter a prompt</label>
+          <input type="text" id="chat-input-1" class="form-group__input" placeholder="Find products by application or system" autocomplete="off">
+        </div>
+        <button type="submit" class="button button--primary">Send</button>
+      </form>
+    </footer>
+  </div>
+</section>
+
+<section data-example="Message with results" data-stage="app" data-description="chat__message-media is a grid below the text of a message. Each result is a link tile. Set the number of columns with the --col custom property. The default is 2.">
+  <div class="card" style="max-width: 44rem">
+    <section class="card__body">
+      <div class="chat">
+        <div class="chat__message">
+          <div class="avatar avatar--sm u-mt-025">
+            <img src="https://placehold.co/96x96/e4e9ed/082f56/png?text=CN" alt="ConfigureNow">
+          </div>
+          <span class="chat__message-body">
+            <p class="chat__message-title u-mt-100">ConfigureNow:</p>
+            <div class="chat__message-text">Two products match that request.</div>
+            <ul class="chat__message-media" style="--col: 2">
+              <li class="tile tile--link">
+                <figure class="flex flex--block-start flex--nowrap flex--gap-050 u-full-width">
+                  <div class="avatar avatar--square u-my-025">
+                    <img src="https://placehold.co/192x192/ffffff/53555c/png?text=48FC" alt="">
+                  </div>
+                  <figcaption class="flex-grow u-mt-025">
+                    <p class="u-color-text-700 u-mb-025">48FC rooftop unit, 5 ton, gas heat</p>
+                    <p class="u-color-text-050"><small>Carrier</small></p>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="tile tile--link">
+                <figure class="flex flex--block-start flex--nowrap flex--gap-050 u-full-width">
+                  <div class="avatar avatar--square u-my-025">
+                    <img src="https://placehold.co/192x192/ffffff/53555c/png?text=48GC" alt="">
+                  </div>
+                  <figcaption class="flex-grow u-mt-025">
+                    <p class="u-color-text-700 u-mb-025">48GC rooftop unit, 5 ton, gas heat</p>
+                    <p class="u-color-text-050"><small>Carrier</small></p>
+                  </figcaption>
+                </figure>
+              </li>
+            </ul>
+          </span>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section data-example="Page with a sidebar" data-stage="tall" data-description="chat-container is a grid of two columns. chat-container--has-sidebar opens the second column, for example for the list of selected products. A page that has a chat-container fills the window. The cards scroll and the page does not.">
+  <div class="chat-container chat-container--has-sidebar" style="padding: var(--space-150); background-color: var(--color-secondary-700)">
+    <div class="card">
+      <header class="card__header">
+        <h3 class="card__title">ConfigureNow</h3>
+      </header>
+      <section class="card__body">
+        <div class="chat">
+          <div class="chat__message">
+            <div class="avatar avatar--sm u-mt-025">
+              <img src="https://placehold.co/96x96/png?text=DM" alt="Dana Morales">
+            </div>
+            <span class="chat__message-body">
+              <p class="chat__message-title u-mt-100">Me:</p>
+              <div class="chat__message-text">Add the 48FC to my project.</div>
+            </span>
+          </div>
+          <div class="chat__message">
+            <div class="avatar avatar--sm u-mt-025">
+              <img src="https://placehold.co/96x96/e4e9ed/082f56/png?text=CN" alt="ConfigureNow">
+            </div>
+            <span class="chat__message-body">
+              <p class="chat__message-title u-mt-100">ConfigureNow:</p>
+              <div class="chat__message-text">The 48FC is in your product list.</div>
+            </span>
+          </div>
+        </div>
+      </section>
+      <footer class="card__footer flex flex--column flex--stretch">
+        <form class="flex flex--nowrap">
+          <div class="form-group flex-grow">
+            <label for="chat-input-2" class="form-group__label u-sr-only">Enter a prompt</label>
+            <input type="text" id="chat-input-2" class="form-group__input" placeholder="Find products by application or system" autocomplete="off">
+          </div>
+          <button type="submit" class="button button--primary">Send</button>
+        </form>
+      </footer>
     </div>
-    <aside class="tile">
-      <span>1 product in Building C</span>
-    </aside>
+    <div class="card">
+      <header class="card__header">
+        <h3 class="card__title">Product list</h3>
+      </header>
+      <section class="card__body">
+        <ul class="grid" style="--col: 1; list-style: none; margin: 0; padding: 0">
+          <li class="tile tile--link">
+            <figure class="flex flex--block-start flex--nowrap flex--gap-050 u-full-width">
+              <div class="avatar avatar--square u-my-025">
+                <img src="https://placehold.co/192x192/ffffff/53555c/png?text=48FC" alt="">
+              </div>
+              <figcaption class="flex-grow u-mt-025">
+                <p class="u-color-text-700 u-mb-025">48FC rooftop unit, 5 ton, gas heat</p>
+                <p class="u-color-text-050"><small>Carrier</small></p>
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
+      </section>
+    </div>
   </div>
 </section>
