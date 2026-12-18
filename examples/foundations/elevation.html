@@ -1,0 +1,103 @@
+<!--
+  @component Elevation
+  @group foundations
+  @source Configure.Client tokens/_elevations.scss. The layer scale is new in the system
+  @partials src/tokens/_elevations.scss, src/tokens/_z-index.scss, src/base/_root.scss
+  @summary Shadows show how far a surface is above the page. Named layers set which surface is in front.
+-->
+<section data-heading="Shadows" data-heading-note="There are four shadows, --elevation-100 to --elevation-700. A larger number is a surface that is farther above the page. Three aliases, --box-shadow-100, --box-shadow-400 and --box-shadow-700, point to the shadows with the same numbers. The components use the aliases and the shadows directly. The glow-shadow mixin puts --elevation-400 and --elevation-100 on buttons, cards, tiles, alerts and inputs, together with inset shadows in the color of the component." data-example="The four shadows" data-description="Each row shows the token, its use, and a white box with the shadow.">
+  <style>
+    /* For this demonstration only. These rules are not in the system. */
+    .elev-demo { display: grid; }
+    .elev-demo__row { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 9rem; gap: var(--space-150); align-items: center; padding: var(--space-150) 0; border-bottom: var(--border); }
+    .elev-demo__row:last-child { border-bottom: 0; }
+    .elev-demo__box { height: var(--space-400); background-color: #fff; border-radius: var(--border-radius-400); }
+    .elev-demo__box--inset { background-color: var(--color-gray-025); }
+  </style>
+  <div class="elev-demo">
+    <div class="elev-demo__row">
+      <code>--elevation-100</code>
+      <span>A thin, dark shadow near the edge. The glow-shadow mixin has it, and the alias --box-shadow-100 gives it to tables, tags, accordions and the focus ring. --text-shadow-400 gives it to the label of a button.</span>
+      <div class="elev-demo__box" style="box-shadow: var(--elevation-100)"></div>
+    </div>
+    <div class="elev-demo__row">
+      <code>--elevation-400</code>
+      <span>A soft shadow of 4px. The glow-shadow mixin has it, and the alias --box-shadow-400 gives it to danger and info tiles.</span>
+      <div class="elev-demo__box" style="box-shadow: var(--elevation-400)"></div>
+    </div>
+    <div class="elev-demo__row">
+      <code>--elevation-500</code>
+      <span>As 400, but darker. Only the alias --text-shadow-700 uses it, and no rule uses that alias.</span>
+      <div class="elev-demo__box" style="box-shadow: var(--elevation-500)"></div>
+    </div>
+    <div class="elev-demo__row">
+      <code>--elevation-700</code>
+      <span>Three wide shadows, for a surface that floats. The alias --box-shadow-700 gives it to the modal, the menu, the navbar and the filter drawer. The popover uses it also.</span>
+      <div class="elev-demo__box" style="box-shadow: var(--elevation-700)"></div>
+    </div>
+  </div>
+</section>
+
+<section data-example="Shadows in components" data-description="The card has the glow-shadow mixin, which contains --elevation-400 and --elevation-100. The popover panel has --elevation-700.">
+  <div class="flex flex--gap-600" style="align-items: flex-end; padding-top: 7rem; padding-inline: 3rem">
+    <div class="card">
+      <div class="card__body"><h5>Q-10482</h5><p>Riverside Clinic · 3 items</p></div>
+    </div>
+    <details class="popover" open>
+      <summary class="button button--sm">
+        <i class="fa-regular fa-truck" aria-hidden="true"></i>
+        Ships in 6–8 weeks
+      </summary>
+      <div class="popover__panel">
+        <span class="popover__title">Lead time</span>
+        <p>Ships 6–8 weeks after the purchase order is approved.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section data-heading="Inset shadows" data-heading-note="An inset shadow is inside the edge, so the surface looks pressed into the page. There are three tokens. The source uses only the first." data-example="The three inset shadows" data-description="Each row shows the token, its use, and a gray box with the shadow.">
+  <style>
+    /* For this demonstration only. These rules are not in the system. */
+    .elev-demo { display: grid; }
+    .elev-demo__row { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 9rem; gap: var(--space-150); align-items: center; padding: var(--space-150) 0; border-bottom: var(--border); }
+    .elev-demo__row:last-child { border-bottom: 0; }
+    .elev-demo__box { height: var(--space-400); background-color: #fff; border-radius: var(--border-radius-400); }
+    .elev-demo__box--inset { background-color: var(--color-gray-025); }
+  </style>
+  <div class="elev-demo">
+    <div class="elev-demo__row">
+      <code>--inset-shadow-100</code>
+      <span>A soft shadow on each inner edge. A button with button--active has it.</span>
+      <div class="elev-demo__box elev-demo__box--inset" style="box-shadow: var(--inset-shadow-100)"></div>
+    </div>
+    <div class="elev-demo__row">
+      <code>--inset-shadow-400</code>
+      <span>Not used.</span>
+      <div class="elev-demo__box elev-demo__box--inset" style="box-shadow: var(--inset-shadow-400)"></div>
+    </div>
+    <div class="elev-demo__row">
+      <code>--inset-shadow-700</code>
+      <span>Not used.</span>
+      <div class="elev-demo__box elev-demo__box--inset" style="box-shadow: var(--inset-shadow-700)"></div>
+    </div>
+  </div>
+</section>
+
+<section data-heading="Layers" data-heading-note="Eight named layers set the z-index of each part that overlaps a different part. The name tells what the layer is for. Do not write a number for a z-index. Use a layer." data-example="The eight layers" data-description="The table shows the layers from back to front, with the value and the use of each.">
+  <div class="table table--condensed">
+    <table>
+      <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td><code>--z-below</code></td><td>-1</td><td>The menu of a menu button while it is closed.</td></tr>
+        <tr><td><code>--z-base</code></td><td>1</td><td>A part that must sit above its neighbors in the same component: tiles, master list items, comparison table cells.</td></tr>
+        <tr><td><code>--z-raised</code></td><td>2</td><td>One step above base. The element that has keyboard focus gets this layer, so its focus ring is not cut.</td></tr>
+        <tr><td><code>--z-control</code></td><td>10</td><td>Parts of a form control and of the navbar: the arrows of a select, the dot of a radio button.</td></tr>
+        <tr><td><code>--z-dropdown</code></td><td>15</td><td>Panels that open from a control: the menu and the popover.</td></tr>
+        <tr><td><code>--z-sticky</code></td><td>100</td><td>Surfaces that stay in view while the page moves: the navbar, the header of a config list.</td></tr>
+        <tr><td><code>--z-overlay</code></td><td>1000</td><td>Surfaces that cover the page: the modal, the filter drawer, the navigation drawer, the full-screen spinner.</td></tr>
+        <tr><td><code>--z-tooltip</code></td><td>1100</td><td>The tooltip. It is above each other layer, so it shows in a modal.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
