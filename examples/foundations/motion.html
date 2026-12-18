@@ -1,0 +1,179 @@
+<!--
+  @component Motion
+  @group foundations
+  @source Configure.Client base/_root.scss and tokens/_timing-functions.scss
+  @partials src/base/_root.scss, src/tokens/_timing-functions.scss, src/base/_reset.scss
+  @summary One duration token and eight easing curves set the speed and the feel of each transition and animation. Longer times are multiples of the one duration.
+-->
+<section data-replay data-heading="Duration" data-heading-note="--transition-duration is 150ms. A transition or an animation that is longer multiplies the token with calc(). There are no other duration tokens. The table shows each multiple that the system uses." data-example="Multiples of the duration" data-description="Each dot moves for the time of its row. The source uses the token 94 times without a multiple.">
+  <style>
+    /* For this demonstration only. These rules are not in the system. */
+    .motion-demo { width: 12rem; background-color: var(--color-gray-025); border-radius: var(--space-100); }
+    td code { white-space: nowrap; }
+    .motion-demo span { display: block; width: var(--space-100); height: var(--space-100); background-color: var(--color-primary-400); border-radius: 50%; animation: motion-demo var(--transition-duration) var(--transition-timing-function) var(--transition-duration) both; }
+    @keyframes motion-demo { from { translate: 0 0; } to { translate: 11rem 0; } }
+  </style>
+  <div class="table table--condensed">
+    <table>
+      <thead><tr><th>Multiple</th><th>Time</th><th>Used by</th><th>Demonstration</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>× 0.5</code></td>
+          <td>75ms</td>
+          <td>Alert</td>
+          <td><div class="motion-demo"><span style="animation-duration: calc(var(--transition-duration) * 0.5)"></span></div></td>
+        </tr>
+        <tr>
+          <td><code>× 1</code></td>
+          <td>150ms</td>
+          <td>The default. Hover, focus and press states of almost all components</td>
+          <td><div class="motion-demo"><span style="animation-duration: calc(var(--transition-duration) * 1)"></span></div></td>
+        </tr>
+        <tr>
+          <td><code>× 2</code></td>
+          <td>300ms</td>
+          <td>Alert, Animations, Chat, Loading spinner, Modal, page content</td>
+          <td><div class="motion-demo"><span style="animation-duration: calc(var(--transition-duration) * 2)"></span></div></td>
+        </tr>
+        <tr>
+          <td><code>× 3</code></td>
+          <td>450ms</td>
+          <td>Filter layout, Modal side panel</td>
+          <td><div class="motion-demo"><span style="animation-duration: calc(var(--transition-duration) * 3)"></span></div></td>
+        </tr>
+        <tr>
+          <td><code>× 4</code></td>
+          <td>600ms</td>
+          <td>Alert, Chat, Loading spinner, Static layout</td>
+          <td><div class="motion-demo"><span style="animation-duration: calc(var(--transition-duration) * 4)"></span></div></td>
+        </tr>
+        <tr>
+          <td><code>× 5</code></td>
+          <td>750ms</td>
+          <td>Loading spinner, page content</td>
+          <td><div class="motion-demo"><span style="animation-duration: calc(var(--transition-duration) * 5)"></span></div></td>
+        </tr>
+        <tr>
+          <td><code>× 10</code></td>
+          <td>1.5s</td>
+          <td>Skeleton. The animation repeats</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><code>× 33</code></td>
+          <td>4.95s</td>
+          <td>Activity feed celebration. The animation repeats</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section data-replay data-heading="Easing curves" data-heading-note="An easing curve sets how the speed changes during a transition. --transition-timing-function is the default curve, and its value is --ease-cubic. The source uses the default 55 times. Each curve starts slowly, moves fast in the middle and stops slowly." data-example="The eight curves" data-description="Each dot moves for 1.2 seconds, so that you can see the difference between the curves. The source uses four of the curves. The other four are available. Atlas used --ease-bounce one time.">
+  <style>
+    /* For this demonstration only. These rules are not in the system. */
+    .motion-demo { width: 12rem; background-color: var(--color-gray-025); border-radius: var(--space-100); }
+    td code { white-space: nowrap; }
+    .motion-demo span { display: block; width: var(--space-100); height: var(--space-100); background-color: var(--color-primary-400); border-radius: 50%; animation: motion-demo calc(var(--transition-duration) * 8) var(--transition-timing-function) var(--transition-duration) both; }
+    @keyframes motion-demo { from { translate: 0 0; } to { translate: 11rem 0; } }
+  </style>
+  <div class="table table--condensed">
+    <table>
+      <thead><tr><th>Token</th><th>Value</th><th>Used by</th><th>Demonstration</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>--ease-sine</code></td>
+          <td><code>cubic-bezier(0.37, 0, 0.63, 1)</code></td>
+          <td>Not used</td>
+          <td><div class="motion-demo"><span style="animation-timing-function: var(--ease-sine)"></span></div></td>
+        </tr>
+        <tr>
+          <td><code>--ease-quad</code></td>
+          <td><code>cubic-bezier(0.45, 0, 0.55, 1)</code></td>
+          <td>Not used</td>
+          <td><div class="motion-demo"><span style="animation-timing-function: var(--ease-quad)"></span></div></td>
+        </tr>
+        <tr>
+          <td><code>--ease-cubic</code></td>
+          <td><code>cubic-bezier(0.65, 0, 0.35, 1)</code></td>
+          <td>The default. Also Animations, Popover, Tooltip</td>
+          <td><div class="motion-demo"><span style="animation-timing-function: var(--ease-cubic)"></span></div></td>
+        </tr>
+        <tr>
+          <td><code>--ease-quart</code></td>
+          <td><code>cubic-bezier(0.76, 0, 0.24, 1)</code></td>
+          <td>Filter layout, Modal side panel</td>
+          <td><div class="motion-demo"><span style="animation-timing-function: var(--ease-quart)"></span></div></td>
+        </tr>
+        <tr>
+          <td><code>--ease-quint</code></td>
+          <td><code>cubic-bezier(0.83, 0, 0.17, 1)</code></td>
+          <td>Not used</td>
+          <td><div class="motion-demo"><span style="animation-timing-function: var(--ease-quint)"></span></div></td>
+        </tr>
+        <tr>
+          <td><code>--ease-expo</code></td>
+          <td><code>cubic-bezier(0.87, 0, 0.13, 1)</code></td>
+          <td>Alert, Chat, Loading spinner, Static layout, page content</td>
+          <td><div class="motion-demo"><span style="animation-timing-function: var(--ease-expo)"></span></div></td>
+        </tr>
+        <tr>
+          <td><code>--ease-circ</code></td>
+          <td><code>cubic-bezier(0.85, 0, 0.15, 1)</code></td>
+          <td>Loading spinner, Navbar, page content</td>
+          <td><div class="motion-demo"><span style="animation-timing-function: var(--ease-circ)"></span></div></td>
+        </tr>
+        <tr>
+          <td><code>--ease-bounce</code></td>
+          <td><code>cubic-bezier(0.68, -0.6, 0.32, 1.6)</code></td>
+          <td>Not used</td>
+          <td><div class="motion-demo"><span style="animation-timing-function: var(--ease-bounce)"></span></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section data-heading="Transitions" data-heading-note="A transition changes a component from one state to a different state, for example on hover or on a click. Almost all transitions use the default duration and the default curve." data-page="components/button|Button" data-example="Button" data-description="Hold the pointer on a button and it moves up by the width of its border. Press the button and it moves down. The color, the border and the shadow change in the same 150ms.">
+  <div class="flex">
+    <button class="button">Cancel</button>
+    <button class="button button--primary">Save quote</button>
+  </div>
+</section>
+
+<section data-page="forms/toggle|Toggle" data-example="Toggle" data-description="Click the toggle. The thumb moves to the other side and the fill changes color in 150ms.">
+  <div class="flex flex--gap-050">
+    <label class="toggle">
+      <input type="checkbox" id="mo-freight" name="customer-pays-freight" class="toggle__input" checked>
+      <span class="toggle__thumb"></span>
+    </label>
+    <label for="mo-freight" class="u-text-body">Customer pays freight</label>
+  </div>
+</section>
+
+<section data-heading="Animations" data-heading-note="An animation runs when an element comes into view or while content loads. The Animations page shows each animation of the system." data-replay data-page="utilities/animation|Animations" data-example="Fade in, slide up" data-description="u-fade-in-slide-up uses two times the duration and --ease-cubic. Each tile starts one duration after the tile before it.">
+  <div class="grid grid--responsive">
+    <article class="tile u-fade-in-slide-up">
+      <div>
+        <h5>PO-20931</h5>
+        <p>Riverside Clinic · 12 items</p>
+        <span class="tag tag--success">Purchased</span>
+      </div>
+    </article>
+    <article class="tile u-fade-in-slide-up" style="animation-delay: var(--transition-duration);">
+      <div>
+        <h5>Q-10482</h5>
+        <p>Riverside Clinic · 3 items</p>
+        <span class="tag tag--warning">Quote</span>
+      </div>
+    </article>
+    <article class="tile u-fade-in-slide-up" style="animation-delay: calc(var(--transition-duration) * 2);">
+      <div>
+        <h5>Q-10477</h5>
+        <p>Lakeside Middle School · 8 items</p>
+        <span class="tag tag--info">Request</span>
+      </div>
+    </article>
+  </div>
+</section>

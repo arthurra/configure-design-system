@@ -216,6 +216,14 @@ function sidebar(files, current) {
   const planned = (items) => items.map((i) => `<li><span>${i} <small class="planned">· planned</small></span></li>`).join("");
   const groups = {};
   for (const f of files) (groups[f.split("/")[0]] ??= []).push(f);
+  // A foundation page that has a file gets a link. The others stay "planned".
+  const foundationFiles = groups.foundations ?? []; delete groups.foundations;
+  const foundations = ["Color", "Typography", "Spacing", "Elevation", "Motion"].map((t) => {
+    const f = `foundations/${t.toLowerCase()}.html`;
+    return foundationFiles.includes(f)
+      ? `<li data-name="${t.toLowerCase()}"><a href="component.html?c=${f.replace(".html", "")}"${f === current ? ' aria-current="page"' : ""}>${t}</a></li>`
+      : planned([t]);
+  }).join("");
   const live = Object.entries(groups).map(([g, list]) => `<h2>${g[0].toUpperCase() + g.slice(1)}</h2><ul>${list.map((f) =>
     `<li data-name="${esc(titleOf(f).toLowerCase())}"><a href="component.html?c=${f.replace(".html", "")}"${f === current ? ' aria-current="page"' : ""}>${esc(titleOf(f))}</a></li>`).join("")}</ul>`).join("");
   return `<summary>Menu ${CHEVRON}</summary><div class="side__inner">
@@ -223,7 +231,7 @@ function sidebar(files, current) {
     <p class="side__empty" id="filter-empty" hidden>No page has that name.</p>
     <nav aria-label="Pages">
       <h2>Story</h2><ul>${planned(["Overview", "The audit", "The merge"])}<li><a href="../decisions.html">Decisions</a></li></ul>
-      <h2>Foundations</h2><ul>${planned(["Color", "Typography", "Spacing", "Elevation", "Motion"])}</ul>
+      <h2>Foundations</h2><ul>${foundations}</ul>
       ${live}
       <h2>Guidelines</h2><ul>${planned(["Conventions", "Writing rules"])}</ul>
     </nav></div>`;
@@ -267,7 +275,12 @@ async function component() {
   const usage = guides.includes(usageFile) ? await json(`examples/${usageFile}`) : null;
   const { meta, sections } = parseExample(html);
   const guide = parseGuide(md);
-  const tokens = await tokensFor(name, sources);
+  // A foundation page names its partials (@partials) and has no "Tokens" part:
+  // the page is about the tokens.
+  const foundation = file.startsWith("foundations/");
+  const tokens = foundation
+    ? { partials: (meta.partials ?? "").split(",").map((x) => x.trim()).filter(Boolean), groups: [], total: 0 }
+    : await tokensFor(name, sources);
   const title = meta.component ?? titleOf(file);
   document.title = `${title} · Configure Design System`;
 
@@ -285,8 +298,8 @@ async function component() {
       <dt>Source</dt><dd>${sourceLine(tokens.partials, file)}</dd>
       ${usage && usedIn(usage).length ? `<dt>Used in</dt><dd>${usedIn(usage).map(esc).join(", ")}</dd>` : ""}
     </dl>
-    <h2 id="examples">Examples</h2><div id="examples-list"></div>
-    ${guidePart("Modifiers")}${guidePart("Accessibility")}
+    ${sections[0]?.heading ? "" : `<h2 id="examples">Examples</h2>`}<div id="examples-list"></div>
+    ${guidePart("Modifiers")}${guidePart("Exceptions")}${guidePart("Accessibility")}
     ${tokens.total ? `<h2 id="tokens">Tokens</h2><p class="prose">The partials of this component use ${tokens.total} tokens.</p>
       <dl class="tokens">${tokens.groups.map(([label, list]) => `<dt>${label}</dt><dd>${list.map((t) => `<code>${t}</code>`).join("")}</dd>`).join("")}</dl>` : ""}`;
 

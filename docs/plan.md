@@ -132,7 +132,8 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 ### Stage 2: Complete the source
 
 - [x] Example pages for the 18 components without one (2026-12-17). Seven partials had an `EXAMPLE` comment. The markup of the others comes from the views of Configure.Client. All 48 example files have a page in the prototype
-- [ ] Token and typography pages
+- [ ] Token and typography pages: Color, Typography, Spacing and Elevation. Use the Motion page as the model
+- [x] Motion page (2026-12-18): `examples/foundations/motion.html` and `motion.md`. It shows the multiples of `--transition-duration` that the source uses, the eight easing curves with the partials that use each one, two transitions, a link to the Animations page, the two times that do not use the token, and the reduced motion rule. The source uses four of the eight curves. In the prototype, a file in `examples/foundations/` gets a link in the Foundations list, names its partials with `@partials`, and has no "Tokens" part. The guidance file of a page can have an `## Exceptions` part
 - [x] Read ASD-STE100 Issue 9 and write the working rules for this project: [`writing.md`](writing.md)
 - [ ] Finish the list of technical names in `writing.md` as new terms come up
 - [x] Tooltips that a container or a frame cut off (2026-12-18). Tooltip placement now comes from custom properties, so `tooltip--end`, `tooltip--start` (new) and `tooltip--bottom` (new) work on each element that has a tooltip. Before this, `tooltip--end` had no effect on an icon button. An open accordion no longer hides its overflow. The site gives a frame room above a tooltip in its first row. All 56 tooltips in the examples were measured
