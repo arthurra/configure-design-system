@@ -27,7 +27,7 @@ The source files are the documentation. The site renders them and nothing is wri
 | Component, form, layout and utility pages | `examples/<group>/<name>.html` (`@component`, `@summary`, `data-example` metadata) and `examples/<group>/<name>.md` (Modifiers, Accessibility) |
 | Foundation pages (color, typography, spacing, elevation, motion) | `examples/foundations/*.html`, and in stage 3 `src/tokens/*.scss` |
 | Overview | Written for the site, in the everyday voice |
-| Guidelines ("how it is built") | `docs/conventions.md`, without its tables of old Atlas names, and `docs/writing.md` |
+| "How it is built" | `examples/overview/how-it-is-built.md` |
 
 Not on the site: `docs/provenance.md`, `docs/merge-analysis.md`, `docs/button-audit.md`, `playground/decisions.html`, `examples/used-in.json` and the `@source` line of each example. They are internal records.
 
@@ -64,7 +64,7 @@ The specification is at <https://www.asd-ste100.org/assets/files/ASD-STE100_ISSU
 
 ### Navigation
 
-A left sidebar grouped as Overview, Foundations, Components, Forms, Layouts, Utilities and Guidelines, plus search. The top navigation has no link to a decisions page.
+A left sidebar grouped as Overview, Foundations, Components, Forms, Layouts and Utilities, plus search. The Overview group has two pages: Overview and "How it is built". There is no Guidelines group (2026-12-18). The top navigation has no link to a decisions page.
 
 ## 2. Decisions
 
@@ -73,6 +73,7 @@ A left sidebar grouped as Overview, Foundations, Components, Forms, Layouts, Uti
 | 2026-12-18 | Aim of the site | The canonical record of the design system, on display. Reference and showcase first, portfolio evidence second. Never a post-mortem or a salvage job. See section 1. This replaces "Audience" and "Relation to the portfolio" of 2026-12-16 where they differ |
 | 2026-12-18 | History is off the site | No "Came from", "Used in" or "Shaped by" lines, no decision numbers, no counts of uses, no "Not used" marks, no "Exceptions" parts, no link to a decisions page. The records stay in `docs/` for our own reference. This replaces the "Used in" part of "Evidence from the apps" (2026-12-17) |
 | 2026-12-18 | Story section | Replaced by a short Overview: what the system is, how it is organized, and the apps it ran. The audit, the merge and the decisions are told in the portfolio case study, not on the site |
+| 2026-12-18 | Guidelines | No Guidelines group on the site. The writing rules are a standard for our own copy, not a part of the design system: `writing.md` and the prose lint stay as working tools. The conventions were planned as a "Contributing" page. The half that describes the system (structure, names, tokens, accessibility, build) is now one page, "How it is built", in the Overview group: it is the evidence for scalability and maintainability. The other half (the format of the example files, the page schema, the records, the old Atlas names) stays in `conventions.md`, off the site. The title of the page is a placeholder until Ryan confirms it |
 | 2026-12-18 | Source of a page | A chip beside the title. One path, or a folder with a count, or "N source files" that opens a list |
 | 2026-12-18 | Icons: Font Awesome Pro through a kit | The apps used Font Awesome 6 Pro, mostly the regular style. The preview pages load Ryan's Pro kit (a hosted script, version 6, web font), so no Pro file is in this repository. Each example icon has the style the apps used for that icon: 109 regular, 24 solid, 5 brands. An icon the apps did not use is regular. The CSS still uses only codepoints that Font Awesome Free has, so a Free user gets every icon that the styles draw. Before the site is public: lock the kit to the site's domain and to localhost, and tell the reader that the examples use Pro. Ryan's decision |
 | 2026-12-17 | Tag text and border (decision 11) | All tag text at one darkness, about 6:1 on its tint. The default tag's border matches the color tags. The Archived status takes the default tag. Ryan chose L3 and then A2 of `playground/options-tag-chip.html`, and asked for the border |
@@ -170,6 +171,7 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 - [x] Image fallback wherever a component shows an image (2026-12-18). Gallery thumbnails and select tile images now use the `img-fallback` mixin. Avatar, product tile and media carousel had it. Fallback examples are on the Avatar, Product tile, Media carousel and Chat pages. The navbar logo has none
 - [x] Add `scripts/check-prose.mjs`: a lint for the countable rules (sentence and paragraph length, contractions, semicolons, Latin abbreviations, the words to replace). Run it with `npm run check:prose` (2026-12-17). The 18 new example files pass. The older reference copy has 40 findings in 18 files
 - [ ] Bring the existing reference copy in line with those rules: `docs/conventions.md`, and the `@summary` and `data-description` text in all 30 example files
+- [x] "How it is built" page (2026-12-18): `examples/overview/how-it-is-built.md`, a text page with a title and a summary in its front matter. Parts: Structure, Names, Tokens, Accessibility, Build and checks. The prototype has a small renderer for it (`textPage` in `site.js`). The Guidelines group is removed from the sidebar
 - [x] The source of a page is a chip beside its title (2026-12-18, Ryan's decision). The one-row "Source" table below the summary looked like an afterthought. A page with one partial shows its path. A component with a folder of partials shows the folder and the number of files. A page with several partials shows "N source files", and the chip opens the list (click outside or Escape closes it). The chip is centered on the title, has one height (23px) on each page, and goes below the title on a small screen. In stage 5 the chip can become a link to the file on GitHub
 - [x] The site has no link to the Decisions page (2026-12-18, Ryan's decision). The decisions record is for our own reference while the system is built, and the reader does not see it. Removed: the link in the top navigation of each page, the link in the Story list of the sidebar, and on the home page the link "See the design decisions" and the card "The decisions". `playground/decisions.html` and `provenance.md` stay as internal records. Do not publish `decisions.html` with the docs site (stage 5)
 - [x] No "Shaped by" line and no decision numbers on a reference page (2026-12-18, Ryan's decision). The site is the canonical record of the design system, not of this project. The `decisions:` line is removed from `button.md`, `color.md` and `typography.md` (it named decisions 1, 2, 3, 10 for Button; 1, 2, 3, 10, 11 for Color; 4, 5 for Typography). `provenance.md` and `playground/decisions.html` keep the decisions
@@ -196,7 +198,7 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 - [ ] Page templates from the agreed prototype
 - [ ] Component pages generated from `examples/`
 - [ ] Token pages generated from `src/tokens/`
-- [ ] Guideline pages (the sidebar group "Guidelines") from `docs/conventions.md` and `docs/writing.md`: naming, token layers, the partial template, accessibility rules, and the build checks (`check-tokens`, `check-prose`). These pages are the evidence for scalability and maintainability. Leave out the tables that map old Atlas names to new ones
+- [ ] Render the text pages of the Overview group (`examples/overview/*.md`) in the generator. The prototype does this for "How it is built"
 - [ ] Search index built at generation time
 - Removed 2026-12-18: "Provenance line per component, from `@source` plus a new tag linking to a design decision"
 

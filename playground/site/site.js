@@ -216,10 +216,9 @@ function sidebar(files, current) {
     <label for="filter">Filter the pages</label><input id="filter" type="search" autocomplete="off">
     <p class="side__empty" id="filter-empty" hidden>No page has that name.</p>
     <nav aria-label="Pages">
-      <h2>Overview</h2><ul>${planned(["Overview"])}</ul>
+      <h2>Overview</h2><ul>${planned(["Overview"])}<li data-name="how it is built"><a href="component.html?c=overview/how-it-is-built"${current === "overview/how-it-is-built" ? ' aria-current="page"' : ""}>How it is built</a></li></ul>
       <h2>Foundations</h2><ul>${foundations}</ul>
       ${live}
-      <h2>Guidelines</h2><ul>${planned(["Conventions", "Writing rules"])}</ul>
     </nav></div>`;
 }
 
@@ -244,8 +243,26 @@ function wireSidebar(side) {
   });
 }
 
+// A page of text in the Overview group: examples/overview/<name>.md, with a title and a summary in its front matter.
+async function textPage(id, files) {
+  const side = document.getElementById("side");
+  side.innerHTML = sidebar(files, id);
+  wireSidebar(side);
+  const guide = parseGuide(await text(`examples/${id}.md`));
+  document.title = `${guide.data.title} · Configure Design System`;
+  const body = document.getElementById("body");
+  body.innerHTML = `
+    <header class="page__head"><h1>${esc(guide.data.title)}</h1></header>
+    <p class="page__summary">${esc(guide.data.summary ?? "")}</p>
+    ${guide.sections.map((s) => `<h2 id="${slug(s.title)}">${esc(s.title)}</h2><div class="prose">${s.html}</div>`).join("")}`;
+  document.getElementById("toc").innerHTML = `<h2>On this page</h2>${guide.sections.map((s) => `<a href="#${slug(s.title)}">${esc(s.title)}</a>`).join("")}`;
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+}
+
 async function component() {
   const files = await json("examples/index.json");
+  const id = new URLSearchParams(location.search).get("c") ?? "";
+  if (id === "overview/how-it-is-built") return textPage(id, files);
   const wanted = `${new URLSearchParams(location.search).get("c") ?? "components/button"}.html`;
   const file = files.includes(wanted) ? wanted : "components/button.html";
   const name = file.split("/")[1].replace(".html", "");

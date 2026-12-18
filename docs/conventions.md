@@ -1,6 +1,6 @@
 # Conventions
 
-How the Configure Design System is written. Every new or ported partial follows these rules. This file will become the "Contributing" page of the documentation app.
+How the Configure Design System is written. Every new or ported partial follows these rules. This file is our working reference and is not on the site. The parts that describe the system itself (structure, names, tokens, accessibility, build) are on the site as the page "How it is built" (`examples/overview/how-it-is-built.md`). When a rule in one of those parts changes, change that page also.
 
 ## Layout
 
