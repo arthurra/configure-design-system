@@ -79,7 +79,7 @@ function roomForTooltips(win, body) {
 // example the trigger is at the top left of the frame, and the frame cuts the
 // panel. Give the frame room above and at the start for each panel.
 function roomForPopovers(win, body) {
-  const EDGE = 12; // room for the shadow of the panel
+  const EDGE = 16; // --space-100: room for the shadow of the panel
   let top = 0, left = 0, right = 0;
   for (const panel of body.querySelectorAll(".popover__panel")) {
     // The panel of a closed <details> has no box. Open it to measure it.

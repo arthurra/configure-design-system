@@ -39,7 +39,7 @@
     border-radius: var(--border-radius-400);
     transform: translate(
       var(--tooltip-x, -50%),
-      var(--tooltip-y-rest, calc(-100% + 0.5rem))
+      var(--tooltip-y-rest, calc(-100% + var(--space-050)))
     );
     opacity: 0;
     z-index: var(--z-tooltip);
@@ -65,7 +65,7 @@
       --tooltip-arrow-color,
       var(--color-gray-700) transparent transparent transparent
     );
-    transform: translate(-50%, var(--tooltip-y-rest, calc(-100% + 0.5rem)));
+    transform: translate(-50%, var(--tooltip-y-rest, calc(-100% + var(--space-050))));
     opacity: 0;
     z-index: var(--z-tooltip);
     pointer-events: none;
@@ -150,12 +150,12 @@
   &:focus-visible::before {
     transform: translate(
       var(--tooltip-x, -50%),
-      var(--tooltip-y-rest, calc(-100% + 0.5rem))
+      var(--tooltip-y-rest, calc(-100% + var(--space-050)))
     );
   }
   &:hover::after,
   &:focus-visible::after {
-    transform: translate(-50%, var(--tooltip-y-rest, calc(-100% + 0.5rem)));
+    transform: translate(-50%, var(--tooltip-y-rest, calc(-100% + var(--space-050))));
   }
   &:focus::before,
   &:focus-within::before {
@@ -167,7 +167,7 @@
   0% {
     transform: translate(
       var(--tooltip-x, -50%),
-      var(--tooltip-y-rest, calc(-100% + 0.5rem))
+      var(--tooltip-y-rest, calc(-100% + var(--space-050)))
     );
     opacity: 0;
   }
@@ -182,7 +182,7 @@
   100% {
     transform: translate(
       var(--tooltip-x, -50%),
-      var(--tooltip-y-rest, calc(-100% + 0.5rem))
+      var(--tooltip-y-rest, calc(-100% + var(--space-050)))
     );
     opacity: 0;
   }

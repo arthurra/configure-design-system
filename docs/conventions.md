@@ -216,3 +216,7 @@ To check a single partial, compile it alone:
 ```bash
 sass --no-source-map --load-path=src src/components/_popover.scss > /dev/null
 ```
+
+## Card titles
+
+The title of a card is an `h3` with the class `card__title`. The title of a page, in the first card of the page, is an `h1` with the same class. The class sets the box of the title and not its type, so the heading element sets the size. Configure.Client and SellerPortal.Python use these two levels (51 `h1`, 64 `h3`).
