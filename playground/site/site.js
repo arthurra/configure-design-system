@@ -58,6 +58,23 @@ document.addEventListener("submit", function (e) { e.preventDefault(); });
 <\/script></body></html>`;
 }
 
+// A tooltip opens above its element. An element in the first row of an example
+// is close to the top edge of the frame, and the frame cuts the tooltip. A real
+// page has room there. Give the frame the same room.
+function roomForTooltips(win, body) {
+  let need = 0;
+  for (const el of body.querySelectorAll("[aria-label]")) {
+    const tip = win.getComputedStyle(el, "::before");
+    if (tip.position !== "absolute" || tip.pointerEvents !== "none" || !tip.content.startsWith('"')) continue;
+    const top = parseFloat(tip.top);
+    if (top > el.clientHeight / 2) continue; // opens below
+    const pad = tip.boxSizing === "border-box" ? 0 : parseFloat(tip.paddingTop) + parseFloat(tip.paddingBottom);
+    const tipTop = el.getBoundingClientRect().top + el.clientTop + top - parseFloat(tip.height) - pad;
+    need = Math.max(need, 4 - tipTop);
+  }
+  if (need > 0) body.style.paddingTop = `${parseFloat(win.getComputedStyle(body).paddingTop) + Math.ceil(need)}px`;
+}
+
 function mountFrame(section, label) {
   const figure = document.createElement("div");
   figure.className = "frame";
@@ -71,6 +88,7 @@ function mountFrame(section, label) {
       const body = iframe.contentDocument.body;
       const fit = () => { iframe.style.height = `${Math.ceil(body.getBoundingClientRect().height)}px`; };
       new ResizeObserver(fit).observe(body);
+      roomForTooltips(iframe.contentWindow, body);
       fit();
     });
   }

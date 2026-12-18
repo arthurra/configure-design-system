@@ -1,5 +1,20 @@
 @use "../base/typography" as *;
 
+// The placement of the bubble comes from custom properties, so that a
+// placement modifier works on each element that has a tooltip: a .tooltip,
+// an icon button, a disabled button. A modifier sets the properties on the
+// element. It does not compete with the rule that draws the bubble.
+//
+//   --tooltip-top         the top of the bubble, from the top of the element
+//   --tooltip-left/-right the inline position of the bubble
+//   --tooltip-x           the inline shift of the bubble
+//   --tooltip-y-rest      the block shift before the bubble shows
+//   --tooltip-y           the block shift when the bubble shows
+//   --tooltip-arrow-top   the top of the arrow
+//   --tooltip-arrow-color the border-color of the arrow
+// The properties inherit, because the bubble is a pseudo-element and reads
+// them from its element. So a modifier on an element also moves the tooltips
+// of the elements inside it.
 @mixin tooltip {
   position: relative;
 
@@ -8,8 +23,9 @@
     content: attr(aria-label);
     display: block;
     position: absolute;
-    top: calc(var(--space-025) * -1);
-    left: 50%;
+    top: var(--tooltip-top, calc(var(--space-025) * -1));
+    left: var(--tooltip-left, 50%);
+    right: var(--tooltip-right, auto);
     width: max-content;
     max-width: 40ch;
     font-size: var(--fs-100);
@@ -21,7 +37,10 @@
     padding: var(--space-050);
     background-color: var(--color-gray-700);
     border-radius: var(--border-radius-400);
-    transform: translate(-50%, calc(-100% + 0.5rem));
+    transform: translate(
+      var(--tooltip-x, -50%),
+      var(--tooltip-y-rest, calc(-100% + 0.5rem))
+    );
     opacity: 0;
     z-index: var(--z-tooltip);
     pointer-events: none;
@@ -35,15 +54,18 @@
 
   &::after {
     position: absolute;
-    top: var(--space-025);
+    top: var(--tooltip-arrow-top, var(--space-025));
     left: 50%;
     content: "";
     width: 0;
     height: 0;
     border-width: var(--space-025);
     border-style: solid;
-    border-color: var(--color-gray-700) transparent transparent transparent;
-    transform: translate(-50%, calc(-100% + 0.5rem));
+    border-color: var(
+      --tooltip-arrow-color,
+      var(--color-gray-700) transparent transparent transparent
+    );
+    transform: translate(-50%, var(--tooltip-y-rest, calc(-100% + 0.5rem)));
     opacity: 0;
     z-index: var(--z-tooltip);
     pointer-events: none;
@@ -52,51 +74,46 @@
   }
 
   &:hover::before,
-  &:focus-visible::before,
-  &:hover::after,
-  &:focus-visible::after {
-    opacity: 1;
-    transform: translate(-50%, -100%);
-    transition: all var(--transition-duration) var(--ease-cubic);
-  }
-}
-
-@mixin tooltip-bottom {
-  &::before {
-    top: calc(100% + var(--space-025));
-    transform: translate(-50%, var(--space-025));
-  }
-
-  &::after {
-    top: calc(100% - var(--space-025));
-    border-color: transparent transparent var(--color-gray-700) transparent;
-    transform: translate(-50%, var(--space-025));
-  }
-
-  &:hover::before,
-  &:focus-visible::before,
-  &:hover::after,
-  &:focus-visible::after {
-    opacity: 1;
-    transform: translate(-50%, 0);
-    transition: all var(--transition-duration) var(--ease-cubic);
-  }
-}
-
-// End-aligned: the bubble lines up with the trigger's end edge and opens
-// toward the start, so triggers at the right of a row don't push it off screen.
-// The arrow stays centred on the trigger. Include after `tooltip`.
-@mixin tooltip-end {
-  &::before {
-    left: auto;
-    right: 0;
-    transform: translate(0, calc(-100% + 0.5rem));
-  }
-
-  &:hover::before,
   &:focus-visible::before {
-    transform: translate(0, -100%);
+    opacity: 1;
+    transform: translate(var(--tooltip-x, -50%), var(--tooltip-y, -100%));
+    transition: all var(--transition-duration) var(--ease-cubic);
   }
+
+  &:hover::after,
+  &:focus-visible::after {
+    opacity: 1;
+    transform: translate(-50%, var(--tooltip-y, -100%));
+    transition: all var(--transition-duration) var(--ease-cubic);
+  }
+}
+
+// Below: the bubble opens below the element. Use it for an element at the top
+// edge of a container that hides its overflow.
+@mixin tooltip-bottom {
+  --tooltip-top: calc(100% + var(--space-025));
+  --tooltip-y-rest: var(--space-025);
+  --tooltip-y: 0px;
+  --tooltip-arrow-top: calc(100% - var(--space-025));
+  --tooltip-arrow-color: transparent transparent var(--color-gray-700)
+    transparent;
+}
+
+// End-aligned: the bubble lines up with the end edge of the element and opens
+// toward the start. Use it for an element at the right edge of a row. The
+// arrow stays in the center of the element.
+@mixin tooltip-end {
+  --tooltip-left: auto;
+  --tooltip-right: 0;
+  --tooltip-x: 0px;
+}
+
+// Start-aligned: the bubble lines up with the start edge of the element and
+// opens toward the end. Use it for an element at the left edge of a row.
+@mixin tooltip-start {
+  --tooltip-left: 0;
+  --tooltip-right: auto;
+  --tooltip-x: 0px;
 }
 
 .tooltip {
@@ -105,6 +122,14 @@
 
 .tooltip--end {
   @include tooltip-end;
+}
+
+.tooltip--start {
+  @include tooltip-start;
+}
+
+.tooltip--bottom {
+  @include tooltip-bottom;
 }
 
 .tooltip--success::before {
@@ -118,9 +143,19 @@
   &:hover::after,
   &:focus-visible::after {
     opacity: 0;
-    transform: translate(-50%, calc(-100% + 0.5rem));
     transition: all calc(var(--transition-duration) / 2)
       var(--transition-timing-function);
+  }
+  &:hover::before,
+  &:focus-visible::before {
+    transform: translate(
+      var(--tooltip-x, -50%),
+      var(--tooltip-y-rest, calc(-100% + 0.5rem))
+    );
+  }
+  &:hover::after,
+  &:focus-visible::after {
+    transform: translate(-50%, var(--tooltip-y-rest, calc(-100% + 0.5rem)));
   }
   &:focus::before,
   &:focus-within::before {
@@ -130,19 +165,25 @@
 
 @keyframes tooltip-alert {
   0% {
-    transform: translate(-50%, calc(-100% + 0.5rem));
+    transform: translate(
+      var(--tooltip-x, -50%),
+      var(--tooltip-y-rest, calc(-100% + 0.5rem))
+    );
     opacity: 0;
   }
   20% {
     opacity: 1;
-    transform: translate(-50%, -100%);
+    transform: translate(var(--tooltip-x, -50%), var(--tooltip-y, -100%));
   }
   90% {
     opacity: 1;
-    transform: translate(-50%, -100%);
+    transform: translate(var(--tooltip-x, -50%), var(--tooltip-y, -100%));
   }
   100% {
-    transform: translate(-50%, calc(-100% + 0.5rem));
+    transform: translate(
+      var(--tooltip-x, -50%),
+      var(--tooltip-y-rest, calc(-100% + 0.5rem))
+    );
     opacity: 0;
   }
 }

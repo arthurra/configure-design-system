@@ -135,6 +135,7 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 - [ ] Token and typography pages
 - [x] Read ASD-STE100 Issue 9 and write the working rules for this project: [`writing.md`](writing.md)
 - [ ] Finish the list of technical names in `writing.md` as new terms come up
+- [x] Tooltips that a container or a frame cut off (2026-12-18). Tooltip placement now comes from custom properties, so `tooltip--end`, `tooltip--start` (new) and `tooltip--bottom` (new) work on each element that has a tooltip. Before this, `tooltip--end` had no effect on an icon button. An open accordion no longer hides its overflow. The site gives a frame room above a tooltip in its first row. All 56 tooltips in the examples were measured
 - [x] Image fallback wherever a component shows an image (2026-12-18). Gallery thumbnails and select tile images now use the `img-fallback` mixin. Avatar, product tile and media carousel had it. Fallback examples are on the Avatar, Product tile, Media carousel and Chat pages. The navbar logo has none
 - [x] Add `scripts/check-prose.mjs`: a lint for the countable rules (sentence and paragraph length, contractions, semicolons, Latin abbreviations, the words to replace). Run it with `npm run check:prose` (2026-12-17). The 18 new example files pass. The older reference copy has 40 findings in 18 files
 - [ ] Bring the existing reference copy in line with those rules: `docs/conventions.md`, and the `@summary` and `data-description` text in all 30 example files
@@ -188,6 +189,7 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 
 | Question | Needed by | Notes |
 |---|---|---|
+| Correct `flex--inline-center`? | Stage 2 | It sets `align-items: center`, not `justify-content: center`, in the system and in the apps. The app views use it 4 times. A correction can move content in those layouts. Found 2026-12-18, not changed |
 | Does the success counter pass contrast? | Stage 2 | `counter--success` puts `text-700` on `success-400`, about 2.2:1. The Approvals prototype is the only app that used it. Found 2026-12-17, not changed |
 | Two home page facts to confirm | Stage 4 | "The week I replaced Bootstrap" is from the proof-of-concept case study. "Kept them looking like one product" is an inference drafted for Ryan |
 | Generator: Eleventy or Astro? | Stage 3 | Eleventy unless interactive pieces are needed |

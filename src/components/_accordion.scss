@@ -100,7 +100,9 @@
 
   &__content {
     padding-top: var(--space-050);
-    overflow: hidden;
+    // The overflow is hidden only while the accordion opens (see grow-in).
+    // After that, a tooltip or a menu in the content can show outside it.
+    min-height: 0;
     animation: none;
     animation-fill-mode: both;
     animation: grow-in var(--transition-duration)
@@ -127,11 +129,16 @@
     translate: 0 var(--space-025);
     scale: 0.95;
     opacity: 0.25;
+    overflow: hidden;
+  }
+  99% {
+    overflow: hidden;
   }
   to {
     translate: 0 0;
     scale: 1;
     opacity: 1;
+    overflow: visible;
   }
 }
 

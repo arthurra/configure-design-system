@@ -5,7 +5,7 @@
   @summary A one-line hint above a control. The text comes from the aria-label of the element.
 -->
 <section data-example="Default" data-description="The tooltip shows when the pointer or the keyboard focus is on the element. If the element is not a control, add tabindex=&quot;0&quot;.">
-  <div class="flex flex--block-center flex--gap-150" style="padding-top: var(--space-300)">
+  <div class="flex flex--block-center flex--gap-150" style="justify-content: center; padding-top: var(--space-300)">
     <span class="tag tag--info tooltip" aria-label="Quotes are valid for 30 days" tabindex="0">
       <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
       Quote
@@ -17,9 +17,15 @@
   </div>
 </section>
 
-<section data-example="End aligned" data-description="tooltip--end aligns the tooltip with the end edge of the element. Use it for an element at the right edge of a row, so that the tooltip stays in the page.">
-  <div class="flex flex--inline-end" style="padding-top: var(--space-300)">
-    <button class="button button--icon tooltip tooltip--end" aria-label="Remove the file from this quote">
+<section data-example="Placement" data-description="tooltip--start aligns the tooltip with the start edge of the element. tooltip--end aligns it with the end edge. Use them for an element at the left or the right edge of a row. tooltip--bottom opens the tooltip below the element. Use it for an element at the top edge of a container that hides its overflow. The modifiers work on each element that has a tooltip, for example an icon button.">
+  <div class="flex flex--inline-between" style="padding-top: var(--space-300); padding-bottom: var(--space-300)">
+    <button class="button button--icon tooltip--start" aria-label="Add a product to this quote">
+      <i class="fa-regular fa-plus" aria-hidden="true"></i>
+    </button>
+    <button class="button button--icon tooltip--bottom" aria-label="Download the submittal">
+      <i class="fa-regular fa-download" aria-hidden="true"></i>
+    </button>
+    <button class="button button--icon tooltip--end" aria-label="Remove the file from this quote">
       <i class="fa-regular fa-xmark" aria-hidden="true"></i>
     </button>
   </div>
