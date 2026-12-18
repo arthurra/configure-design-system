@@ -188,7 +188,7 @@ async function tokensFor(name, sources, named = []) {
   const partials = named.length ? named : sources.filter((p) => p.endsWith(`/_${name}.scss`) || p.includes(`/${name}s/`));
   const css = (await Promise.all(partials.map((p) => text(p)))).join("\n");
   const local = new Set([...css.matchAll(/^\s*(--[\w-]+)\s*:/gm)].map((m) => m[1]));
-  const used = [...new Set([...css.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]))].filter((t) => !local.has(t)).sort();
+  const used = [...new Set([...css.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]))].filter((t) => !local.has(t) && !t.endsWith("-")).sort();
   const groups = TOKEN_GROUPS.map(([label, re]) => [label, used.filter((t) => re.test(t))]).filter(([, list]) => list.length);
   return { partials, groups, total: used.length };
 }
