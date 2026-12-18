@@ -5,7 +5,7 @@
   @partials src/base/_root.scss, src/tokens/_timing-functions.scss, src/base/_reset.scss
   @summary One duration token and eight easing curves set the speed and the feel of each transition and animation. Longer times are multiples of the one duration.
 -->
-<section data-replay data-heading="Duration" data-heading-note="--transition-duration is 150ms. A transition or an animation that is longer multiplies the token with calc(). There are no other duration tokens. The table shows each multiple that the system uses." data-example="Multiples of the duration" data-description="Each dot moves for the time of its row. The source uses the token 94 times without a multiple.">
+<section data-replay data-heading="Duration" data-heading-note="--transition-duration is 150ms. A transition or an animation that is longer multiplies the token with calc(). There are no other duration tokens. The table shows each multiple that the system uses." data-example="Multiples of the duration" data-description="Each dot moves for the time of its row.">
   <style>
     /* For this demonstration only. These rules are not in the system. */
     .motion-demo { width: 12rem; background-color: var(--color-gray-025); border-radius: var(--space-100); }
@@ -70,7 +70,7 @@
   </div>
 </section>
 
-<section data-replay data-heading="Easing curves" data-heading-note="An easing curve sets how the speed changes during a transition. --transition-timing-function is the default curve, and its value is --ease-cubic. The source uses the default 55 times. Each curve starts slowly, moves fast in the middle and stops slowly." data-example="The eight curves" data-description="Each dot moves for 1.2 seconds, so that you can see the difference between the curves. The source uses four of the curves. The other four are available. Atlas used --ease-bounce one time.">
+<section data-replay data-heading="Easing curves" data-heading-note="An easing curve sets how the speed changes during a transition. --transition-timing-function is the default curve, and its value is --ease-cubic. Each curve starts slowly, moves fast in the middle and stops slowly." data-example="The eight curves" data-description="Each dot moves for 1.2 seconds, so that you can see the difference between the curves. The source uses four of the curves. The other four are available. Atlas used --ease-bounce one time.">
   <style>
     /* For this demonstration only. These rules are not in the system. */
     .motion-demo { width: 12rem; background-color: var(--color-gray-025); border-radius: var(--space-100); }
@@ -85,13 +85,13 @@
         <tr>
           <td><code>--ease-sine</code></td>
           <td><code>cubic-bezier(0.37, 0, 0.63, 1)</code></td>
-          <td>Not used</td>
+          <td></td>
           <td><div class="motion-demo"><span style="animation-timing-function: var(--ease-sine)"></span></div></td>
         </tr>
         <tr>
           <td><code>--ease-quad</code></td>
           <td><code>cubic-bezier(0.45, 0, 0.55, 1)</code></td>
-          <td>Not used</td>
+          <td></td>
           <td><div class="motion-demo"><span style="animation-timing-function: var(--ease-quad)"></span></div></td>
         </tr>
         <tr>
@@ -109,7 +109,7 @@
         <tr>
           <td><code>--ease-quint</code></td>
           <td><code>cubic-bezier(0.83, 0, 0.17, 1)</code></td>
-          <td>Not used</td>
+          <td></td>
           <td><div class="motion-demo"><span style="animation-timing-function: var(--ease-quint)"></span></div></td>
         </tr>
         <tr>
@@ -127,7 +127,7 @@
         <tr>
           <td><code>--ease-bounce</code></td>
           <td><code>cubic-bezier(0.68, -0.6, 0.32, 1.6)</code></td>
-          <td>Not used</td>
+          <td></td>
           <td><div class="motion-demo"><span style="animation-timing-function: var(--ease-bounce)"></span></div></td>
         </tr>
       </tbody>
