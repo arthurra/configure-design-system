@@ -1,0 +1,146 @@
+<!--
+  @component Spacing
+  @group foundations
+  @source Configure.Client tokens/_spacing.scss
+  @partials src/tokens/_spacing.scss, src/utilities/_margin.scss, src/utilities/_padding.scss, src/utilities/_flex.scss, src/utilities/_grid.scss
+  @summary One scale of 14 steps sets each margin, padding and gap. The name of a step is its size: --space-100 is 1rem.
+-->
+<section data-heading="Scale" data-heading-note="The scale goes from --space-0 to --space-900. The number in the name is the size in rem, multiplied by 100: --space-050 is 0.5rem and --space-250 is 2.5rem. Do not use a rem or px value for a margin, a padding or a gap. Use a step of the scale." data-example="The 14 steps" data-description="Each row shows the token, its size, the number of times that the source uses it, and a bar of that width. The counts do not include the utility classes, which a Sass loop writes. The small steps do most of the work: the source uses the four steps from 025 to 150 a total of 335 times, of 392.">
+  <style>
+    /* For this demonstration only. These rules are not in the system. */
+    .space-demo { display: grid; }
+    .space-demo__row { display: grid; grid-template-columns: 8rem 8rem 5rem minmax(0, 1fr); gap: var(--space-150); align-items: center; padding: var(--space-050) 0; border-bottom: var(--border); }
+    .space-demo__row:last-child { border-bottom: 0; }
+    .space-demo__bar { height: var(--space-100); background-color: var(--color-primary-400); border-radius: var(--border-radius-100); }
+    .space-demo__head { font-weight: 700; color: var(--color-text-700); }
+  </style>
+  <div class="space-demo">
+    <div class="space-demo__row space-demo__head">
+      <span>Token</span>
+      <span>Size</span>
+      <span>Uses</span>
+      <span>Width</span>
+    </div>
+    <div class="space-demo__row">
+      <code>--space-0</code>
+      <span>0</span>
+      <span>Not used</span>
+      <span class="space-demo__bar" style="width: var(--space-0)"></span>
+    </div>
+    <div class="space-demo__row">
+      <code>--space-025</code>
+      <span>0.25rem (4px)</span>
+      <span>75</span>
+      <span class="space-demo__bar" style="width: var(--space-025)"></span>
+    </div>
+    <div class="space-demo__row">
+      <code>--space-050</code>
+      <span>0.5rem (8px)</span>
+      <span>124</span>
+      <span class="space-demo__bar" style="width: var(--space-050)"></span>
+    </div>
+    <div class="space-demo__row">
+      <code>--space-100</code>
+      <span>1rem (16px)</span>
+      <span>87</span>
+      <span class="space-demo__bar" style="width: var(--space-100)"></span>
+    </div>
+    <div class="space-demo__row">
+      <code>--space-150</code>
+      <span>1.5rem (24px)</span>
+      <span>49</span>
+      <span class="space-demo__bar" style="width: var(--space-150)"></span>
+    </div>
+    <div class="space-demo__row">
+      <code>--space-200</code>
+      <span>2rem (32px)</span>
+      <span>17</span>
+      <span class="space-demo__bar" style="width: var(--space-200)"></span>
+    </div>
+    <div class="space-demo__row">
+      <code>--space-250</code>
+      <span>2.5rem (40px)</span>
+      <span>15</span>
+      <span class="space-demo__bar" style="width: var(--space-250)"></span>
+    </div>
+    <div class="space-demo__row">
+      <code>--space-300</code>
+      <span>3rem (48px)</span>
+      <span>15</span>
+      <span class="space-demo__bar" style="width: var(--space-300)"></span>
+    </div>
+    <div class="space-demo__row">
+      <code>--space-400</code>
+      <span>4rem (64px)</span>
+      <span>4</span>
+      <span class="space-demo__bar" style="width: var(--space-400)"></span>
+    </div>
+    <div class="space-demo__row">
+      <code>--space-500</code>
+      <span>5rem (80px)</span>
+      <span>2</span>
+      <span class="space-demo__bar" style="width: var(--space-500)"></span>
+    </div>
+    <div class="space-demo__row">
+      <code>--space-600</code>
+      <span>6rem (96px)</span>
+      <span>3</span>
+      <span class="space-demo__bar" style="width: var(--space-600)"></span>
+    </div>
+    <div class="space-demo__row">
+      <code>--space-700</code>
+      <span>7rem (112px)</span>
+      <span>Not used</span>
+      <span class="space-demo__bar" style="width: var(--space-700)"></span>
+    </div>
+    <div class="space-demo__row">
+      <code>--space-800</code>
+      <span>8rem (128px)</span>
+      <span>Not used</span>
+      <span class="space-demo__bar" style="width: var(--space-800)"></span>
+    </div>
+    <div class="space-demo__row">
+      <code>--space-900</code>
+      <span>9rem (144px)</span>
+      <span>1</span>
+      <span class="space-demo__bar" style="width: var(--space-900)"></span>
+    </div>
+  </div>
+</section>
+
+<section data-heading="Gap" data-heading-note="The flex and grid classes set the space between their items. A flex container has a gap of --space-150. A grid has no gap, and grid--responsive has a gap of --space-100. Add flex--gap- or grid--gap- and a step for a different gap." data-example="Flex gap" data-description="The first row has the default gap of 24px. The second row has flex--gap-050.">
+  <div class="flex flex--column">
+    <div class="flex">
+      <span class="tag">Waterproof</span>
+      <span class="tag">LED</span>
+      <span class="tag">Dimmable</span>
+    </div>
+    <div class="flex flex--gap-050">
+      <span class="tag">Waterproof</span>
+      <span class="tag">LED</span>
+      <span class="tag">Dimmable</span>
+    </div>
+  </div>
+</section>
+
+<section data-example="Grid gap" data-description="The first grid has the gap of grid--responsive, 16px. The second grid has grid--gap-025.">
+  <div>
+    <div class="grid grid--responsive u-mb-150">
+      <article class="tile"><div><h5>PO-20931</h5><p>Riverside Clinic</p></div></article>
+      <article class="tile"><div><h5>Q-10482</h5><p>Riverside Clinic</p></div></article>
+      <article class="tile"><div><h5>Q-10477</h5><p>Lakeside Middle School</p></div></article>
+    </div>
+    <div class="grid grid--responsive grid--gap-025">
+      <article class="tile"><div><h5>PO-20931</h5><p>Riverside Clinic</p></div></article>
+      <article class="tile"><div><h5>Q-10482</h5><p>Riverside Clinic</p></div></article>
+      <article class="tile"><div><h5>Q-10477</h5><p>Lakeside Middle School</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section data-heading="Margin and padding classes" data-heading-note="Each step has a class for margin and a class for padding. The name is u-m or u-p, a side, and the step. The sides are t (top), r (right), b (bottom), l (left), x (left and right) and y (top and bottom). With no side, the class sets all four sides: u-p-100." data-example="Margin and padding" data-description="The alert has u-mb-150, which puts 24px below it. The tile has u-p-200, which gives it a padding of 32px.">
+  <div>
+    <div class="alert alert--info u-mb-150"><i class="alert__icon fa-regular fa-circle-info"></i><p class="alert__text">Your quote was shared with 2 contacts.</p></div>
+    <article class="tile u-p-200"><div><h5>Q-10482</h5><p>Riverside Clinic · 3 items</p></div></article>
+  </div>
+</section>
