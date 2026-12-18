@@ -1,0 +1,161 @@
+<!--
+  @component Typography
+  @group foundations
+  @source Configure.Client tokens/_typography.scss and base/_typography.scss
+  @partials src/tokens/_typography.scss, src/base/_typography.scss, src/base/_font.scss, src/utilities/_text.scss
+  @summary Three typefaces, a scale of nine sizes, and six heading styles. The headings alternate between two typefaces.
+-->
+<section data-heading="Typefaces" data-heading-note="The system uses DM Sans, Barlow and DM Mono. src/base/_font.scss loads them from Google Fonts. A fifth token, --ff-icon, names the Font Awesome 6 icon font. The system does not contain that font, so the app loads it." data-example="The four text typefaces" data-description="Each row shows the token, the typeface and its use, and a sample.">
+  <style>
+    /* For this demonstration only. These rules are not in the system. */
+    .type-demo { display: grid; }
+    .type-demo__row { display: grid; grid-template-columns: 9rem 14rem minmax(0, 1fr); gap: var(--space-150); align-items: baseline; padding: var(--space-100) 0; border-bottom: var(--border); }
+    .type-demo__row:last-child { border-bottom: 0; }
+    .type-demo__sample { overflow: hidden; white-space: nowrap; line-height: 1.1; color: var(--color-text-900); }
+  </style>
+  <div class="type-demo">
+    <div class="type-demo__row">
+      <code>--ff-title</code>
+      <span>DM Sans. Headings 1, 3 and 5</span>
+      <span class="type-demo__sample" style="font-family: var(--ff-title); font-size: var(--fs-500)">Rooftop unit, 5 ton</span>
+    </div>
+    <div class="type-demo__row">
+      <code>--ff-title-alt</code>
+      <span>Barlow. Headings 2, 4 and 6. Buttons and tags through heading 6</span>
+      <span class="type-demo__sample" style="font-family: var(--ff-title-alt); font-size: var(--fs-500)">Rooftop unit, 5 ton</span>
+    </div>
+    <div class="type-demo__row">
+      <code>--ff-text</code>
+      <span>DM Sans. Body text and links</span>
+      <span class="type-demo__sample" style="font-family: var(--ff-text); font-size: var(--fs-500)">Rooftop unit, 5 ton</span>
+    </div>
+    <div class="type-demo__row">
+      <code>--ff-mono</code>
+      <span>DM Mono. The initials in an avatar</span>
+      <span class="type-demo__sample" style="font-family: var(--ff-mono); font-size: var(--fs-500)">Rooftop unit, 5 ton</span>
+    </div>
+  </div>
+</section>
+
+<section data-heading="Type scale" data-heading-note="The scale has nine sizes, --fs-100 to --fs-900. The sizes are in rem, so each size is a multiple of the base size. The base size is --base-fs, 16px. Below 1040px the base size is the font size of the browser." data-example="The nine sizes" data-description="Each row shows the token, its size and its use, and a sample. The source does not use the three largest sizes.">
+  <style>
+    /* For this demonstration only. These rules are not in the system. */
+    .type-demo { display: grid; }
+    .type-demo__row { display: grid; grid-template-columns: 9rem 14rem minmax(0, 1fr); gap: var(--space-150); align-items: baseline; padding: var(--space-100) 0; border-bottom: var(--border); }
+    .type-demo__row:last-child { border-bottom: 0; }
+    .type-demo__sample { overflow: hidden; white-space: nowrap; line-height: 1.1; color: var(--color-text-900); }
+  </style>
+  <div class="type-demo">
+    <div class="type-demo__row">
+      <code>--fs-100</code>
+      <span>0.75rem (12px). Heading 5 and labels, tags, tooltips</span>
+      <span class="type-demo__sample" style="font-size: var(--fs-100)">Aa</span>
+    </div>
+    <div class="type-demo__row">
+      <code>--fs-200</code>
+      <span>0.875rem (14px). Heading 6 and buttons, breadcrumb, form group messages</span>
+      <span class="type-demo__sample" style="font-size: var(--fs-200)">Aa</span>
+    </div>
+    <div class="type-demo__row">
+      <code>--fs-300</code>
+      <span>1rem (16px). Body text</span>
+      <span class="type-demo__sample" style="font-size: var(--fs-300)">Aa</span>
+    </div>
+    <div class="type-demo__row">
+      <code>--fs-400</code>
+      <span>1.25rem (20px). Headings 3 and 4, card titles</span>
+      <span class="type-demo__sample" style="font-size: var(--fs-400)">Aa</span>
+    </div>
+    <div class="type-demo__row">
+      <code>--fs-500</code>
+      <span>2rem (32px). Heading 2. Heading 1 on a small screen</span>
+      <span class="type-demo__sample" style="font-size: var(--fs-500)">Aa</span>
+    </div>
+    <div class="type-demo__row">
+      <code>--fs-600</code>
+      <span>2.5rem (40px). Heading 1, big money input</span>
+      <span class="type-demo__sample" style="font-size: var(--fs-600)">Aa</span>
+    </div>
+    <div class="type-demo__row">
+      <code>--fs-700</code>
+      <span>4rem (64px). Not used</span>
+      <span class="type-demo__sample" style="font-size: var(--fs-700)">Aa</span>
+    </div>
+    <div class="type-demo__row">
+      <code>--fs-800</code>
+      <span>5.5rem (88px). Not used</span>
+      <span class="type-demo__sample" style="font-size: var(--fs-800)">Aa</span>
+    </div>
+    <div class="type-demo__row">
+      <code>--fs-900</code>
+      <span>8rem (128px). Not used</span>
+      <span class="type-demo__sample" style="font-size: var(--fs-900)">Aa</span>
+    </div>
+  </div>
+</section>
+
+<section data-heading="Headings" data-heading-note="There are six heading styles. Headings 1, 3 and 5 use DM Sans. Headings 2, 4 and 6 use Barlow. Each style applies to its element (h1 to h6), to a class (.h1 to .h6), and to a utility class (u-text-h1 to u-text-h6). Each style is also a Sass mixin, and components include the mixins." data-example="The six headings" data-description="Each row shows the element, its style, and a sample. The samples use the utility classes.">
+  <style>
+    /* For this demonstration only. These rules are not in the system. */
+    .type-demo { display: grid; }
+    .type-demo__row { display: grid; grid-template-columns: 9rem 14rem minmax(0, 1fr); gap: var(--space-150); align-items: baseline; padding: var(--space-100) 0; border-bottom: var(--border); }
+    .type-demo__row:last-child { border-bottom: 0; }
+    .type-demo__sample { overflow: hidden; white-space: nowrap; line-height: 1.1; color: var(--color-text-900); }
+  </style>
+  <div class="type-demo">
+    <div class="type-demo__row">
+      <code>h1</code>
+      <span>DM Sans, bold, 40px. 32px on a small screen</span>
+      <span class="u-text-h1">Order PO-2291</span>
+    </div>
+    <div class="type-demo__row">
+      <code>h2</code>
+      <span>Barlow, medium, italic, capitals, 32px</span>
+      <span class="u-text-h2">Fans and ventilators</span>
+    </div>
+    <div class="type-demo__row">
+      <code>h3</code>
+      <span>DM Sans, bold, 20px</span>
+      <span class="u-text-h3">Shipping and lead times</span>
+    </div>
+    <div class="type-demo__row">
+      <code>h4</code>
+      <span>Barlow, medium, 20px</span>
+      <span class="u-text-h4">Find products in plain language</span>
+    </div>
+    <div class="type-demo__row">
+      <code>h5</code>
+      <span>DM Sans, bold, capitals, 12px. Labels and legends use it</span>
+      <span class="u-text-h5">Ship method</span>
+    </div>
+    <div class="type-demo__row">
+      <code>h6</code>
+      <span>Barlow, bold, italic, capitals, 14px. Buttons and tags use it</span>
+      <span class="u-text-h6">Request quote</span>
+    </div>
+  </div>
+</section>
+
+<section data-heading="Body text" data-heading-note="Body text is DM Sans, medium, 16px, with a line height of 1.5. Its color is --color-text-100." data-example="Paragraph, small text and link" data-description="The small element and the small class make text 87.5% of the size around it. A link has the color --color-link-400.">
+  <div class="flex flex--column flex--gap-050" style="max-width: 40rem">
+    <p>Most in-stock items ship within 2 business days. Made-to-order products ship 4–6 weeks after the purchase order is approved.</p>
+    <p><small>Freight is quoted after the supplier confirms the order.</small></p>
+    <p><a href="/orders">View all orders</a></p>
+  </div>
+</section>
+
+<section data-heading="Utility classes" data-heading-note="The text utility classes give a heading style, a weight or an alignment to an element, or cut text that is too long." data-example="Style and weight" data-description="u-text-label gives the style of heading 5. u-text-body gives the style of body text to an element that has a different style.">
+  <div class="flex flex--column flex--gap-050">
+    <p class="u-text-label">Lead time</p>
+    <p class="u-text-bold">3-Ton Condensing Unit, 16 SEER2</p>
+    <p class="u-text-italic">Pricing and availability upon request</p>
+    <h3 class="u-text-body">A heading with the style of body text</h3>
+  </div>
+</section>
+
+<section data-example="Long text" data-description="u-text-truncate cuts text to one line. u-text-truncate--multiline cuts it to three lines. Set --lines for a different number. u-text-nowrap keeps text on one line.">
+  <div class="flex flex--column flex--gap-100" style="max-width: 20rem">
+    <p class="u-text-truncate">Northline SQ-120 inline fan with backdraft damper and speed controller</p>
+    <p class="u-text-truncate--multiline" style="--lines: 2">Most in-stock items ship within 2 business days. Made-to-order products ship 4–6 weeks after the purchase order is approved.</p>
+  </div>
+</section>
