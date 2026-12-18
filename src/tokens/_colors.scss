@@ -139,6 +139,7 @@ $colors: (
     400: var(--color-red-400),
     500: var(--color-red-500),
     700: var(--color-red-700),
+    800: var(--color-red-800), // CTA arrow chip. Decision 10, 2026-12. danger-700 was tried on the chip on 2026-12-18 and looked weaker.
   ),
   info: (
     "025": var(--color-blue-025),

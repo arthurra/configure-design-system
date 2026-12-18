@@ -34,10 +34,10 @@
   // carries white (4.82:1), but it is as bright as the primary fill and only 19
   // degrees of hue away. One step darker keeps the two apart. Decision 10, 2026-12.
   &.button--cta {
-    // The chip was danger-800, three steps from the fill as in each intent.
-    // danger-700 does the job and danger-800 had no other use, so the step
-    // was removed (2026-12-18). The chip has 1.70:1 against the fill.
-    @include button-cta-arrow(var(--color-danger-700));
+    // The chip is three steps from the fill, as in each intent (2.17:1 against
+    // the fill). danger-700 was tried on 2026-12-18 to remove the 800 step. It
+    // has 1.70:1 against the fill and the chip looked weaker, so 800 stays.
+    @include button-cta-arrow(var(--color-danger-800));
   }
 
   &.button--cta:not(:focus-visible) {
