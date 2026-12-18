@@ -200,16 +200,12 @@ function sourceLine(partials, file) {
 
 const count = (x) => x.toLocaleString("en-US");
 
-// The per-app table is generated from the usage audit (scripts/usage-audit.py). It has no hand-written text.
+// The per-app table comes from the Button audit of 2026-12-16 (button.usage.json). The script that wrote it
+// is in the git history; scripts/usage-audit.py now writes only the apps. The table has no hand-written text.
 function usePerApp(u) {
   const rows = u.apps.filter((a) => a.elements).map((a) => `<tr><td><code>${esc(a.repository)}</code></td><td>${esc(a.what)}</td><td>${count(a.viewsUsing)} of ${count(a.views)}</td><td>${count(a.elements)}</td></tr>`).join("");
   return `<div class="table-wrap"><table><thead><tr><th scope="col">Repository</th><th scope="col">App</th><th scope="col">Views that used it</th><th scope="col">Elements</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p class="example__note">${esc(u.method)} Measured ${esc(u.measured)}.</p>`;
-}
-
-// The apps that used the component, by product name. The usage file lists each repository; two repositories can be one product.
-function usedIn(u) {
-  return [...new Set(u.apps.filter((a) => a.viewsUsing).map((a) => a.what.split(/,| \(/)[0]))];
 }
 
 function sidebar(files, current) {
@@ -271,8 +267,8 @@ async function component() {
   const guideFile = file.replace(".html", ".md");
   const [html, guides, sources] = await Promise.all([text(`examples/${file}`), json("examples/guides.json"), json("src/index.json")]);
   const md = guides.includes(guideFile) ? await text(`examples/${guideFile}`) : null;
-  const usageFile = file.replace(".html", ".usage.json");
-  const usage = guides.includes(usageFile) ? await json(`examples/${usageFile}`) : null;
+  // The apps that used the component: examples/used-in.json, written by scripts/usage-audit.py.
+  const usedIn = (await json("examples/used-in.json").catch(() => null))?.pages?.[file.replace(".html", "")]?.apps ?? [];
   const { meta, sections } = parseExample(html);
   const guide = parseGuide(md);
   // A foundation page names its partials (@partials) and has no "Tokens" part:
@@ -296,7 +292,7 @@ async function component() {
       <dt>Came from</dt><dd>${esc(meta.source ?? "Not recorded")}</dd>
       ${decisions.length ? `<dt>Shaped by</dt><dd>${decisions.map((d) => `<a href="../decisions.html">Decision ${d}: ${esc(DECISIONS[d] ?? "")}</a>`).join(", ")}</dd>` : ""}
       <dt>Source</dt><dd>${sourceLine(tokens.partials, file)}</dd>
-      ${usage && usedIn(usage).length ? `<dt>Used in</dt><dd>${usedIn(usage).map(esc).join(", ")}</dd>` : ""}
+      ${usedIn.length ? `<dt>Used in</dt><dd>${usedIn.map(esc).join(", ")}</dd>` : ""}
     </dl>
     ${sections[0]?.heading ? "" : `<h2 id="examples">Examples</h2>`}<div id="examples-list"></div>
     ${guidePart("Modifiers")}${guidePart("Exceptions")}${guidePart("Accessibility")}

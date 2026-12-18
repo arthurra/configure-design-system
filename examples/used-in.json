@@ -1,0 +1,947 @@
+{
+  "measured": "2026-12-18",
+  "method": "Each page lists the apps whose view templates (Razor, cshtml, Flask HTML) contain a class of the component. Source templates, not rendered screens. Commented markup is ignored.",
+  "pages": {
+    "components/accordion": {
+      "classes": [
+        "accordion",
+        "accordion__content",
+        "accordion__content-container",
+        "accordion__summary",
+        "accordion__summary-actions"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas",
+        "Configure.Client"
+      ],
+      "apps": [
+        "Configure marketplace"
+      ]
+    },
+    "components/activity-feed": {
+      "classes": [
+        "activity-feed",
+        "activity-feed__actions",
+        "activity-feed__content",
+        "activity-feed__description",
+        "activity-feed__header",
+        "activity-feed__intro",
+        "activity-feed__item",
+        "activity-feed__item--celebration",
+        "activity-feed__list",
+        "activity-feed__subtitle",
+        "activity-feed__time",
+        "activity-feed__title"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas"
+      ],
+      "apps": [
+        "Configure marketplace"
+      ]
+    },
+    "components/alert": {
+      "classes": [
+        "alert",
+        "alert--danger",
+        "alert--dashed",
+        "alert--info",
+        "alert--primary",
+        "alert--success",
+        "alert--warning",
+        "alert__icon",
+        "alert__text"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas",
+        "Configure",
+        "Configure.Client",
+        "SellerPortal",
+        "SellerPortal.Python",
+        "Configure Approvals"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal",
+        "Approvals prototype"
+      ]
+    },
+    "components/avatar": {
+      "classes": [
+        "avatar",
+        "avatar--button",
+        "avatar--editable",
+        "avatar--lg",
+        "avatar--md",
+        "avatar--rect",
+        "avatar--sm",
+        "avatar--square",
+        "avatar--xl",
+        "avatar--xs",
+        "avatar--xxl",
+        "avatar-group",
+        "avatar__button-icon",
+        "avatar__status-flag"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas",
+        "Configure.Client",
+        "SellerPortal.Python",
+        "Configure Approvals"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal",
+        "Approvals prototype"
+      ]
+    },
+    "components/back-link": {
+      "classes": [
+        "back-link"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Configure.Client",
+        "SellerPortal.Python"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal"
+      ]
+    },
+    "components/breadcrumb": {
+      "classes": [
+        "breadcrumb--inverse",
+        "breadcrumb__item",
+        "breadcrumb__link",
+        "breadcrumb__list"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas"
+      ],
+      "apps": [
+        "Configure marketplace"
+      ]
+    },
+    "components/button": {
+      "classes": [
+        "button",
+        "button--block",
+        "button--cta",
+        "button--danger",
+        "button--icon",
+        "button--info",
+        "button--outline",
+        "button--primary",
+        "button--secondary",
+        "button--sm",
+        "button--success",
+        "button-group",
+        "button__counter"
+      ],
+      "formerClasses": [
+        "button--pressed",
+        "button--white"
+      ],
+      "repositories": [
+        "Atlas",
+        "Configure",
+        "Configure.Client",
+        "SellerPortal",
+        "SellerPortal.Python",
+        "Configure Approvals"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal",
+        "Approvals prototype"
+      ]
+    },
+    "components/card": {
+      "classes": [
+        "card",
+        "card--inactive",
+        "card--interactive",
+        "card--placeholder",
+        "card--plain",
+        "card--selected",
+        "card__body",
+        "card__footer",
+        "card__header",
+        "card__title"
+      ],
+      "formerClasses": [
+        "card--ghost",
+        "card--hover"
+      ],
+      "repositories": [
+        "Atlas",
+        "Configure",
+        "Configure.Client",
+        "SellerPortal",
+        "SellerPortal.Python",
+        "Configure Approvals"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal",
+        "Approvals prototype"
+      ]
+    },
+    "components/chat": {
+      "classes": [
+        "chat",
+        "chat-container",
+        "chat-container--has-sidebar",
+        "chat__message",
+        "chat__message-media",
+        "chat__message-text",
+        "chat__message-title"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Configure.Client",
+        "SellerPortal.Python"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal"
+      ]
+    },
+    "components/comparison-table": {
+      "classes": [
+        "comparison-table",
+        "comparison-table__cell--mismatch",
+        "comparison-table__column-header",
+        "comparison-table__features-header",
+        "comparison-table__flag",
+        "comparison-table__requirement"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas"
+      ],
+      "apps": [
+        "Configure marketplace"
+      ]
+    },
+    "components/config-list": {
+      "classes": [
+        "config-list",
+        "config-list__variation-button",
+        "config-list__variation-list",
+        "config-list__variation-list-container",
+        "config-list__variation-list-container--scroll",
+        "config-list__variation-scroll-button"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Configure.Client"
+      ],
+      "apps": [
+        "Configure marketplace"
+      ]
+    },
+    "components/counter": {
+      "classes": [
+        "counter",
+        "counter--lg",
+        "counter--success"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas",
+        "Configure.Client",
+        "SellerPortal.Python",
+        "Configure Approvals"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal",
+        "Approvals prototype"
+      ]
+    },
+    "components/dashboard": {
+      "classes": [
+        "dashboard__cell",
+        "dashboard__cells-container",
+        "dashboard__tab-link",
+        "dashboard__tab-link--active",
+        "dashboard__tabs-container",
+        "dashboard__tabs-container--border"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Configure.Client",
+        "SellerPortal.Python"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal"
+      ]
+    },
+    "components/image-gallery": {
+      "classes": [
+        "image-gallery",
+        "image-gallery__radio",
+        "image-gallery__thumbnail",
+        "image-gallery__thumbnails",
+        "image-gallery__viewer"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas"
+      ],
+      "apps": [
+        "Configure marketplace"
+      ]
+    },
+    "components/kvp": {
+      "classes": [
+        "kvp",
+        "kvp__key"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Configure.Client"
+      ],
+      "apps": [
+        "Configure marketplace"
+      ]
+    },
+    "components/loading-spinner": {
+      "classes": [
+        "loading-spinner",
+        "loading-spinner-container",
+        "loading-spinner-container--fullscreen",
+        "loading-spinner-grid"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas",
+        "Configure",
+        "Configure.Client",
+        "SellerPortal.Python"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal"
+      ]
+    },
+    "components/master-list": {
+      "classes": [
+        "master-list",
+        "master-list__button",
+        "master-list__item",
+        "master-list__meta"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas"
+      ],
+      "apps": [
+        "Configure marketplace"
+      ]
+    },
+    "components/media-carousel": {
+      "classes": [
+        "media-carousel",
+        "media-carousel__button",
+        "media-carousel__button--next",
+        "media-carousel__button--prev",
+        "media-carousel__media-container",
+        "media-carousel__paginator"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Configure",
+        "Configure.Client"
+      ],
+      "apps": [
+        "Configure marketplace"
+      ]
+    },
+    "components/media-player": {
+      "classes": [
+        "media-player",
+        "media-player__caption",
+        "media-player__video"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Configure.Client"
+      ],
+      "apps": [
+        "Configure marketplace"
+      ]
+    },
+    "components/menu-button": {
+      "classes": [
+        "menu-button",
+        "menu-button--form-group",
+        "menu-button__menu",
+        "menu-button__menu--center",
+        "menu-button__menu--right",
+        "menu-button__menu--top",
+        "menu-button__menu-item",
+        "menu-button__menu-item--danger",
+        "menu-button__menu-item--success"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas",
+        "Configure",
+        "Configure.Client",
+        "SellerPortal.Python",
+        "Configure Approvals"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal",
+        "Approvals prototype"
+      ]
+    },
+    "components/menu": {
+      "classes": [
+        "menu",
+        "menu-item",
+        "menu-item--active"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Configure.Client"
+      ],
+      "apps": [
+        "Configure marketplace"
+      ]
+    },
+    "components/modal": {
+      "classes": [
+        "modal",
+        "modal-close-overlay",
+        "modal-container",
+        "modal-container--fixed-right",
+        "modal__body",
+        "modal__close",
+        "modal__footer",
+        "modal__header",
+        "modal__title"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas",
+        "Configure",
+        "Configure.Client",
+        "SellerPortal.Python",
+        "Configure Approvals"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal",
+        "Approvals prototype"
+      ]
+    },
+    "components/pagination": {
+      "classes": [
+        "pagination-button",
+        "pagination-button--active",
+        "pagination-container"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas",
+        "Configure.Client",
+        "SellerPortal.Python"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal"
+      ]
+    },
+    "components/popover": {
+      "classes": [
+        "popover",
+        "popover--right",
+        "popover__panel",
+        "popover__title"
+      ],
+      "formerClasses": [
+        "has-popover",
+        "has-popover--right"
+      ],
+      "repositories": [
+        "Atlas",
+        "Configure Approvals"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Approvals prototype"
+      ]
+    },
+    "components/product-tile": {
+      "classes": [
+        "product-tile",
+        "product-tile--horizontal",
+        "product-tile--small",
+        "product-tile__caption",
+        "product-tile__image"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Configure",
+        "Configure.Client"
+      ],
+      "apps": [
+        "Configure marketplace"
+      ]
+    },
+    "components/select-tile-list": {
+      "classes": [
+        "select-tile",
+        "select-tile--active",
+        "select-tile--original"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Configure.Client",
+        "SellerPortal.Python"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal"
+      ]
+    },
+    "components/skeleton": {
+      "classes": [
+        "skeleton",
+        "skeleton--avatar",
+        "skeleton--fill",
+        "skeleton--half",
+        "skeleton--image",
+        "skeleton--inline",
+        "skeleton--quarter",
+        "skeleton--text",
+        "skeleton--three-quarters"
+      ],
+      "formerClasses": [
+        "ghost",
+        "ghost-image",
+        "ghost-image--avatar"
+      ],
+      "repositories": [
+        "Atlas"
+      ],
+      "apps": [
+        "Configure marketplace"
+      ]
+    },
+    "components/social-link": {
+      "classes": [
+        "social-link",
+        "social-link--facebook",
+        "social-link--instagram",
+        "social-link--linkedin",
+        "social-link--x-twitter",
+        "social-link--youtube"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Configure.Client"
+      ],
+      "apps": [
+        "Configure marketplace"
+      ]
+    },
+    "components/table": {
+      "classes": [
+        "table",
+        "table--condensed",
+        "table--highlight-info",
+        "table__actions",
+        "table__indicator"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas",
+        "Configure.Client",
+        "SellerPortal",
+        "SellerPortal.Python"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal"
+      ]
+    },
+    "components/tabs": {
+      "classes": [
+        "tab-container",
+        "tab-container--noscroll",
+        "tab-link",
+        "tab-link--active"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas",
+        "Configure",
+        "Configure.Client",
+        "SellerPortal.Python"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal"
+      ]
+    },
+    "components/tag": {
+      "classes": [
+        "tag",
+        "tag--button",
+        "tag--danger",
+        "tag--dark",
+        "tag--info",
+        "tag--light",
+        "tag--primary",
+        "tag--purple",
+        "tag--secondary",
+        "tag--segmented",
+        "tag--sm",
+        "tag--success",
+        "tag--warning",
+        "tag-container",
+        "tag__close",
+        "tag__segment",
+        "tag__segment--danger",
+        "tag__segment--secondary",
+        "tag__segment--success"
+      ],
+      "formerClasses": [
+        "tag--white"
+      ],
+      "repositories": [
+        "Atlas",
+        "Configure",
+        "Configure.Client",
+        "SellerPortal.Python",
+        "Configure Approvals"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal",
+        "Approvals prototype"
+      ]
+    },
+    "components/tile": {
+      "classes": [
+        "tile",
+        "tile--danger",
+        "tile--dashed",
+        "tile--info",
+        "tile--light",
+        "tile--link",
+        "tile__icon",
+        "tile__segment"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Configure.Client",
+        "SellerPortal.Python"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal"
+      ]
+    },
+    "components/toggle-tag": {
+      "classes": [
+        "toggle-tag",
+        "toggle-tag__control-icon",
+        "toggle-tag__input",
+        "toggle-tag__label",
+        "toggle-tag__label-text"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Configure",
+        "Configure.Client"
+      ],
+      "apps": [
+        "Configure marketplace"
+      ]
+    },
+    "components/tooltip": {
+      "classes": [
+        "tooltip",
+        "tooltip--alert",
+        "tooltip--bottom",
+        "tooltip--end",
+        "tooltip--start",
+        "tooltip--success"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas",
+        "Configure.Client",
+        "SellerPortal.Python"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal"
+      ]
+    },
+    "forms/big-money": {
+      "classes": [
+        "form-group--big-money"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "SellerPortal.Python"
+      ],
+      "apps": [
+        "Seller portal"
+      ]
+    },
+    "forms/checkbox": {
+      "classes": [
+        "checkbox",
+        "checkbox__box",
+        "checkbox__input",
+        "checkbox__label",
+        "form-group--checkbox",
+        "form-group--tiles",
+        "form-group__checkbox",
+        "form-group__checkbox-group",
+        "form-group__tile-icon"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas"
+      ],
+      "apps": [
+        "Configure marketplace"
+      ]
+    },
+    "forms/fieldset": {
+      "classes": [
+        "fieldset",
+        "fieldset__container",
+        "fieldset__label"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas"
+      ],
+      "apps": [
+        "Configure marketplace"
+      ]
+    },
+    "forms/file": {
+      "classes": [
+        "form-group--file",
+        "form-group__file",
+        "form-group__file-icon",
+        "form-group__file-label",
+        "form-group__file-list",
+        "form-group__file-list-item",
+        "form-group__file-list-item-button"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas",
+        "Configure",
+        "Configure.Client",
+        "SellerPortal.Python"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal"
+      ]
+    },
+    "forms/form-group": {
+      "classes": [
+        "form-group",
+        "form-group--has-icon-end",
+        "form-group--has-icon-start",
+        "form-group--inline",
+        "form-group--is-disabled",
+        "form-group--lg",
+        "form-group--readonly",
+        "form-group--sm",
+        "form-group__button",
+        "form-group__button--end",
+        "form-group__button--start",
+        "form-group__description",
+        "form-group__error-message",
+        "form-group__error-message--tooltip",
+        "form-group__icon",
+        "form-group__icon--end",
+        "form-group__icon--start",
+        "form-group__input",
+        "form-group__input--plain",
+        "form-group__label",
+        "form-group__label-text"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas",
+        "Configure",
+        "Configure.Client",
+        "SellerPortal",
+        "SellerPortal.Python",
+        "Configure Approvals"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal",
+        "Approvals prototype"
+      ]
+    },
+    "forms/input-group": {
+      "classes": [
+        "input-group",
+        "input-group__inputs",
+        "input-group__label"
+      ],
+      "formerClasses": [],
+      "repositories": [],
+      "apps": []
+    },
+    "forms/keyvalue": {
+      "classes": [
+        "form-group--keyvalue",
+        "form-group__input--key",
+        "form-group__input--value",
+        "form-group__pair"
+      ],
+      "formerClasses": [
+        "form-group--keyvalue-grid",
+        "form-group__input-keyvalue-key",
+        "form-group__input-keyvalue-value"
+      ],
+      "repositories": [
+        "Atlas"
+      ],
+      "apps": [
+        "Configure marketplace"
+      ]
+    },
+    "forms/number": {
+      "classes": [
+        "form-group--number"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas",
+        "Configure.Client",
+        "SellerPortal.Python"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal"
+      ]
+    },
+    "forms/radio": {
+      "classes": [
+        "form-group--radio",
+        "form-group__radio-group"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas",
+        "Configure.Client",
+        "SellerPortal.Python"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal"
+      ]
+    },
+    "forms/select": {
+      "classes": [
+        "form-group--select"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas",
+        "Configure",
+        "Configure.Client",
+        "SellerPortal.Python"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal"
+      ]
+    },
+    "forms/textarea": {
+      "classes": [
+        "form-group--textarea"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Configure",
+        "Configure.Client",
+        "SellerPortal.Python"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal"
+      ]
+    },
+    "forms/toggle": {
+      "classes": [
+        "form-group--toggle",
+        "form-group__toggle-label",
+        "toggle",
+        "toggle--cart",
+        "toggle--visibility",
+        "toggle__input",
+        "toggle__thumb"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas",
+        "Configure.Client",
+        "SellerPortal.Python"
+      ],
+      "apps": [
+        "Configure marketplace",
+        "Seller portal"
+      ]
+    },
+    "layouts/filters": {
+      "classes": [
+        "filter-group",
+        "filter-group--lg",
+        "filter-group__list",
+        "filter-group__list-item",
+        "filter-group__list-item-counter",
+        "filter-group__list-item-title",
+        "filter-group__search",
+        "filter-group__title",
+        "filter-layout",
+        "filter-layout--drawer",
+        "filter-layout__body",
+        "filter-layout__breadcrumb",
+        "filter-layout__content",
+        "filter-layout__drawer-footer",
+        "filter-layout__drawer-header",
+        "filter-layout__drawer-title",
+        "filter-layout__header",
+        "filter-layout__overlay",
+        "filter-layout__sidebar",
+        "filter-layout__title",
+        "filter-layout__toggle"
+      ],
+      "formerClasses": [],
+      "repositories": [
+        "Atlas"
+      ],
+      "apps": [
+        "Configure marketplace"
+      ]
+    }
+  }
+}

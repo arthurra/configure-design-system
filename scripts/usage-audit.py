@@ -1,98 +1,151 @@
 #!/usr/bin/env python3
-"""Measures how the Configure apps used one block of the design system.
+"""Finds which Configure apps used each component, for the "Used in" line of its page.
 
-    python3 scripts/usage-audit.py button examples/components/button.usage.json
+    python3 scripts/usage-audit.py            writes examples/used-in.json
+    python3 scripts/usage-audit.py --report   also prints the classes and the apps
 
-Reads the view templates of the app repositories (Razor, cshtml and Flask HTML) and counts
-every element that carries the block's class. The result is the evidence that a component
-page shows under "In the apps". The app repositories are private and are not part of this
-repository; by default the script expects them beside it (../Atlas, ../Configure.Client, ...).
-Set CONFIGURE_APPS to read them from a different folder.
+For each example file in examples/components, examples/forms and examples/layouts:
+1. Take the classes of its markup.
+2. Keep the classes that its partial defines (src/**/_<name>.scss or src/**/<name>s/).
+   The search uses the classes, not the file name: the tabs partial defines `tab-container`.
+3. Look for an element with one of those classes in the view templates of each app
+   repository (Razor, cshtml and Flask HTML).
 
-Limits: this counts source templates, not rendered screens. A component that renders in a
-loop counts one time. Markup in Razor, HTML and Jinja comments is ignored. Labels come from
-the text that follows the opening tag, so a button whose label is an expression has none.
+   A class counts only if its block has the name of the component (`tab-container` for
+   tabs, `select-tile` for select-tile-list). On a form page, `form-group` classes count
+   also, but only those that no other page has (`form-group--select`).
+4. Look also for the names that the apps used before the merge renamed the classes
+   (FORMER, from docs/provenance.md). The apps wrote `ghost`, not `skeleton`.
+
+The app repositories are private and are not part of this repository. By default the
+script expects them beside it (../Atlas, ../Configure.Client, ...). Set CONFIGURE_APPS
+to read them from a different folder.
+
+Limits: this reads source templates, not rendered screens. Markup in Razor, HTML and
+Jinja comments is ignored. A class that only code writes (a C# or JavaScript string) is
+not found. The file has no counts: counts from templates are easy to get wrong.
 """
-import collections, datetime, json, os, re, sys
+import collections, datetime, glob, json, os, re, sys
 
-APPS = {  # repository folder -> what it is
-    "Atlas": "Configure marketplace, original app (Blazor Server)",
-    "Configure": "Configure marketplace, relaunch (Blazor)",
-    "Configure.Client": "Configure marketplace, relaunch client (Blazor WebAssembly)",
-    "SellerPortal": "Seller portal, first version (Blazor)",
-    "SellerPortal.Python": "Seller portal (Flask)",
-    "Configure Approvals": "Approvals prototype (Blazor)",
+APPS = {  # repository folder -> product name on the page
+    "Atlas": "Configure marketplace",
+    "Configure": "Configure marketplace",
+    "Configure.Client": "Configure marketplace",
+    "SellerPortal": "Seller portal",
+    "SellerPortal.Python": "Seller portal",
+    "Configure Approvals": "Approvals prototype",
+}
+GROUPS = ("components", "forms", "layouts")
+FORMER = {  # page -> the classes of the apps that the merge renamed (docs/provenance.md, parts 4 and 5)
+    "components/skeleton": ["ghost", "ghost-image", "ghost-image--avatar"],
+    "components/popover": ["has-popover", "has-popover--right"],
+    "components/card": ["card--ghost", "card--hover"],
+    "components/tag": ["tag--white"],
+    "components/button": ["button--white", "button--pressed"],
+    "forms/keyvalue": ["form-group--keyvalue-grid", "form-group__input-keyvalue-key", "form-group__input-keyvalue-value"],
 }
 SKIP = {"bin", "obj", "node_modules", ".git", "venv", ".venv", "__pycache__", "wwwroot", "lib", "publish", "static", ".vs"}
 VIEWS = (".razor", ".cshtml", ".html")
-TAG = re.compile(r"""<([A-Za-z][\w.]*)\b((?:[^<>"']|"[^"]*"|'[^']*')*)>([^<]{0,80})""", re.S)
-CLASS = re.compile(r'class\s*=\s*"([^"]*)"')
+CLASS_ATTR = re.compile(r"""class\s*=\s*(?:"([^"]*)"|'([^']*)')""")
 COMMENTS = re.compile(r"@\*.*?\*@|<!--.*?-->|\{#.*?#\}", re.S)
+SCSS_COMMENTS = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
+
+here = os.path.dirname(os.path.abspath(__file__))
+root = os.path.dirname(here)
 
 
-def audit(block, root):
-    apps, elements, modifiers, labels = [], collections.Counter(), collections.Counter(), collections.defaultdict(collections.Counter)
-    checks = collections.Counter()
-    for folder, what in APPS.items():
-        views = using = count = 0
-        for path, dirs, files in os.walk(os.path.join(root, folder)):
-            dirs[:] = [d for d in dirs if d not in SKIP]
-            for name in files:
-                if not name.endswith(VIEWS):
-                    continue
+def partials_for(name):
+    """The same rule as the site (playground/site/site.js, tokensFor)."""
+    found = glob.glob(os.path.join(root, "src", "**", "*.scss"), recursive=True)
+    return sorted(p for p in found if p.endswith(f"/_{name}.scss") or f"/{name}s/" in p)
+
+
+def defined_classes(paths):
+    """Each class that the partials can produce: `.name`, and `name` + each `&__x` or `&--x`."""
+    names, suffixes = set(), set()
+    for p in paths:
+        with open(p) as f:
+            css = SCSS_COMMENTS.sub("", f.read())
+        names |= set(re.findall(r"\.([A-Za-z][\w-]*)", css))
+        suffixes |= set(re.findall(r"&((?:__|--)[\w-]+)", css))
+    stems = set(names)
+    for _ in range(2):  # two levels of nesting: &__part { &--modifier }
+        stems |= {n + s for n in stems for s in suffixes}
+    return stems
+
+
+def markup_classes(path):
+    with open(path) as f:
+        html = f.read()
+    out = set()
+    for a, b in CLASS_ATTR.findall(html):
+        out |= set((a or b).split())
+    return out
+
+
+def block_of(cls):
+    return re.split(r"__|--", cls)[0]
+
+
+def named_for(block, name):
+    """`tab-container` is named for tabs, `select-tile` for select-tile-list, `filter-group` for filters."""
+    stem = name[:-1] if name.endswith("s") else name
+    return block == stem or block.startswith(stem + "-") or ("-" in block and stem.startswith(block + "-"))
+
+
+def app_classes(folder):
+    """Each class in the view templates of one repository."""
+    out = set()
+    for path, dirs, files in os.walk(folder):
+        dirs[:] = [d for d in dirs if d not in SKIP]
+        for name in files:
+            if name.endswith(VIEWS):
                 with open(os.path.join(path, name), errors="replace") as f:
                     source = COMMENTS.sub("", f.read())
-                views += 1
-                found = []
-                for el, attrs, after in TAG.findall(source):
-                    m = CLASS.search(attrs)
-                    if m and block in m.group(1).split():
-                        found.append((el.lower(), m.group(1).split(), attrs, " ".join(after.split())))
-                if not found:
-                    continue
-                using += 1
-                count += len(found)
-                per_view = collections.Counter()
-                for el, classes, attrs, label in found:
-                    elements[el] += 1
-                    mods = [c for c in classes if c.startswith(block + "--") and "@" not in c] or ["(none)"]
-                    for mod in mods:
-                        modifiers[mod] += 1
-                        per_view[mod] += 1
-                        # In-app style guide pages label their samples "Primary Button" and so on.
-                        if label and len(label) < 40 and not label.startswith("@") and not label.isdigit() and not label.endswith(" Button") and not re.search(r"[()<>{}=]", label):
-                            labels[mod][label] += 1
-                    if f"{block}--icon" in classes:
-                        checks["iconOnly"] += 1
-                        checks["iconOnlyWithLabel"] += bool(re.search(r"aria-label|title\s*=", attrs))
-                    if re.search(r"\bdisabled\b", attrs):
-                        checks["disabled"] += 1
-                        checks["disabledWithMessage"] += "data-disabled-message" in attrs
-                    checks["ariaPressed"] += "aria-pressed" in attrs
-                for mod in (f"{block}--primary", f"{block}--cta"):
-                    if per_view[mod]:
-                        checks[f"viewsWith{mod.split('--')[1].title()}"] += 1
-                        checks[f"viewsWithMoreThanOne{mod.split('--')[1].title()}"] += per_view[mod] > 1
-        apps.append({"repository": folder, "what": what, "views": views, "viewsUsing": using, "elements": count})
-    return {
-        "block": block,
-        "measured": datetime.date.today().isoformat(),
-        "method": "Counted in the view templates of six app repositories (Razor, cshtml, Flask HTML). Source templates, not rendered screens. Commented markup is ignored.",
-        "apps": apps,
-        "total": {k: sum(a[k] for a in apps) for k in ("views", "viewsUsing", "elements")},
-        "elements": dict(elements.most_common()),
-        "modifiers": [{"class": m, "uses": n, "labels": labels[m].most_common(8)} for m, n in modifiers.most_common()],
-        "checks": dict(checks),
-    }
+                for a, b in CLASS_ATTR.findall(source):
+                    out |= set((a or b).split())
+    return out
+
+
+def main():
+    apps_root = os.environ.get("CONFIGURE_APPS", os.path.dirname(root))
+    in_apps = {folder: app_classes(os.path.join(apps_root, folder)) for folder in APPS}
+
+    pages = {}
+    for group in GROUPS:
+        for path in sorted(glob.glob(os.path.join(root, "examples", group, "*.html"))):
+            name = os.path.basename(path)[:-5]
+            pages[f"{group}/{name}"] = markup_classes(path) & defined_classes(partials_for(name))
+
+    owners = collections.Counter(c for classes in pages.values() for c in classes)
+    result = {}
+    for page, classes in pages.items():
+        group, name = page.split("/")
+        own = {c for c in classes if named_for(block_of(c), name)}
+        if group == "forms":
+            own |= {c for c in classes if block_of(c) == "form-group" and (owners[c] == 1 or name == "form-group")}
+        former = set(FORMER.get(page, []))
+        repos = [folder for folder in APPS if (own | former) & in_apps[folder]]
+        result[page] = {
+            "classes": sorted(own),
+            "formerClasses": sorted(former),
+            "repositories": repos,
+            "apps": list(dict.fromkeys(APPS[r] for r in repos)),
+        }
+
+    out = os.path.join(root, "examples", "used-in.json")
+    with open(out, "w") as f:
+        json.dump({
+            "measured": datetime.date.today().isoformat(),
+            "method": "Each page lists the apps whose view templates (Razor, cshtml, Flask HTML) contain a class of the component. Source templates, not rendered screens. Commented markup is ignored.",
+            "pages": result,
+        }, f, indent=2)
+        f.write("\n")
+    print(f"{len(result)} pages -> {os.path.relpath(out, root)}")
+    if "--report" in sys.argv:
+        for page, r in result.items():
+            print(f"{page}: {', '.join(r['repositories']) or 'NONE'}  [{' '.join(sorted({block_of(c) for c in r['classes']})) or 'no classes'}{' + former' if r['formerClasses'] else ''}]")
 
 
 if __name__ == "__main__":
-    block, out = sys.argv[1], sys.argv[2]
-    here = os.path.dirname(os.path.abspath(__file__))
-    root = os.environ.get("CONFIGURE_APPS", os.path.join(here, "..", ".."))
-    result = audit(block, root)
-    with open(out, "w") as f:
-        json.dump(result, f, indent=2)
-        f.write("\n")
-    t = result["total"]
-    print(f"{block}: {t['elements']} elements in {t['viewsUsing']} of {t['views']} views -> {out}")
+    main()
