@@ -1,0 +1,286 @@
+<!--
+  @component Color
+  @group foundations
+  @source Configure.Client tokens/_colors.scss. The merge changed orange-500 and warning-100 for contrast
+  @partials src/tokens/_colors.scss, src/base/_root.scss, src/utilities/_color.scss
+  @summary Seven hues of 12 steps each, and eight roles that give a color a function. Components use the roles.
+-->
+<section data-heading="Palette" data-heading-note="The palette has seven hues. Each hue has 12 steps, from 025 (the lightest) to 900 (the darkest). Gray has one more step, 010. The name of a token is --color-, the hue and the step, for example --color-blue-400." data-example="The seven hues" data-description="Each swatch shows the step and the contrast of the color with white. The text in a swatch is white when white has a contrast of 4.5:1 or more on that color.">
+  <style>
+    /* For this demonstration only. These rules are not in the system. */
+    .color-demo { display: grid; gap: var(--space-100); }
+    .color-demo__row { display: grid; grid-template-columns: 4.5rem repeat(13, minmax(0, 1fr)); align-items: stretch; }
+    .color-demo__name { align-self: center; font-weight: 700; text-transform: capitalize; }
+    .color-demo__swatch { display: grid; align-content: space-between; gap: var(--space-050); min-height: 4rem; padding: var(--space-025); font-size: var(--fs-100); line-height: 1.2; }
+    .color-demo--roles .color-demo__row { grid-template-columns: 5.5rem repeat(8, minmax(0, 1fr)); }
+  </style>
+  <div class="color-demo">
+    <div class="color-demo__row">
+      <span class="color-demo__name">gray</span>
+      <div class="color-demo__swatch" style="background-color: var(--color-gray-010); color: var(--color-gray-900)"><b>010</b><span>1.03</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-gray-025); color: var(--color-gray-900)"><b>025</b><span>1.11</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-gray-050); color: var(--color-gray-900)"><b>050</b><span>1.41</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-gray-075); color: var(--color-gray-900)"><b>075</b><span>1.79</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-gray-100); color: var(--color-gray-900)"><b>100</b><span>2.30</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-gray-200); color: var(--color-gray-900)"><b>200</b><span>2.89</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-gray-300); color: var(--color-gray-900)"><b>300</b><span>3.96</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-gray-400); color: #fff"><b>400</b><span>5.25</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-gray-500); color: #fff"><b>500</b><span>6.69</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-gray-600); color: #fff"><b>600</b><span>8.73</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-gray-700); color: #fff"><b>700</b><span>11.02</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-gray-800); color: #fff"><b>800</b><span>13.35</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-gray-900); color: #fff"><b>900</b><span>15.76</span></div>
+    </div>
+    <div class="color-demo__row">
+      <span class="color-demo__name">red</span>
+      <div class="color-demo__swatch" style="background-color: var(--color-red-025); color: var(--color-gray-900)"><b>025</b><span>1.10</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-red-050); color: var(--color-gray-900)"><b>050</b><span>1.29</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-red-075); color: var(--color-gray-900)"><b>075</b><span>1.76</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-red-100); color: var(--color-gray-900)"><b>100</b><span>2.33</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-red-200); color: var(--color-gray-900)"><b>200</b><span>2.95</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-red-300); color: var(--color-gray-900)"><b>300</b><span>3.80</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-red-400); color: #fff"><b>400</b><span>4.82</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-red-500); color: #fff"><b>500</b><span>6.32</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-red-600); color: #fff"><b>600</b><span>8.35</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-red-700); color: #fff"><b>700</b><span>10.73</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-red-800); color: #fff"><b>800</b><span>13.70</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-red-900); color: #fff"><b>900</b><span>15.95</span></div>
+    </div>
+    <div class="color-demo__row">
+      <span class="color-demo__name">orange</span>
+      <div class="color-demo__swatch" style="background-color: var(--color-orange-025); color: var(--color-gray-900)"><b>025</b><span>1.14</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-orange-050); color: var(--color-gray-900)"><b>050</b><span>1.31</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-orange-075); color: var(--color-gray-900)"><b>075</b><span>1.57</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-orange-100); color: var(--color-gray-900)"><b>100</b><span>1.80</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-orange-200); color: var(--color-gray-900)"><b>200</b><span>2.19</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-orange-300); color: var(--color-gray-900)"><b>300</b><span>2.61</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-orange-400); color: var(--color-gray-900)"><b>400</b><span>3.09</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-orange-500); color: #fff"><b>500</b><span>4.68</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-orange-600); color: #fff"><b>600</b><span>6.15</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-orange-700); color: #fff"><b>700</b><span>8.80</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-orange-800); color: #fff"><b>800</b><span>11.76</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-orange-900); color: #fff"><b>900</b><span>14.60</span></div>
+    </div>
+    <div class="color-demo__row">
+      <span class="color-demo__name">yellow</span>
+      <div class="color-demo__swatch" style="background-color: var(--color-yellow-025); color: var(--color-gray-900)"><b>025</b><span>1.14</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-yellow-050); color: var(--color-gray-900)"><b>050</b><span>1.22</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-yellow-075); color: var(--color-gray-900)"><b>075</b><span>1.39</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-yellow-100); color: var(--color-gray-900)"><b>100</b><span>1.51</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-yellow-200); color: var(--color-gray-900)"><b>200</b><span>1.71</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-yellow-300); color: var(--color-gray-900)"><b>300</b><span>1.89</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-yellow-400); color: var(--color-gray-900)"><b>400</b><span>2.13</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-yellow-500); color: var(--color-gray-900)"><b>500</b><span>3.26</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-yellow-600); color: var(--color-gray-900)"><b>600</b><span>4.49</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-yellow-700); color: #fff"><b>700</b><span>7.00</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-yellow-800); color: #fff"><b>800</b><span>9.43</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-yellow-900); color: #fff"><b>900</b><span>13.86</span></div>
+    </div>
+    <div class="color-demo__row">
+      <span class="color-demo__name">green</span>
+      <div class="color-demo__swatch" style="background-color: var(--color-green-025); color: var(--color-gray-900)"><b>025</b><span>1.17</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-green-050); color: var(--color-gray-900)"><b>050</b><span>1.28</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-green-075); color: var(--color-gray-900)"><b>075</b><span>1.67</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-green-100); color: var(--color-gray-900)"><b>100</b><span>2.22</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-green-200); color: var(--color-gray-900)"><b>200</b><span>2.74</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-green-300); color: var(--color-gray-900)"><b>300</b><span>3.71</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-green-400); color: #fff"><b>400</b><span>5.08</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-green-500); color: #fff"><b>500</b><span>7.01</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-green-600); color: #fff"><b>600</b><span>9.15</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-green-700); color: #fff"><b>700</b><span>10.93</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-green-800); color: #fff"><b>800</b><span>13.62</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-green-900); color: #fff"><b>900</b><span>16.52</span></div>
+    </div>
+    <div class="color-demo__row">
+      <span class="color-demo__name">blue</span>
+      <div class="color-demo__swatch" style="background-color: var(--color-blue-025); color: var(--color-gray-900)"><b>025</b><span>1.13</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-blue-050); color: var(--color-gray-900)"><b>050</b><span>1.35</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-blue-075); color: var(--color-gray-900)"><b>075</b><span>1.78</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-blue-100); color: var(--color-gray-900)"><b>100</b><span>2.28</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-blue-200); color: var(--color-gray-900)"><b>200</b><span>2.96</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-blue-300); color: var(--color-gray-900)"><b>300</b><span>4.04</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-blue-400); color: #fff"><b>400</b><span>5.24</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-blue-500); color: #fff"><b>500</b><span>6.88</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-blue-600); color: #fff"><b>600</b><span>8.85</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-blue-700); color: #fff"><b>700</b><span>11.77</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-blue-800); color: #fff"><b>800</b><span>14.17</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-blue-900); color: #fff"><b>900</b><span>16.27</span></div>
+    </div>
+    <div class="color-demo__row">
+      <span class="color-demo__name">purple</span>
+      <div class="color-demo__swatch" style="background-color: var(--color-purple-025); color: var(--color-gray-900)"><b>025</b><span>1.15</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-purple-050); color: var(--color-gray-900)"><b>050</b><span>1.36</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-purple-075); color: var(--color-gray-900)"><b>075</b><span>1.80</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-purple-100); color: var(--color-gray-900)"><b>100</b><span>2.35</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-purple-200); color: var(--color-gray-900)"><b>200</b><span>2.99</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-purple-300); color: var(--color-gray-900)"><b>300</b><span>3.77</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-purple-400); color: #fff"><b>400</b><span>5.43</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-purple-500); color: #fff"><b>500</b><span>6.81</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-purple-600); color: #fff"><b>600</b><span>8.61</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-purple-700); color: #fff"><b>700</b><span>10.87</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-purple-800); color: #fff"><b>800</b><span>13.43</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-purple-900); color: #fff"><b>900</b><span>16.02</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-heading="Roles" data-heading-note="A role gives a color a function: an intent, text or a link. A role token points to a step of a hue, so one change to the role changes each component that uses it. Components use the roles. The source refers to a role token 373 times and to a hue token 70 times, and gray has 56 of the 70. The counts do not include the rules that a Sass loop writes." data-example="Intents" data-description="Each swatch shows the step of the role, the hue token that it points to, and the contrast with white. Secondary has its own values.">
+  <style>
+    /* For this demonstration only. These rules are not in the system. */
+    .color-demo { display: grid; gap: var(--space-100); }
+    .color-demo__row { display: grid; grid-template-columns: 4.5rem repeat(13, minmax(0, 1fr)); align-items: stretch; }
+    .color-demo__name { align-self: center; font-weight: 700; text-transform: capitalize; }
+    .color-demo__swatch { display: grid; align-content: space-between; gap: var(--space-050); min-height: 4rem; padding: var(--space-025); font-size: var(--fs-100); line-height: 1.2; }
+    .color-demo--roles .color-demo__row { grid-template-columns: 5.5rem repeat(8, minmax(0, 1fr)); }
+  </style>
+  <div class="color-demo color-demo--roles">
+    <div class="color-demo__row">
+      <span class="color-demo__name">primary</span>
+      <div class="color-demo__swatch" style="background-color: var(--color-primary-025); color: var(--color-gray-900)"><b>025</b><span>orange-025</span><span>1.14</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-primary-050); color: var(--color-gray-900)"><b>050</b><span>orange-050</span><span>1.31</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-primary-100); color: var(--color-gray-900)"><b>100</b><span>orange-200</span><span>2.19</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-primary-400); color: var(--color-gray-900)"><b>400</b><span>orange-400</span><span>3.09</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-primary-500); color: #fff"><b>500</b><span>orange-500</span><span>4.68</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-primary-600); color: #fff"><b>600</b><span>orange-600</span><span>6.15</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-primary-700); color: #fff"><b>700</b><span>orange-700</span><span>8.80</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-primary-800); color: #fff"><b>800</b><span>orange-800</span><span>11.76</span></div>
+    </div>
+    <div class="color-demo__row">
+      <span class="color-demo__name">secondary</span>
+      <div class="color-demo__swatch" style="background-color: var(--color-secondary-025); color: var(--color-gray-900)"><b>025</b><span>own value</span><span>1.13</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-secondary-050); color: var(--color-gray-900)"><b>050</b><span>own value</span><span>1.66</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-secondary-100); color: var(--color-gray-900)"><b>100</b><span>own value</span><span>2.48</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-secondary-400); color: #fff"><b>400</b><span>own value</span><span>7.24</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-secondary-500); color: #fff"><b>500</b><span>own value</span><span>9.72</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-secondary-700); color: #fff"><b>700</b><span>own value</span><span>13.48</span></div>
+    </div>
+    <div class="color-demo__row">
+      <span class="color-demo__name">success</span>
+      <div class="color-demo__swatch" style="background-color: var(--color-success-025); color: var(--color-gray-900)"><b>025</b><span>green-025</span><span>1.17</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-success-050); color: var(--color-gray-900)"><b>050</b><span>green-050</span><span>1.28</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-success-100); color: var(--color-gray-900)"><b>100</b><span>green-200</span><span>2.74</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-success-400); color: #fff"><b>400</b><span>green-400</span><span>5.08</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-success-500); color: #fff"><b>500</b><span>green-500</span><span>7.01</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-success-700); color: #fff"><b>700</b><span>green-700</span><span>10.93</span></div>
+    </div>
+    <div class="color-demo__row">
+      <span class="color-demo__name">warning</span>
+      <div class="color-demo__swatch" style="background-color: var(--color-warning-025); color: var(--color-gray-900)"><b>025</b><span>yellow-025</span><span>1.14</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-warning-050); color: var(--color-gray-900)"><b>050</b><span>yellow-050</span><span>1.22</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-warning-100); color: var(--color-gray-900)"><b>100</b><span>yellow-400</span><span>2.13</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-warning-400); color: var(--color-gray-900)"><b>400</b><span>yellow-500</span><span>3.26</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-warning-500); color: var(--color-gray-900)"><b>500</b><span>yellow-600</span><span>4.49</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-warning-700); color: #fff"><b>700</b><span>yellow-700</span><span>7.00</span></div>
+    </div>
+    <div class="color-demo__row">
+      <span class="color-demo__name">danger</span>
+      <div class="color-demo__swatch" style="background-color: var(--color-danger-025); color: var(--color-gray-900)"><b>025</b><span>red-025</span><span>1.10</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-danger-050); color: var(--color-gray-900)"><b>050</b><span>red-050</span><span>1.29</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-danger-100); color: var(--color-gray-900)"><b>100</b><span>red-100</span><span>2.33</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-danger-400); color: #fff"><b>400</b><span>red-400</span><span>4.82</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-danger-500); color: #fff"><b>500</b><span>red-500</span><span>6.32</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-danger-700); color: #fff"><b>700</b><span>red-700</span><span>10.73</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-danger-800); color: #fff"><b>800</b><span>red-800</span><span>13.70</span></div>
+    </div>
+    <div class="color-demo__row">
+      <span class="color-demo__name">info</span>
+      <div class="color-demo__swatch" style="background-color: var(--color-info-025); color: var(--color-gray-900)"><b>025</b><span>blue-025</span><span>1.13</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-info-050); color: var(--color-gray-900)"><b>050</b><span>blue-050</span><span>1.35</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-info-100); color: var(--color-gray-900)"><b>100</b><span>blue-100</span><span>2.28</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-info-400); color: #fff"><b>400</b><span>blue-400</span><span>5.24</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-info-500); color: #fff"><b>500</b><span>blue-500</span><span>6.88</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-info-700); color: #fff"><b>700</b><span>blue-700</span><span>11.77</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-example="Text and link" data-description="The text role points to gray. The link role points to the info role, which points to blue.">
+  <style>
+    /* For this demonstration only. These rules are not in the system. */
+    .color-demo { display: grid; gap: var(--space-100); }
+    .color-demo__row { display: grid; grid-template-columns: 4.5rem repeat(13, minmax(0, 1fr)); align-items: stretch; }
+    .color-demo__name { align-self: center; font-weight: 700; text-transform: capitalize; }
+    .color-demo__swatch { display: grid; align-content: space-between; gap: var(--space-050); min-height: 4rem; padding: var(--space-025); font-size: var(--fs-100); line-height: 1.2; }
+    .color-demo--roles .color-demo__row { grid-template-columns: 5.5rem repeat(8, minmax(0, 1fr)); }
+  </style>
+  <div class="color-demo color-demo--roles">
+    <div class="color-demo__row">
+      <span class="color-demo__name">text</span>
+      <div class="color-demo__swatch" style="background-color: var(--color-text-025); color: var(--color-gray-900)"><b>025</b><span>gray-300</span><span>3.96</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-text-050); color: #fff"><b>050</b><span>gray-400</span><span>5.25</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-text-100); color: #fff"><b>100</b><span>gray-500</span><span>6.69</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-text-400); color: #fff"><b>400</b><span>gray-600</span><span>8.73</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-text-700); color: #fff"><b>700</b><span>gray-700</span><span>11.02</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-text-900); color: #fff"><b>900</b><span>gray-800</span><span>13.35</span></div>
+    </div>
+    <div class="color-demo__row">
+      <span class="color-demo__name">link</span>
+      <div class="color-demo__swatch" style="background-color: var(--color-link-025); color: var(--color-gray-900)"><b>025</b><span>info-025</span><span>1.13</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-link-050); color: var(--color-gray-900)"><b>050</b><span>info-050</span><span>1.35</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-link-100); color: var(--color-gray-900)"><b>100</b><span>info-100</span><span>2.28</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-link-400); color: #fff"><b>400</b><span>info-400</span><span>5.24</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-link-500); color: #fff"><b>500</b><span>info-500</span><span>6.88</span></div>
+      <div class="color-demo__swatch" style="background-color: var(--color-link-700); color: #fff"><b>700</b><span>info-700</span><span>11.77</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-heading="Text colors" data-heading-note="The six text colors are steps of gray. The step sets how much contrast the text has with a white surface." data-example="Text on white" data-description="Small text must have a contrast of 4.5:1 or more. --color-text-025 has less, so use it for icons and large text only.">
+  <div class="table table--condensed">
+    <table>
+      <thead><tr><th>Token</th><th>Points to</th><th>Contrast with white</th><th>Use for</th><th>Sample</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>--color-text-025</code></td>
+          <td><code>gray-300</code></td>
+          <td>3.96:1</td>
+          <td>Icons and large text only</td>
+          <td class="u-color-text-025">Rooftop unit, 5 ton</td>
+        </tr>
+        <tr>
+          <td><code>--color-text-050</code></td>
+          <td><code>gray-400</code></td>
+          <td>5.25:1</td>
+          <td>Small text</td>
+          <td class="u-color-text-050">Rooftop unit, 5 ton</td>
+        </tr>
+        <tr>
+          <td><code>--color-text-100</code></td>
+          <td><code>gray-500</code></td>
+          <td>6.69:1</td>
+          <td>Small text</td>
+          <td class="u-color-text-100">Rooftop unit, 5 ton</td>
+        </tr>
+        <tr>
+          <td><code>--color-text-400</code></td>
+          <td><code>gray-600</code></td>
+          <td>8.73:1</td>
+          <td>Small text</td>
+          <td class="u-color-text-400">Rooftop unit, 5 ton</td>
+        </tr>
+        <tr>
+          <td><code>--color-text-700</code></td>
+          <td><code>gray-700</code></td>
+          <td>11.02:1</td>
+          <td>Small text</td>
+          <td class="u-color-text-700">Rooftop unit, 5 ton</td>
+        </tr>
+        <tr>
+          <td><code>--color-text-900</code></td>
+          <td><code>gray-800</code></td>
+          <td>13.35:1</td>
+          <td>Small text</td>
+          <td class="u-color-text-900">Rooftop unit, 5 ton</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section data-heading="Utility classes" data-heading-note="Each token has a class that sets the color of text: u-color-, the hue or the role, and the step. The class does not change the color while the pointer is on a link or a button." data-example="Text color" data-description="u-color-text-050 gives muted small text. The intent classes give the color of an intent to text or to an icon.">
+  <div class="flex flex--column flex--gap-050">
+    <p>Northline SQ-120 inline fan <span class="u-color-text-050">· 2 suppliers</span></p>
+    <p class="u-color-success-400"><i class="fa-regular fa-circle-check" aria-hidden="true"></i> In stock</p>
+    <p class="u-color-danger-400"><i class="fa-regular fa-circle-exclamation" aria-hidden="true"></i> Discontinued</p>
+  </div>
+</section>

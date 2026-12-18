@@ -132,7 +132,8 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 ### Stage 2: Complete the source
 
 - [x] Example pages for the 18 components without one (2026-12-17). Seven partials had an `EXAMPLE` comment. The markup of the others comes from the views of Configure.Client. All 48 example files have a page in the prototype
-- [ ] Token and typography pages: Color, Typography, Spacing and Elevation. Use the Motion page as the model
+- [ ] Token and typography pages: Typography, Spacing and Elevation. Use the Motion and Color pages as the model
+- [x] Color page (2026-12-18): `examples/foundations/color.html` and `color.md`. It shows the seven hues, the eight roles with the hue step that each one points to, the six text colors with their contrast on white, the `u-color-*` classes, and the contrast rules from decisions 1, 2, 3, 10 and 11. Each swatch has its contrast with white, calculated from the built tokens. The swatches and the numbers are written into the file, so make the page again when a color changes. In stage 3 the generator makes them from `src/tokens/_colors.scss`. The source refers to a role token 373 times and to a hue token 70 times
 - [x] Motion page (2026-12-18): `examples/foundations/motion.html` and `motion.md`. It shows the multiples of `--transition-duration` that the source uses, the eight easing curves with the partials that use each one, two transitions, a link to the Animations page, the two times that do not use the token, and the reduced motion rule. The source uses four of the eight curves. In the prototype, a file in `examples/foundations/` gets a link in the Foundations list, names its partials with `@partials`, and has no "Tokens" part. The guidance file of a page can have an `## Exceptions` part
 - [x] Read ASD-STE100 Issue 9 and write the working rules for this project: [`writing.md`](writing.md)
 - [ ] Finish the list of technical names in `writing.md` as new terms come up
