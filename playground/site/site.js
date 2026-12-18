@@ -75,6 +75,30 @@ function roomForTooltips(win, body) {
   if (need > 0) body.style.paddingTop = `${parseFloat(win.getComputedStyle(body).paddingTop) + Math.ceil(need)}px`;
 }
 
+// A popover panel opens above its trigger and can be wider than it. In an
+// example the trigger is at the top left of the frame, and the frame cuts the
+// panel. Give the frame room above and at the start for each panel.
+function roomForPopovers(win, body) {
+  const EDGE = 12; // room for the shadow of the panel
+  let top = 0, left = 0, right = 0;
+  for (const panel of body.querySelectorAll(".popover__panel")) {
+    // The panel of a closed <details> has no box. Open it to measure it.
+    const details = panel.closest("details:not([open])");
+    if (details) details.open = true;
+    const rect = panel.getBoundingClientRect();
+    // At rest the panel is lower than when it is open.
+    const rest = parseFloat(win.getComputedStyle(panel).translate.split(" ")[1]) || 0;
+    if (details) details.open = false;
+    top = Math.max(top, EDGE - (rect.top - rest));
+    left = Math.max(left, EDGE - rect.left);
+    right = Math.max(right, rect.right + EDGE - win.innerWidth);
+  }
+  const style = win.getComputedStyle(body);
+  if (top > 0) body.style.paddingTop = `${parseFloat(style.paddingTop) + Math.ceil(top)}px`;
+  if (left > 0) body.style.paddingLeft = `${parseFloat(style.paddingLeft) + Math.ceil(left)}px`;
+  if (right > 0) body.style.paddingRight = `${parseFloat(style.paddingRight) + Math.ceil(right)}px`;
+}
+
 function mountFrame(section, label) {
   const figure = document.createElement("div");
   figure.className = "frame";
@@ -88,6 +112,7 @@ function mountFrame(section, label) {
       const body = iframe.contentDocument.body;
       const fit = () => { iframe.style.height = `${Math.ceil(body.getBoundingClientRect().height)}px`; };
       new ResizeObserver(fit).observe(body);
+      roomForPopovers(iframe.contentWindow, body);
       roomForTooltips(iframe.contentWindow, body);
       fit();
     });
