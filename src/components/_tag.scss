@@ -15,9 +15,14 @@
 
 .tag-container {
   @include flex();
+  // Each tag keeps its own height. Without this, a small tag grows to the
+  // height of the tallest tag in its row.
+  align-items: center;
   gap: var(--space-050) var(--space-050);
   margin: 0;
   padding: 0;
+  // An item that holds a tag button is a plain li, which shows a bullet.
+  list-style: none;
 }
 
 @mixin tag {
@@ -90,8 +95,12 @@
   opacity: 1;
 }
 
+// The small tag sets its text in one line height, which makes it 4px lower
+// than the default tag (24px and 28px). In Atlas the default tag was 2rem and
+// this was the 1.5rem version. Configure.Client made the default 1.5rem and
+// did not change this rule.
 .tag--sm {
-  min-height: 1.5rem;
+  min-height: var(--space-150);
   line-height: 1;
 }
 
