@@ -1,10 +1,10 @@
 <!--
-  @component Entrance animations
+  @component Animations
   @group utilities
   @source Atlas · tokens/_animation.css (fade-in-slide-up, fade-in-scale-up)
-  @summary One-shot entrance animations for content that arrives after the page. They run once on render and are cut to an instant under reduced motion.
+  @summary Two utility classes for content that arrives after the page, and the animations that are part of the components. Reduced motion cuts each one to an instant.
 -->
-<section data-example="Fade in, slide up" data-description="u-fade-in-slide-up rises a short way into place. Stagger a list with animation-delay in multiples of --transition-duration; each item stays hidden until its delay runs out.">
+<section data-replay data-example="Fade in, slide up" data-description="u-fade-in-slide-up rises a short way into place. Stagger a list with animation-delay in multiples of --transition-duration. Each item stays hidden until its delay runs out.">
   <div class="grid grid--responsive">
     <article class="tile u-fade-in-slide-up">
       <div>
@@ -30,10 +30,185 @@
   </div>
 </section>
 
-<section data-example="Fade in, scale up" data-description="u-fade-in-scale-up grows from half size. Keep it for small things that should catch the eye, like a count that just changed.">
+<section data-replay data-example="Fade in, scale up" data-description="u-fade-in-scale-up grows from half size. Keep it for small things that must catch the eye, like a count that just changed.">
   <a class="button" href="/cart">
     <i class="fa-regular fa-cart-shopping" aria-hidden="true"></i>
     Cart
     <span class="counter u-fade-in-scale-up">3</span>
   </a>
+</section>
+
+<section data-replay data-heading="Animations in components" data-heading-note="These animations are part of a component. You do not add a class for them. Each example shows the animation and gives a link to the page of the component. Reduced motion cuts each one to an instant." data-page="components/alert|Alert" data-example="Alert" data-description="An alert fades in, grows from half size and moves down a short way (alert-in). Its text fades in after that (alert-text-in).">
+  <div class="flex flex--column">
+    <div class="alert alert--success"><i class="alert__icon fa-regular fa-circle-check"></i><p class="alert__text">Purchase order PO-2291 was sent.</p></div>
+    <div class="alert alert--warning"><i class="alert__icon fa-regular fa-triangle-exclamation"></i><p class="alert__text">2 products have lead times over 6 weeks.</p></div>
+  </div>
+</section>
+
+<section data-replay data-page="components/accordion|Accordion" data-example="Accordion" data-description="The content of an accordion fades in and grows to its height when the accordion opens (open, grow-in). Close the accordion and open it again to see the animation.">
+  <details class="accordion" open>
+    <summary class="accordion__summary">Shipping and lead times</summary>
+    <div class="accordion__content-container"><p class="accordion__content">Most in-stock items ship within 2 business days. Made-to-order products ship 4–6 weeks after the purchase order is approved.</p></div>
+  </details>
+</section>
+
+<section data-replay data-stage="app" data-page="components/chat|Chat" data-example="Chat message" data-description="A new message moves into view from below (messageIn). The text of the message follows after a short delay.">
+  <div class="card" style="max-width: 44rem">
+    <section class="card__body">
+      <div class="chat">
+        <div class="chat__message">
+          <div class="avatar avatar--sm u-mt-025">
+            <img src="" alt="" role="presentation" data-fallback-icon="user">
+          </div>
+          <span class="chat__message-body">
+            <p class="chat__message-title u-mt-100">Me</p>
+            <div class="chat__message-text">I need a 5 ton rooftop unit with gas heat for a retail store.</div>
+          </span>
+        </div>
+        <div class="chat__message">
+          <div class="avatar avatar--sm u-mt-025">
+            <img src="assets/images/configure-icon.png" alt="Configure">
+          </div>
+          <span class="chat__message-body">
+            <p class="chat__message-title u-mt-100">Configure</p>
+            <div class="chat__message-text">Two series match that request. The 48FC ships in 3 weeks and the 48GC ships in 6 weeks.</div>
+          </span>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section data-replay data-page="components/tooltip|Tooltip" data-example="Confirmation tooltip" data-description="tooltip--alert shows the tooltip for 2 seconds after a click, then hides it (tooltip-alert). Click the button to see the animation.">
+  <div class="flex" style="padding-top: var(--space-300)">
+    <button class="button tooltip tooltip--success tooltip--alert" aria-label="Copied to clipboard">Copy link</button>
+  </div>
+</section>
+
+<section data-replay data-stage="tall" data-page="components/modal|Modal" data-example="Modal opens" data-description="The overlay fades in (overlayIn) and the dialog moves up into place (modalIn).">
+  <div class="modal-container">
+    <div class="modal-close-overlay"></div>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="an-open-title">
+      <header class="modal__header">
+        <h2 id="an-open-title" class="modal__title">Share price list</h2>
+        <button class="button button--icon modal__close" aria-label="Close"><i class="fa-regular fa-xmark"></i></button>
+      </header>
+      <section class="modal__body"><p>Anyone with the link can view Series pricing for LX louvers until Jan 31.</p></section>
+      <footer class="modal__footer"><button class="button button--primary">Copy link</button><button class="button">Cancel</button></footer>
+    </div>
+  </div>
+</section>
+
+<section data-replay data-stage="tall" data-page="components/modal|Modal" data-example="Modal closes" data-description="Add modal-container--closing. The dialog moves up and fades out (modalOut) and the overlay fades out (overlayOut). Then the app removes the container. The frame is empty after the animation.">
+  <div class="modal-container modal-container--closing">
+    <div class="modal-close-overlay"></div>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="an-close-title">
+      <header class="modal__header">
+        <h2 id="an-close-title" class="modal__title">Share price list</h2>
+        <button class="button button--icon modal__close" aria-label="Close"><i class="fa-regular fa-xmark"></i></button>
+      </header>
+      <section class="modal__body"><p>Anyone with the link can view Series pricing for LX louvers until Jan 31.</p></section>
+      <footer class="modal__footer"><button class="button button--primary">Copy link</button><button class="button">Cancel</button></footer>
+    </div>
+  </div>
+</section>
+
+<section data-replay data-stage="tall" data-page="components/modal|Modal" data-example="Side panel opens" data-description="With modal-container--fixed-right, the dialog moves in from the right edge (fixedModalIn).">
+  <div class="modal-container modal-container--fixed-right">
+    <div class="modal-close-overlay"></div>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="an-panel-open-title">
+      <header class="modal__header">
+        <h2 id="an-panel-open-title" class="modal__title">Order PO-2291</h2>
+        <button class="button button--icon modal__close" aria-label="Close"><i class="fa-regular fa-xmark"></i></button>
+      </header>
+      <section class="modal__body"><p>Anyone with the link can view Series pricing for LX louvers until Jan 31.</p></section>
+      <footer class="modal__footer"><button class="button button--primary">Copy link</button><button class="button">Cancel</button></footer>
+    </div>
+  </div>
+</section>
+
+<section data-replay data-stage="tall" data-page="components/modal|Modal" data-example="Side panel closes" data-description="Add modal-container--closing. The panel moves out to the right (fixedModalOut) and the overlay fades out after it.">
+  <div class="modal-container modal-container--fixed-right modal-container--closing">
+    <div class="modal-close-overlay"></div>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="an-panel-close-title">
+      <header class="modal__header">
+        <h2 id="an-panel-close-title" class="modal__title">Order PO-2291</h2>
+        <button class="button button--icon modal__close" aria-label="Close"><i class="fa-regular fa-xmark"></i></button>
+      </header>
+      <section class="modal__body"><p>Anyone with the link can view Series pricing for LX louvers until Jan 31.</p></section>
+      <footer class="modal__footer"><button class="button button--primary">Copy link</button><button class="button">Cancel</button></footer>
+    </div>
+  </div>
+</section>
+
+<section data-replay data-stage="tall" data-example="Navigation drawer" data-description="On a small screen, the menu moves in from the right edge (drawerSlide) and the overlay fades in (overlayIn). The Navbar has no page at this time.">
+  <div class="nav-drawer-container">
+    <div class="nav-drawer-overlay"></div>
+    <section class="nav-drawer">
+      <header class="nav-drawer__header">
+        <h2>Menu</h2>
+        <button class="button button--icon button--icon-label-bottom" aria-label="Close"><i class="fa-regular fa-xmark"></i></button>
+      </header>
+      <ul class="nav-list nav-list--mobile">
+        <li class="nav-list-item"><a class="nav-link" href="/promotions">Promotions</a></li>
+        <li class="nav-list-item"><a class="nav-link" href="/orders">Orders <span class="counter">2</span></a></li>
+        <li class="nav-list-item"><a class="nav-link" href="/projects">Projects</a></li>
+      </ul>
+    </section>
+  </div>
+</section>
+
+<section data-replay data-page="components/loading-spinner|Loading spinner" data-example="Loading spinner" data-description="The spinner waits a moment and then fades in (spinnerIn). The nine squares get larger and smaller in a wave that repeats (loadingSpinnerGridScaleDelay).">
+  <div class="loading-spinner-container" role="status" aria-label="Loading">
+    <div class="loading-spinner-grid">
+      <div class="loading-spinner loading-spinner1"></div>
+      <div class="loading-spinner loading-spinner2"></div>
+      <div class="loading-spinner loading-spinner3"></div>
+      <div class="loading-spinner loading-spinner4"></div>
+      <div class="loading-spinner loading-spinner5"></div>
+      <div class="loading-spinner loading-spinner6"></div>
+      <div class="loading-spinner loading-spinner7"></div>
+      <div class="loading-spinner loading-spinner8"></div>
+      <div class="loading-spinner loading-spinner9"></div>
+    </div>
+  </div>
+</section>
+
+<section data-page="components/skeleton|Skeleton" data-example="Skeleton" data-description="A light band moves across each skeleton and repeats (skeleton-shimmer).">
+  <div aria-hidden="true">
+    <h3><span class="skeleton skeleton--text skeleton--half"></span></h3>
+    <span class="skeleton skeleton--text"></span>
+    <span class="skeleton skeleton--text"></span>
+    <span class="skeleton skeleton--text skeleton--three-quarters"></span>
+  </div>
+</section>
+
+<section data-stage="app" data-page="components/activity-feed|Activity feed" data-example="Activity feed celebration" data-description="The fill of a celebration item moves slowly and repeats (activity-feed-shimmer). Give neighboring items different --activity-feed-offset values so that they do not move in step.">
+  <div class="card">
+    <ol class="activity-feed__list">
+      <li class="activity-feed__item activity-feed__item--celebration" style="--activity-feed-offset: 0">
+        <div class="activity-feed__intro">
+          <div class="avatar avatar--sm avatar--flag">
+            <i class="fa-regular fa-user-group" aria-hidden="true"></i>
+            <span class="counter">12</span>
+          </div>
+        </div>
+        <div class="activity-feed__content">
+          <div class="activity-feed__description">
+            <span class="activity-feed__title">12 contractors viewed your storefront this week</span>
+            <span>Your VRF heat pump series appeared in 48 product searches.</span>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section data-replay data-stage="app" data-example="Page content" data-description="The main element of a page grows and fades in when the page loads (mainLoading). The app adds the loading class to main while a page loads and removes it when the page is ready.">
+  <main>
+    <div class="card">
+      <header class="card__header"><h1 class="card__title">Orders</h1></header>
+      <section class="card__body"><p>12 open orders. 3 are ready to ship.</p></section>
+    </div>
+  </main>
 </section>

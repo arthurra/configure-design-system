@@ -21,7 +21,7 @@ function parseExample(html) {
   const header = [...doc.body.childNodes].find((n) => n.nodeType === 8)?.textContent ?? "";
   const meta = Object.fromEntries([...header.matchAll(/@(\w+)\s+(.+)/g)].map((m) => [m[1], m[2].trim()]));
   const sections = [...doc.querySelectorAll("section[data-example]")].map((s) => ({
-    name: s.dataset.example, description: s.dataset.description ?? "", stage: s.dataset.stage ?? "", width: Number(s.dataset.width) || 0, html: s.innerHTML,
+    name: s.dataset.example, description: s.dataset.description ?? "", stage: s.dataset.stage ?? "", width: Number(s.dataset.width) || 0, heading: s.dataset.heading ?? "", headingNote: s.dataset.headingNote ?? "", page: s.dataset.page ?? "", replay: "replay" in s.dataset, html: s.innerHTML,
   }));
   return { meta, sections };
 }
@@ -294,8 +294,22 @@ async function component() {
   for (const s of sections) {
     const el = document.createElement("div");
     el.className = "example";
-    el.innerHTML = `<h3 id="example-${slug(s.name)}">${esc(s.name)}</h3>${s.description ? `<p class="example__note">${esc(s.description)}</p>` : ""}`;
-    el.append(mountFrame(s, `Live example: ${s.name}`));
+    // data-heading starts a new part of the page before this example.
+    if (s.heading) list.insertAdjacentHTML("beforeend", `<h2 id="${slug(s.heading)}">${esc(s.heading)}</h2>${s.headingNote ? `<p class="prose">${esc(s.headingNote)}</p>` : ""}`);
+    // data-page="group/name|Label" adds a link to the page of the component.
+    const [pageId, pageLabel] = s.page.split("|");
+    const pageLink = pageId ? ` <a href="component.html?c=${esc(pageId)}">${esc(pageLabel ?? pageId)} page</a>` : "";
+    el.innerHTML = `<h3 id="example-${slug(s.name)}">${esc(s.name)}</h3>${s.description || pageLink ? `<p class="example__note">${esc(s.description)}${pageLink}</p>` : ""}`;
+    const frame = mountFrame(s, `Live example: ${s.name}`);
+    el.append(frame);
+    // data-replay adds a button that loads the frame again, so that an
+    // animation that runs one time can be seen again.
+    if (s.replay) {
+      const replay = document.createElement("button");
+      replay.type = "button"; replay.className = "action action--quiet action--sm example__replay"; replay.textContent = "Replay";
+      replay.addEventListener("click", () => { const f = frame.querySelector("iframe"); f.srcdoc = f.srcdoc; });
+      el.querySelector("h3").after(replay);
+    }
     const code = dedent(s.html);
     el.insertAdjacentHTML("beforeend", `<details class="code"><summary>${CHEVRON} Code</summary><div class="code__body"><pre tabindex="0"><code>${esc(code)}</code></pre><button class="action action--quiet action--sm" type="button" data-copy>Copy</button></div></details>`);
     el.querySelector("[data-copy]").addEventListener("click", async (e) => {

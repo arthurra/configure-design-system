@@ -159,6 +159,9 @@ code, kbd, pre { font-family: var(--site-ff-mono); font-weight: 500; font-size: 
 .page th { color: var(--site-ink-2); font-weight: 500; border-bottom-color: var(--site-ink); white-space: nowrap; }
 .page td:first-child:has(code) { white-space: nowrap; }
 
+.example:has(> .example__replay) { position: relative; }
+.example__replay { position: absolute; top: 0; right: 0; }
+.example:has(> .example__replay) > h3 { padding-right: 6rem; }
 .example__note { max-width: var(--site-measure); margin-top: var(--space-025); color: var(--site-ink-2); }
 .example .frame { margin-top: var(--space-100); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .page__back { margin-bottom: var(--space-050); font-size: var(--fs-200); color: var(--site-ink-2); }
