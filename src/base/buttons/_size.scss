@@ -1,6 +1,7 @@
 .button--sm {
   --button-height: calc(var(--input-height) - var(--space-050));
   padding: 0 var(--space-050);
+  --button-counter-pull: calc(var(--space-025) * -1);
   border-radius: var(--space-100);
 }
 

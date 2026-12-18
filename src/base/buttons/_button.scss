@@ -103,7 +103,10 @@
     gap: var(--space-025);
     height: var(--space-150);
     min-width: var(--space-150);
-    margin-inline-end: calc(var(--space-100) * -1);
+    // Pulls the counter into the end padding of the button. The value is
+    // for the default padding (--space-150). button--sm has less padding
+    // and sets a smaller pull, or the counter went past the button's edge.
+    margin-inline-end: var(--button-counter-pull, calc(var(--space-100) * -1));
     padding: 0 var(--space-050);
     color: #fff;
     background-color: var(--color-text-050); // text-025 was 3.96:1. Decision 3B.
