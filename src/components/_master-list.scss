@@ -49,9 +49,22 @@ or role="tablist", use aria-selected="true" instead.
   padding: 0;
   overflow-y: auto;
   list-style: none;
+  // The end corners follow the container. Without this, the fill of the last
+  // row goes past the round corners of a card.
+  border-end-start-radius: var(--master-list-end-radius, 0);
+  border-end-end-radius: var(--master-list-end-radius, 0);
+
+  .card > &:last-child {
+    --master-list-end-radius: var(--border-radius-700);
+  }
 
   &__item:not(:last-child) {
     border-bottom: var(--border);
+  }
+
+  &__item:last-child > &__button {
+    border-end-start-radius: var(--master-list-end-radius, 0);
+    border-end-end-radius: var(--master-list-end-radius, 0);
   }
 
   &__button {
