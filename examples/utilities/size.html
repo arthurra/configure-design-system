@@ -1,0 +1,18 @@
+<!--
+  @component Size
+  @group utilities
+  @partials src/utilities/_size.scss
+  @source Configure.Client · utilities/_size.scss
+  @summary Classes that make an element as wide as its container.
+-->
+<section data-example="Full width" data-description="u-full-width makes the element 100% wide. The second button has the class.">
+  <div style="max-width: 24rem">
+    <button class="button u-mb-100">Request a quote</button>
+    <button class="button button--primary u-full-width">Request a quote</button>
+  </div>
+</section>
+<section data-stage="tall" data-height="8rem" data-width="390" data-example="Full width on a smaller screen" data-description="u-mobile-full-width makes the element 100% wide at 65em or less. On a wider screen the element keeps its width.">
+  <div style="padding: var(--space-150)">
+    <button class="button button--primary u-mobile-full-width">Request a quote</button>
+  </div>
+</section>

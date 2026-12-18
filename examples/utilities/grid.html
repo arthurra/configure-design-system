@@ -1,0 +1,47 @@
+<!--
+  @component Grid
+  @group utilities
+  @source Configure.Client · utilities/_grid.scss
+  @summary A grid container and its modifiers. By default the items are columns of equal width. A custom property sets a number of columns, and grid--responsive fits as many columns as the width permits.
+-->
+<section data-example="Equal columns" data-description="grid puts its items in one row of columns of equal width. It has no gap: add a grid--gap- class.">
+  <div class="grid grid--gap-100">
+    <div class="tile">Orders</div>
+    <div class="tile">Promotions</div>
+    <div class="tile">Territory</div>
+  </div>
+</section>
+<section data-example="Number of columns" data-description="Set --col in the style attribute to give the grid a number of columns. The items fill the rows in order. --row sets a number of rows of equal height.">
+  <div class="grid grid--gap-100" style="--col: 3">
+    <div class="tile">Adams</div>
+    <div class="tile">Arapahoe</div>
+    <div class="tile">Boulder</div>
+    <div class="tile">Denver</div>
+    <div class="tile">Douglas</div>
+  </div>
+</section>
+<section data-example="Responsive columns" data-description="grid--responsive makes as many columns as fit, each a minimum of --min wide, and has a gap of --space-100. The default --min is 13rem. This grid sets --min to 9rem.">
+  <ul class="grid grid--responsive" style="--min: 9rem">
+    <li class="tile">Adams</li>
+    <li class="tile">Arapahoe</li>
+    <li class="tile">Boulder</li>
+    <li class="tile">Broomfield</li>
+    <li class="tile">Denver</li>
+    <li class="tile">Douglas</li>
+    <li class="tile">Jefferson</li>
+  </ul>
+</section>
+<section data-example="Rows" data-description="grid--column puts each item in a row of its own.">
+  <div class="grid grid--column grid--gap-050" style="max-width: 20rem">
+    <div class="tile">Orders</div>
+    <div class="tile">Promotions</div>
+    <div class="tile">Territory</div>
+  </div>
+</section>
+<section data-stage="tall" data-height="14rem" data-width="390" data-example="Small screen" data-description="At 40em or less, a grid puts each item in a row of its own. Use grid--mobile-column for a grid that sets its columns in a different way.">
+  <div class="grid grid--gap-100" style="--col: 3; padding: var(--space-150)">
+    <div class="tile">Adams</div>
+    <div class="tile">Arapahoe</div>
+    <div class="tile">Boulder</div>
+  </div>
+</section>

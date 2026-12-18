@@ -1,0 +1,39 @@
+<!--
+  @component Display
+  @group utilities
+  @source Configure.Client · utilities/_display.scss
+  @summary Classes that set or remove the display of an element: on each screen, only on a small screen, or only for a screen reader.
+-->
+<section data-example="Display classes" data-description="u-block, u-inline, u-flex and u-flex-inline set the display. u-inline is an inline block. u-hidden removes the element from the page and from the screen reader.">
+  <div class="table table--condensed">
+    <table>
+      <thead><tr><th>Class</th><th>Display</th></tr></thead>
+      <tbody>
+        <tr><td><code>u-hidden</code></td><td>none</td></tr>
+        <tr><td><code>u-block</code></td><td>block</td></tr>
+        <tr><td><code>u-inline</code></td><td>inline-block</td></tr>
+        <tr><td><code>u-flex</code></td><td>flex</td></tr>
+        <tr><td><code>u-flex-inline</code></td><td>inline-flex</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section data-example="Wide screen" data-description="u-hide-mobile shows on a wide screen. u-show-mobile does not. The cart button of the navbar uses the two classes: one button with a label, and one icon button.">
+  <div class="flex">
+    <a href="/cart" class="button button--primary u-hide-mobile"><i class="fa-regular fa-cart-shopping" aria-hidden="true"></i> Cart</a>
+    <a href="/cart" class="button button--primary button--icon button--icon-label-bottom u-show-mobile" aria-label="Cart"><i class="fa-regular fa-cart-shopping" aria-hidden="true"></i></a>
+  </div>
+</section>
+<section data-stage="tall" data-height="8rem" data-width="390" data-example="Small screen" data-description="At 40em or less, u-hide-mobile removes its element and u-show-mobile shows its element.">
+  <div class="flex" style="padding: var(--space-150)">
+    <a href="/cart" class="button button--primary u-hide-mobile"><i class="fa-regular fa-cart-shopping" aria-hidden="true"></i> Cart</a>
+    <a href="/cart" class="button button--primary button--icon button--icon-label-bottom u-show-mobile" aria-label="Cart"><i class="fa-regular fa-cart-shopping" aria-hidden="true"></i></a>
+  </div>
+</section>
+<section data-example="Screen reader only" data-description="u-sr-only removes the element from the screen and keeps it for a screen reader. The label of this search field has the class.">
+  <div class="form-group form-group--has-icon-start" style="max-width: 20rem">
+    <label for="display-search" class="form-group__label u-sr-only">Search</label>
+    <input type="search" id="display-search" class="form-group__input" placeholder="Search...">
+    <span class="form-group__icon form-group__icon--start"><i class="fa-regular fa-magnifying-glass" aria-hidden="true"></i></span>
+  </div>
+</section>

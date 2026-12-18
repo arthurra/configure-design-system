@@ -126,7 +126,13 @@ Show components on the surface they're used on. Cards are layout containers that
 |---|---|---|
 | `data-example` | Yes | The name of the example. It is the heading of the example on the page. |
 | `data-description` | No | One or two sentences below the heading. |
-| `data-stage` | No | The surface of the example: `app` or `tall`. `site-design.md` gives the surfaces. |
+| `data-stage` | No | The surface of the example. `app`: the background of the apps, with padding. `page`: the background of the apps with no padding, for a navbar or a container. `tall`: a white frame of a fixed height. `tall-page`: a frame of a fixed height on the background of the apps. |
+| `data-width` | No | The width of the screen in px. A frame that is not tall is made smaller to fit the page. A tall frame is centered at that width, for a small screen. |
+| `data-height` | No | The height of a tall frame, for example `36rem`. The default is 26rem. |
+| `data-body-class` | No | A class for the body of the frame, for example `static-layout`. |
+| `data-styles` | No | Stylesheets that the example needs in addition to `configure.css`, with commas between them. A path is from the root of the project. An `https:` address loads before `configure.css`. |
+
+The header tag `@partials` names the partials of the page, with commas between them. It is necessary where the name of the example file is not the name of the partial, or where two partials have that name.
 
 ## Component pages
 

@@ -1,0 +1,23 @@
+<!--
+  @component Validation errors
+  @group forms
+  @source Configure.Client · base/form-elements/_validation-errors.scss
+  @summary The summary of the errors in a form, shown above the form after the user submits it. It has the look of a danger alert.
+-->
+<section data-example="Validation summary" data-description="validation-errors is the list that the Blazor ValidationSummary component renders. The class adds the title and the style of a danger alert. Each li is one error.">
+  <ul class="validation-errors" style="max-width: 32rem">
+    <li class="validation-message">Enter a name for the project.</li>
+    <li class="validation-message">Enter a ZIP Code that has five digits.</li>
+    <li class="validation-message">Select a minimum of one product.</li>
+  </ul>
+</section>
+<section data-example="Error summary with links" data-description="error-summary is an alert that has a title and a list of links. Each link goes to the field that has the error. When the user corrects a field, add the class checked to its item: the item gets a line through its text and a check icon.">
+  <div role="group" class="error-summary alert alert--danger flex--inline-start flex--column flex--gap-100" tabindex="-1" aria-labelledby="error-summary-title" style="max-width: 32rem">
+    <h3 id="error-summary-title" class="error-summary__title card__title">Before we continue...</h3>
+    <ul class="flex flex--column flex--gap-050">
+      <li class="checked"><a href="#price">Enter a price for line 1.</a></li>
+      <li><a href="#lead-time">Enter a lead time for line 2.</a></li>
+      <li><a href="#expires">Select the date when the quote expires.</a></li>
+    </ul>
+  </div>
+</section>

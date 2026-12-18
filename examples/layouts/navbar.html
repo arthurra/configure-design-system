@@ -1,0 +1,154 @@
+<!--
+  @component Navbar
+  @group layouts
+  @source Configure.Client · layouts/_navbar.scss
+  @summary The bar at the top of each page: the logo, the main links, the user menu and the main action. Below the small breakpoint the links and the user menu move into a drawer, and the bar stays at the top of the screen.
+-->
+<section data-stage="page" data-width="1280" data-example="Default" data-description="The navbar class is the white bar, and nav is the row inside it. The row has the width of the page container. The logo and the links are at its start. The user menu and the main action are at its end. The user menu is a menu button.">
+  <div style="min-height: 22rem">
+  <header class="navbar">
+    <nav class="nav">
+      <div class="nav-list">
+        <a href="/" class="logo"><img src="assets/images/configure-icon.png" alt="Configure"></a>
+        <ul class="flex u-hide-mobile">
+          <li><a href="/orders">Orders <span class="counter">2</span></a></li>
+          <li><a href="/promotions">Promotions</a></li>
+        </ul>
+      </div>
+      <div class="flex">
+        <div class="menu-button u-hide-mobile">
+        <div class="flex flex--gap-050">
+          <div class="u-text-end">
+            <span>Dana Okafor</span>
+            <br>
+            <small class="u-color-text-050">Buyer</small>
+          </div>
+          <div class="avatar avatar--sm">
+            <img src="" alt="Dana Okafor" data-fallback-icon="user">
+            <span class="counter">2</span>
+          </div>
+        </div>
+        <section class="menu-button__menu">
+          <a href="#" class="menu-button__menu-item"><i class="fa-regular fa-arrow-up-arrow-down fa-rotate-90" aria-hidden="true"></i> Switch to Seller</a>
+          <button class="menu-button__menu-item"><i class="fa-regular fa-user-circle" aria-hidden="true"></i> Profile</button>
+          <button class="menu-button__menu-item"><i class="fa-regular fa-arrow-right-from-bracket" aria-hidden="true"></i> Logout</button>
+        </section>
+      </div>
+        <a href="/cart" class="button button--primary u-hide-mobile"><i class="fa-regular fa-cart-shopping" aria-hidden="true"></i> Cart</a>
+        <a href="/cart" class="button button--primary button--icon button--icon-label-bottom u-show-mobile" aria-label="Cart"><i class="fa-regular fa-cart-shopping" aria-hidden="true"></i></a>
+        <button class="button button--icon button--icon-label-bottom u-show-mobile" aria-label="Menu"><i class="fa-regular fa-bars" aria-hidden="true"></i><span class="counter button__counter">2</span></button>
+      </div>
+    </nav>
+  </header>
+  <main class="container">
+    <div class="card">
+      <header class="card__header"><h1 class="card__title">Orders</h1></header>
+      <section class="card__body"><p>12 orders · 2 quotes to view</p></section>
+    </div>
+  </main>
+  </div>
+</section>
+<section data-stage="tall-page" data-width="390" data-example="Small screen" data-description="u-hide-mobile removes the links and the user menu. u-show-mobile shows the icon buttons for the main action and the menu. The bar is sticky.">
+  <header class="navbar">
+    <nav class="nav">
+      <div class="nav-list">
+        <a href="/" class="logo"><img src="assets/images/configure-icon.png" alt="Configure"></a>
+        <ul class="flex u-hide-mobile">
+          <li><a href="/orders">Orders <span class="counter">2</span></a></li>
+          <li><a href="/promotions">Promotions</a></li>
+        </ul>
+      </div>
+      <div class="flex">
+        <div class="menu-button u-hide-mobile">
+        <div class="flex flex--gap-050">
+          <div class="u-text-end">
+            <span>Dana Okafor</span>
+            <br>
+            <small class="u-color-text-050">Buyer</small>
+          </div>
+          <div class="avatar avatar--sm">
+            <img src="" alt="Dana Okafor" data-fallback-icon="user">
+            <span class="counter">2</span>
+          </div>
+        </div>
+        <section class="menu-button__menu">
+          <a href="#" class="menu-button__menu-item"><i class="fa-regular fa-arrow-up-arrow-down fa-rotate-90" aria-hidden="true"></i> Switch to Seller</a>
+          <button class="menu-button__menu-item"><i class="fa-regular fa-user-circle" aria-hidden="true"></i> Profile</button>
+          <button class="menu-button__menu-item"><i class="fa-regular fa-arrow-right-from-bracket" aria-hidden="true"></i> Logout</button>
+        </section>
+      </div>
+        <a href="/cart" class="button button--primary u-hide-mobile"><i class="fa-regular fa-cart-shopping" aria-hidden="true"></i> Cart</a>
+        <a href="/cart" class="button button--primary button--icon button--icon-label-bottom u-show-mobile" aria-label="Cart"><i class="fa-regular fa-cart-shopping" aria-hidden="true"></i></a>
+        <button class="button button--icon button--icon-label-bottom u-show-mobile" aria-label="Menu"><i class="fa-regular fa-bars" aria-hidden="true"></i><span class="counter button__counter">2</span></button>
+      </div>
+    </nav>
+  </header>
+  <main class="container">
+    <div class="card">
+      <header class="card__header"><h1 class="card__title">Orders</h1></header>
+      <section class="card__body"><p>12 orders · 2 quotes to view</p></section>
+    </div>
+  </main>
+</section>
+<section data-stage="tall-page" data-width="390" data-replay data-example="Menu drawer" data-description="The menu button opens nav-drawer-container, an overlay with the drawer at the right. The drawer is three quarters of the screen wide. Its footer, nav-drawer__footer, holds the user and the logout button. A click on nav-drawer-overlay closes the drawer.">
+  <header class="navbar">
+    <nav class="nav">
+      <div class="nav-list">
+        <a href="/" class="logo"><img src="assets/images/configure-icon.png" alt="Configure"></a>
+        <ul class="flex u-hide-mobile">
+          <li><a href="/orders">Orders <span class="counter">2</span></a></li>
+          <li><a href="/promotions">Promotions</a></li>
+        </ul>
+      </div>
+      <div class="flex">
+        <div class="menu-button u-hide-mobile">
+        <div class="flex flex--gap-050">
+          <div class="u-text-end">
+            <span>Dana Okafor</span>
+            <br>
+            <small class="u-color-text-050">Buyer</small>
+          </div>
+          <div class="avatar avatar--sm">
+            <img src="" alt="Dana Okafor" data-fallback-icon="user">
+            <span class="counter">2</span>
+          </div>
+        </div>
+        <section class="menu-button__menu">
+          <a href="#" class="menu-button__menu-item"><i class="fa-regular fa-arrow-up-arrow-down fa-rotate-90" aria-hidden="true"></i> Switch to Seller</a>
+          <button class="menu-button__menu-item"><i class="fa-regular fa-user-circle" aria-hidden="true"></i> Profile</button>
+          <button class="menu-button__menu-item"><i class="fa-regular fa-arrow-right-from-bracket" aria-hidden="true"></i> Logout</button>
+        </section>
+      </div>
+        <a href="/cart" class="button button--primary u-hide-mobile"><i class="fa-regular fa-cart-shopping" aria-hidden="true"></i> Cart</a>
+        <a href="/cart" class="button button--primary button--icon button--icon-label-bottom u-show-mobile" aria-label="Cart"><i class="fa-regular fa-cart-shopping" aria-hidden="true"></i></a>
+        <button class="button button--icon button--icon-label-bottom u-show-mobile" aria-label="Menu"><i class="fa-regular fa-bars" aria-hidden="true"></i><span class="counter button__counter">2</span></button>
+      </div>
+      <div class="nav-drawer-container">
+        <div class="nav-drawer-overlay"></div>
+        <section class="nav-drawer">
+          <header class="nav-drawer__header">
+            <h2>Menu</h2>
+            <button class="button button--icon button--icon-label-bottom" aria-label="Close"><i class="fa-regular fa-xmark" aria-hidden="true"></i></button>
+          </header>
+          <ul class="nav-list nav-list--mobile">
+            <li><a href="/orders">Orders <span class="counter">2</span></a></li>
+            <li><a href="/promotions">Promotions</a></li>
+          </ul>
+          <footer class="nav-drawer__footer">
+            <div class="tile flex--block-center">
+              <div class="avatar avatar--sm"><img src="" alt="" data-fallback-icon="user"></div>
+              <span class="u-text-truncate">Dana Okafor</span>
+            </div>
+            <button class="button"><i class="fa-regular fa-arrow-right-from-bracket" aria-hidden="true"></i> Logout</button>
+          </footer>
+        </section>
+      </div>
+    </nav>
+  </header>
+  <main class="container">
+    <div class="card">
+      <header class="card__header"><h1 class="card__title">Orders</h1></header>
+      <section class="card__body"><p>12 orders · 2 quotes to view</p></section>
+    </div>
+  </main>
+</section>

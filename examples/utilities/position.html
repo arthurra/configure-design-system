@@ -1,0 +1,50 @@
+<!--
+  @component Position
+  @group utilities
+  @source Configure.Client · utilities/_position.scss
+  @summary Classes that move an element to one end of its container or out of the normal flow: push, absolute position, sticky and float.
+-->
+<section data-example="Push" data-description="The class u-push-right has a left margin of auto. The element, and each element after it, moves to the end of a flex row. The class u-push-left does the opposite.">
+  <div class="flex" style="max-width: 36rem">
+    <button class="button">Back</button>
+    <button class="button u-push-right">Save draft</button>
+    <button class="button button--primary">Send quote</button>
+  </div>
+</section>
+<section data-example="Absolute position" data-description="The class u-absolute sets the position. An offset class sets the distance from an edge. Its name is u-t-, u-r-, u-b- or u-l- and a step of the space scale. For two edges, u-x- sets left and right, and u-y- sets top and bottom. The container must have a position.">
+  <div class="tile" style="position: relative; max-width: 20rem; min-height: 6rem">
+    <div>
+      <h5>48FC rooftop unit</h5>
+      <p>6 tons · Low NOx</p>
+    </div>
+    <button class="button button--icon button--sm u-absolute u-t-050 u-r-050" aria-label="Remove"><i class="fa-regular fa-xmark" aria-hidden="true"></i></button>
+  </div>
+</section>
+<section data-stage="tall" data-height="16rem" data-example="Sticky" data-description="u-sticky keeps the element at the top of the area that scrolls. Scroll this example. u-sticky-t and u-sticky-b stay 3rem from the top or the bottom and are not sticky at 40em or less.">
+  <div style="padding: 0 var(--space-150) var(--space-150)">
+    <div class="u-sticky" style="background-color: #fff; padding: var(--space-100) 0; border-bottom: var(--border)">
+      <h5>Territory</h5>
+    </div>
+    <ul class="unstyled-list flex flex--column flex--stretch flex--gap-050 u-mt-100">
+      <li class="tile">Adams County, CO</li>
+      <li class="tile">Arapahoe County, CO</li>
+      <li class="tile">Boulder County, CO</li>
+      <li class="tile">Broomfield County, CO</li>
+      <li class="tile">Denver County, CO</li>
+      <li class="tile">Douglas County, CO</li>
+      <li class="tile">Jefferson County, CO</li>
+    </ul>
+  </div>
+</section>
+<section data-example="Other classes" data-description="The float classes float an element, and u-clearfix on the container clears the floats. The class u-scroll-target gives the target of a link a scroll margin, so the navbar does not cover the target.">
+  <div class="table table--condensed">
+    <table>
+      <thead><tr><th>Class</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td><code>u-float-left</code>, <code>u-float-right</code></td><td>Floats the element</td></tr>
+        <tr><td><code>u-clearfix</code></td><td>Clears the floats inside the element</td></tr>
+        <tr><td><code>u-scroll-target</code></td><td>Scroll margin of <code>--space-500</code> on the block axis</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>

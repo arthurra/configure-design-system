@@ -76,7 +76,7 @@ code, kbd, pre { font-family: var(--site-ff-mono); font-weight: 500; font-size: 
 /* Live example frame */
 .frame { border: var(--border-width) solid var(--site-rule); border-radius: var(--border-radius-700); overflow: hidden; background: var(--site-bg); }
 .frame iframe { display: block; width: 100%; height: 6rem; border: 0; }
-.frame[data-stage="tall"] iframe { height: 26rem; }
+.frame[data-stage="tall"] iframe, .frame[data-stage="tall-page"] iframe { height: 26rem; }
 
 /* ---------- Home ---------- */
 

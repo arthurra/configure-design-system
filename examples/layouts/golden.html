@@ -1,0 +1,70 @@
+<!--
+  @component Golden layout
+  @group layouts
+  @source Configure.Client · layouts/_golden.scss
+  @summary A page of three columns in the ratio 1 : 2 : 1. The main content is in the middle column, with a supporting column on each side. The columns reflow at the medium and small breakpoints.
+-->
+<section data-stage="app" data-width="1280" data-example="Three columns" data-description="golden-layout is the grid. Each golden-layout__column is a column of cards with --space-300 between them. Add u-sticky-t to a column to keep it in view while the page scrolls.">
+  <div class="golden-layout">
+    <aside class="golden-layout__column">
+      <div class="card">
+        <section class="card__body flex flex--column flex--gap-100">
+          <div class="avatar avatar--lg avatar--rect"><img src="" alt="" data-fallback-icon="image"></div>
+          <div>
+            <h3 class="card__title">Northline Mechanical</h3>
+            <p class="u-color-text-050">Dana Okafor · Sales engineer</p>
+          </div>
+          <button class="button u-full-width"><i class="fa-regular fa-share-nodes" aria-hidden="true"></i> Share</button>
+        </section>
+      </div>
+    </aside>
+    <section class="golden-layout__column">
+      <div class="card">
+        <header class="card__header"><h1 class="card__title">48FC rooftop unit</h1></header>
+        <section class="card__body flex flex--column flex--gap-100">
+          <img src="" alt="" class="product-tile__image" style="aspect-ratio: 16 / 9; width: 100%">
+          <p>A packaged gas heat and electric cooling unit for light commercial buildings, from 3 to 12.5 tons.</p>
+        </section>
+      </div>
+      <div class="card">
+        <header class="card__header"><h3 class="card__title">Configuration</h3></header>
+        <section class="card__body"><p>6 tons · 208/230 V, 3 phase · Low NOx</p></section>
+      </div>
+    </section>
+    <aside class="golden-layout__column">
+      <div class="card">
+        <header class="card__header"><h3 class="card__title">Select a supplier</h3></header>
+        <section class="card__body flex flex--column flex--gap-100">
+          <p>3 suppliers near Denver, CO</p>
+          <button class="button button--primary u-full-width">Request a quote</button>
+        </section>
+      </div>
+    </aside>
+  </div>
+</section>
+<section data-stage="app" data-width="900" data-example="Medium screen" data-description="At 65em or less the grid has two columns, 1 : 2. The first column is sticky, and the last column moves below the middle column.">
+  <div class="golden-layout">
+    <aside class="golden-layout__column">
+      <div class="card"><section class="card__body"><h3 class="card__title">Northline Mechanical</h3><p class="u-color-text-050">First column</p></section></div>
+    </aside>
+    <section class="golden-layout__column">
+      <div class="card"><section class="card__body"><h3 class="card__title">48FC rooftop unit</h3><p class="u-color-text-050">Middle column</p></section></div>
+    </section>
+    <aside class="golden-layout__column">
+      <div class="card"><section class="card__body"><h3 class="card__title">Select a supplier</h3><p class="u-color-text-050">Last column</p></section></div>
+    </aside>
+  </div>
+</section>
+<section data-stage="tall-page" data-width="390" data-example="Small screen" data-description="At 40em or less the grid has one column, and no column is sticky.">
+  <div class="golden-layout" style="padding: var(--space-100)">
+    <aside class="golden-layout__column">
+      <div class="card"><section class="card__body"><h3 class="card__title">Northline Mechanical</h3><p class="u-color-text-050">First column</p></section></div>
+    </aside>
+    <section class="golden-layout__column">
+      <div class="card"><section class="card__body"><h3 class="card__title">48FC rooftop unit</h3><p class="u-color-text-050">Middle column</p></section></div>
+    </section>
+    <aside class="golden-layout__column">
+      <div class="card"><section class="card__body"><h3 class="card__title">Select a supplier</h3><p class="u-color-text-050">Last column</p></section></div>
+    </aside>
+  </div>
+</section>

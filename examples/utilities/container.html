@@ -1,0 +1,22 @@
+<!--
+  @component Container
+  @group utilities
+  @source Configure.Client · utilities/_container.scss
+  @summary The box that holds the content of a page. It is centered, has a maximum width of 81rem, and has the page padding.
+-->
+<section data-stage="page" data-width="1680" data-example="Page container" data-description="container is centered and is 81rem wide at most. Its padding is --space-300, and --space-100 at 65em or less. The row inside the navbar has the same width and padding, so the navbar and the page align.">
+  <main class="container">
+    <div class="card">
+      <header class="card__header"><h1 class="card__title">Orders</h1></header>
+      <section class="card__body"><p>12 orders · 2 quotes to view</p></section>
+    </div>
+  </main>
+</section>
+<section data-stage="page" data-width="1680" data-example="Reading width" data-description="container--reading-width is 42rem wide at most.">
+  <main class="container container--reading-width">
+    <div class="card">
+      <header class="card__header"><h1 class="card__title">Profile</h1></header>
+      <section class="card__body"><p>Dana Okafor · Buyer · Northline Mechanical</p></section>
+    </div>
+  </main>
+</section>

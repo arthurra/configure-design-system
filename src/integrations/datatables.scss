@@ -135,7 +135,7 @@
           color: var(--color-text-025) !important;
         }
 
-        // Was var(--color-text-600), which doesn't exist; 700 matches the hover state.
+        // The text color matches the hover state.
         &.current {
           pointer-events: none;
           color: var(--color-text-700) !important;

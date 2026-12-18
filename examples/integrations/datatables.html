@@ -1,0 +1,82 @@
+<!--
+  @component DataTables
+  @group integrations
+  @partials src/integrations/datatables.scss
+  @source SellerPortal.Python · overrides.css
+  @summary An optional stylesheet that gives the DataTables plugin the look of the system. It styles the table, the length menu, the search field, the count and the page buttons.
+-->
+<section data-stage="app" data-width="1280" data-styles="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.css,dist/integrations/datatables.css" data-example="Orders table" data-description="Put the table in a div that has the classes table and table--data-table. Load integrations/datatables.css after the stylesheet of the plugin and after configure.css. This example shows the markup after the plugin runs: the plugin adds the wrapper, the controls and the page buttons.">
+  <div class="card">
+    <header class="card__header"><h1 class="card__title">Orders</h1></header>
+    <section class="card__body">
+      <div class="table table--data-table u-full-width">
+        <div id="orders_wrapper" class="dataTables_wrapper no-footer">
+          <div class="dataTables_length" id="orders_length">
+            <label>Show <select name="orders_length" aria-controls="orders"><option value="5">5</option><option value="10">10</option><option value="25">25</option></select> entries</label>
+          </div>
+          <div id="orders_filter" class="dataTables_filter">
+            <label>Search:<input type="search" placeholder="" aria-controls="orders"></label>
+          </div>
+          <table id="orders" class="display dataTable no-footer" aria-describedby="orders_info">
+            <thead>
+              <tr>
+                <th class="sorting" tabindex="0" aria-controls="orders">Status</th>
+                <th class="sorting" tabindex="0" aria-controls="orders">Order Name</th>
+                <th class="sorting sorting_desc" tabindex="0" aria-controls="orders" aria-sort="descending">Received</th>
+                <th class="sorting" tabindex="0" aria-controls="orders">Customer</th>
+                <th class="sorting u-text-end" tabindex="0" aria-controls="orders">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><span class="tag tag--warning">Quote requested</span></td>
+            <td><a href="#" class="u-block"><p>Riverside Clinic rooftop units</p><p class="u-color-text-050"><small>PO-20931</small></p></a></td>
+            <td>Dec 15, 2026</td>
+            <td>Northline Mechanical</td>
+            <td class="u-text-end">$48,210.00</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag--info">Quoted</span></td>
+            <td><a href="#" class="u-block"><p>Larimer County school retrofit</p><p class="u-color-text-050"><small>PO-20927</small></p></a></td>
+            <td>Dec 14, 2026</td>
+            <td>Front Range Builders</td>
+            <td class="u-text-end">$112,480.00</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag--success">Purchased</span></td>
+            <td><a href="#" class="u-block"><p>Warehouse 4 ventilation</p><p class="u-color-text-050"><small>PO-20919</small></p></a></td>
+            <td>Dec 11, 2026</td>
+            <td>Summit Logistics</td>
+            <td class="u-text-end">$23,905.00</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag--success">Purchased</span></td>
+            <td><a href="#" class="u-block"><p>Clinic annex heat pumps</p><p class="u-color-text-050"><small>PO-20902</small></p></a></td>
+            <td>Dec 8, 2026</td>
+            <td>Riverside Clinic</td>
+            <td class="u-text-end">$61,330.00</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag--danger">Declined</span></td>
+            <td><a href="#" class="u-block"><p>Office tower air curtains</p><p class="u-color-text-050"><small>PO-20888</small></p></a></td>
+            <td>Dec 3, 2026</td>
+            <td>Mesa Property Group</td>
+            <td class="u-text-end">$9,120.00</td>
+          </tr>
+            </tbody>
+          </table>
+          <div class="dataTables_info" id="orders_info" role="status" aria-live="polite">Showing 1 to 5 of 12 entries</div>
+          <div class="dataTables_paginate paging_simple_numbers" id="orders_paginate">
+            <a class="paginate_button previous disabled" aria-controls="orders" aria-disabled="true">Previous</a>
+            <span>
+              <a class="paginate_button current" aria-controls="orders" aria-current="page" tabindex="0">1</a>
+              <a class="paginate_button" aria-controls="orders" tabindex="0">2</a>
+              <a class="paginate_button" aria-controls="orders" tabindex="0">3</a>
+            </span>
+            <a class="paginate_button next" aria-controls="orders" tabindex="0">Next</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+<!--
+  @component Static layout
+  @group layouts
+  @source SellerPortal.Python · layouts/_static.scss
+  @summary A page that has the height of the screen and does not scroll. The navbar stays at the top, the card fills the space that remains, and only the body of the card scrolls.
+-->
+<section data-stage="tall-page" data-height="36rem" data-body-class="static-layout" data-example="Page that does not scroll" data-description="Put static-layout on the body. The body is a grid of two rows: the navbar, then the container. The header and the footer of the card stay in place, and the body of the card scrolls.">
+  <header class="navbar">
+    <nav class="nav">
+      <div class="nav-list">
+        <a href="/" class="logo"><img src="assets/images/configure-icon.png" alt="Configure"></a>
+        <ul class="flex">
+          <li><a href="/orders">Orders</a></li>
+          <li><a href="/territory">Territory</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+  <main class="container">
+    <div class="card">
+      <header class="card__header"><h1 class="card__title">Territory</h1></header>
+      <section class="card__body">
+        <ul class="unstyled-list flex flex--column flex--stretch flex--gap-050">
+          <li class="tile">Adams County, CO</li>
+          <li class="tile">Arapahoe County, CO</li>
+          <li class="tile">Boulder County, CO</li>
+          <li class="tile">Broomfield County, CO</li>
+          <li class="tile">Denver County, CO</li>
+          <li class="tile">Douglas County, CO</li>
+          <li class="tile">Jefferson County, CO</li>
+          <li class="tile">Larimer County, CO</li>
+          <li class="tile">Weld County, CO</li>
+        </ul>
+      </section>
+      <footer class="card__footer">
+        <button class="button button--primary">Save territory</button>
+        <button class="button">Cancel</button>
+      </footer>
+    </div>
+  </main>
+</section>

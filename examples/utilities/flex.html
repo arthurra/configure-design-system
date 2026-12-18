@@ -1,0 +1,101 @@
+<!--
+  @component Flex
+  @group utilities
+  @source Configure.Client · utilities/_flex.scss
+  @summary A flex container and its modifiers: direction, alignment on each axis, gap, and the changes for a small screen. Most rows and columns in the system are a flex container.
+-->
+<section data-heading="Container" data-heading-note="flex is a row that wraps, with a gap of --space-150 and its items centered on the block axis." data-example="Row" data-description="The default. flex--nowrap keeps the items on one line.">
+  <div class="flex">
+    <div class="tile">Orders</div>
+    <div class="tile">Promotions</div>
+    <div class="tile">Territory</div>
+  </div>
+</section>
+<section data-example="Column" data-description="flex--column puts the items in a column, aligned to the start. flex--column-reverse reverses the order.">
+  <div class="flex flex--column">
+    <div class="tile">Orders</div>
+    <div class="tile">Promotions</div>
+    <div class="tile">Territory</div>
+  </div>
+</section>
+<section data-example="Stretch" data-description="flex--stretch makes each item grow to fill the container. In a column, the items get the width of the container.">
+  <div style="max-width: 32rem">
+    <div class="flex flex--stretch u-mb-150">
+      <div class="tile">Orders</div>
+      <div class="tile">Promotions</div>
+      <div class="tile">Territory</div>
+    </div>
+    <div class="flex flex--column flex--stretch">
+      <div class="tile">Orders</div>
+      <div class="tile">Promotions</div>
+    </div>
+  </div>
+</section>
+<section data-heading="Alignment" data-heading-note="The names use the logical axes. In a row, the inline axis is horizontal and the block axis is vertical. In a column, they change places." data-example="Inline axis" data-description="From the top: flex--inline-start, flex--inline-center, flex--inline-between and flex--inline-end.">
+  <div style="max-width: 32rem">
+    <div class="flex flex--inline-start u-mb-100">
+      <div class="tile">Orders</div>
+      <div class="tile">Promotions</div>
+    </div>
+    <div class="flex flex--inline-center u-mb-100">
+      <div class="tile">Orders</div>
+      <div class="tile">Promotions</div>
+    </div>
+    <div class="flex flex--inline-between u-mb-100">
+      <div class="tile">Orders</div>
+      <div class="tile">Promotions</div>
+    </div>
+    <div class="flex flex--inline-end u-mb-100">
+      <div class="tile">Orders</div>
+      <div class="tile">Promotions</div>
+    </div>
+  </div>
+</section>
+<section data-example="Block axis" data-description="From the left: flex--block-start, flex--block-center, flex--block-end and flex--baseline. The second item in each row has two lines.">
+  <div class="grid grid--responsive" style="--min: 11rem">
+    <div class="flex flex--nowrap flex--block-start">
+      <div class="tile">Orders</div>
+      <div class="tile">Quotes<br>to view</div>
+    </div>
+    <div class="flex flex--nowrap flex--block-center">
+      <div class="tile">Orders</div>
+      <div class="tile">Quotes<br>to view</div>
+    </div>
+    <div class="flex flex--nowrap flex--block-end">
+      <div class="tile">Orders</div>
+      <div class="tile">Quotes<br>to view</div>
+    </div>
+    <div class="flex flex--nowrap flex--baseline">
+      <div class="tile">Orders</div>
+      <div class="tile">Quotes<br>to view</div>
+    </div>
+  </div>
+</section>
+<section data-example="Center" data-description="flex--center puts the items at the center of the container on the two axes.">
+  <div class="flex flex--center" style="min-height: 8rem; border: var(--border); border-radius: var(--border-radius-400)">
+    <div class="tile">No orders</div>
+  </div>
+</section>
+<section data-heading="Gap" data-heading-note="flex--gap- and a step of the space scale sets the gap, from flex--gap-0 to flex--gap-900." data-page="foundations/spacing|Spacing" data-example="Gap classes" data-description="From the top: the default gap of --space-150, flex--gap-050 and flex--gap-0.">
+  <div>
+    <div class="flex u-mb-100"><span class="tag">Waterproof</span><span class="tag">LED</span><span class="tag">Dimmable</span></div>
+    <div class="flex flex--gap-050 u-mb-100"><span class="tag">Waterproof</span><span class="tag">LED</span><span class="tag">Dimmable</span></div>
+    <div class="flex flex--gap-0"><span class="tag">Waterproof</span><span class="tag">LED</span><span class="tag">Dimmable</span></div>
+  </div>
+</section>
+<section data-heading="Items" data-heading-note="Classes for one item of a flex container." data-example="Grow" data-description="flex-grow makes one item take the space that remains. The field of this form has the class. flex-align-self-center centers one item on the block axis.">
+  <form class="flex flex--nowrap" style="max-width: 32rem">
+    <div class="form-group flex-grow">
+      <label for="flex-prompt" class="form-group__label u-sr-only">Enter a prompt</label>
+      <input type="text" id="flex-prompt" class="form-group__input" placeholder="Tell me about your project">
+    </div>
+    <button class="button button--primary">Send</button>
+  </form>
+</section>
+<section data-heading="Small screen" data-heading-note="These classes apply at 40em or less: flex--mobile-column, flex--mobile-column-reverse, flex--mobile-center, flex-mobile-grow and flex-mobile-align-self-start." data-stage="tall" data-height="14rem" data-width="390" data-example="Column on a small screen" data-description="flex--mobile-column makes the row a column and stretches the items.">
+  <div class="flex flex--mobile-column" style="padding: var(--space-150)">
+    <button class="button button--primary">Accept quote</button>
+    <button class="button">Request changes</button>
+    <button class="button">Decline</button>
+  </div>
+</section>

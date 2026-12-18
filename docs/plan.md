@@ -183,11 +183,16 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 - [ ] Write the guidance file for every component from its Sass: `## Modifiers` and `## Accessibility`. No `decisions:` line and no figures from the apps (2026-12-18). The rule still holds that guidance rests on evidence from the apps; the evidence is not shown
 - [x] Revise `docs/site-design.md` and the "Component pages" section of `docs/conventions.md` to the decision of 2026-12-17, and change the prototype to match (2026-12-17)
 - [ ] Correct the origin of the input group in its `@source` line and in `provenance.md`: an unused stub in Atlas, finished in the merge. Low priority since 2026-12-18: the site does not show the origin
-- [ ] Pages for the parts of the system that have none (breadth, 2026-12-18). Each needs an example file with markup from the apps' real views:
-  - Layouts: navbar, static, golden
-  - Utilities: display, flex, grid, container, position, size. Color, margin, padding and text have a part on a foundation page; decide if each also needs a page
-  - Base: lists, horizontal rule, validation errors
-  - Integrations: DataTables
+- [x] Pages for the parts of the system that had none (2026-12-18). Thirteen pages, each with markup from the apps' views:
+  - Layouts: Navbar (default, small screen, menu drawer), Golden layout (three, two and one column), Static layout
+  - Components: Lists, Horizontal rule (default, with a label)
+  - Forms: Validation errors (the Blazor validation summary, the error summary with links), with an Accessibility part
+  - Utilities: Display, Flex, Grid, Container, Position, Size. Flex and Grid have a Modifiers table
+  - Integrations (a new group, last in the sidebar): DataTables. The example is the markup after the plugin runs, with the stylesheet of the plugin from its CDN
+  - The frames have new options for these pages: `data-stage="page"` and `"tall-page"`, `data-height`, `data-body-class`, `data-styles`, a tall frame at a `data-width`, and `@partials` on any page. `conventions.md` gives them
+  - Lists and Horizontal rule are in the Components group. They are defaults of elements, from `src/base/`: move them if Ryan wants a different group
+  - The logo in the navbar examples is `assets/images/configure-icon.png`, the icon. The apps used `images/logo.png`, which is not in this project
+- [ ] Decide if the color, margin, padding and text utilities each need a page. Each has a part on a foundation page now
 - [ ] Clean the system where a page would show an inconsistency (2026-12-18). The open questions in section 5 list them: the tokens that no rule uses, the spaces, shadows and times that are not tokens, and the base font size. Each is Ryan's decision, one at a time
 - [ ] Modernize Sass: `sass:map` instead of global `map-get`, and fix the mixed-declaration warnings ahead of Dart Sass 3
 - [ ] Replace the invented `ridgelinemech.com` addresses in examples with `example.com`, in case the domain is real
@@ -244,7 +249,10 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 | Remove the tokens that no rule uses? | Stage 2 (now a cleanup task) | `--fs-700`, `--fs-800`, `--fs-900`; `--space-700`, `--space-800` (and `--space-0`, which the utility loops use); `--elevation-500`, `--text-shadow-700`, `--inset-shadow-400`, `--inset-shadow-700`. Check the four apps for uses outside the system before a removal |
 | Move the shadows and times that are not tokens to tokens? | Stage 2 (now a cleanup task) | Shadows: the full-screen loading spinner (two white shadows), the modal overlay (a dark inset shadow), the inset layers of the `glow-shadow` mixin. Times: the loading spinner (a cycle of 2s, squares 0.1s to 0.4s apart), the confirmation tooltip `tooltip--alert` (2s, after 200ms). These were the "Exceptions" parts of the Elevation and Motion pages |
 | What does the public repo contain? | Stage 5 | `docs/provenance.md`, `docs/merge-analysis.md`, `docs/button-audit.md`, `playground/decisions.html`, `examples/used-in.json`, the `@source` lines and this plan are the whole history of the project. No link on the site does not hide a file in a public repo. Options: keep them public, move them out before launch, or keep the repo private and publish only the site (then the source chip is not a link) |
-| Does each utility group need a page of its own? | Stage 2 | Color, margin, padding and text have a part on a foundation page. Display, flex, grid, container, position and size have none |
+| Do the color, margin, padding and text utilities each need a page? | Stage 2 | Each has a part on a foundation page. Display, flex, grid, container, position and size have a page since 2026-12-18 |
+| The position partial makes a class with two hyphens, `u--100`, for all four edges. Rename it? | Stage 2 | The empty key of `$directions-list` makes it. The Position page does not show it |
+| `u-mobile-full-width` applies at 65em or less, the medium breakpoint, and its name says mobile. Rename it or change the breakpoint? | Stage 2 | The Size page gives the fact as it is |
+| The classes `nav-link` and `nav-list-item` are in the navbar markup of the apps and have no styles. | Stage 2 | The Navbar example leaves them out |
 | Make the other flex alignment classes direction-aware? | Stage 2 | `flex--inline-start`, `--inline-between` and `--inline-end` set `justify-content`. The `flex--block-*` classes set `align-items`. Each is correct in a row and acts on the other axis in a column. `flex--inline-center` is corrected (2026-12-18). Count the column uses in the apps before a change to the others |
 | Two home page facts to confirm | Stage 4 | "The week I replaced Bootstrap" is from the proof-of-concept case study. "Kept them looking like one product" is an inference drafted for Ryan |
 | Generator: Eleventy or Astro? | Stage 3 | Eleventy unless interactive pieces are needed |

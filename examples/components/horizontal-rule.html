@@ -1,0 +1,35 @@
+<!--
+  @component Horizontal rule
+  @group components
+  @partials src/base/_hr.scss
+  @source Configure.Client · base/_hr.scss
+  @summary A line between two parts of the content. With an aria-label, the rule shows the label at its center.
+-->
+<section data-example="Default" data-description="An hr is a line of the standard border, as wide as its container.">
+  <div style="max-width: 24rem">
+    <p>3 products · 2 suppliers</p>
+    <hr>
+    <p>Valid until Jan 31</p>
+  </div>
+</section>
+<section data-example="With a label" data-description="The aria-label is the text at the center of the rule, in the h6 style. The label has a white background. On a surface of a different color, set --bg-color on the rule to the color of the surface.">
+  <div class="tile u-py-100 flex--column flex--gap-100 flex--stretch" style="max-width: 24rem">
+    <div class="form-group">
+      <label for="hr-city" class="form-group__label">City</label>
+      <input type="text" id="hr-city" class="form-group__input" value="Denver">
+    </div>
+    <div class="form-group form-group--select">
+      <label for="hr-state" class="form-group__label">State</label>
+      <select id="hr-state" class="form-group__input">
+        <option>Colorado</option>
+        <option>Utah</option>
+        <option>Wyoming</option>
+      </select>
+    </div>
+    <hr aria-label="or" style="--bg-color: var(--color-gray-010)">
+    <div class="form-group">
+      <label for="hr-zip" class="form-group__label">ZIP Code</label>
+      <input type="text" id="hr-zip" class="form-group__input">
+    </div>
+  </div>
+</section>

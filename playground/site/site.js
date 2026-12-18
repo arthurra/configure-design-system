@@ -18,7 +18,7 @@ function parseExample(html) {
   const header = [...doc.body.childNodes].find((n) => n.nodeType === 8)?.textContent ?? "";
   const meta = Object.fromEntries([...header.matchAll(/@(\w+)\s+(.+)/g)].map((m) => [m[1], m[2].trim()]));
   const sections = [...doc.querySelectorAll("section[data-example]")].map((s) => ({
-    name: s.dataset.example, description: s.dataset.description ?? "", stage: s.dataset.stage ?? "", width: Number(s.dataset.width) || 0, heading: s.dataset.heading ?? "", headingNote: s.dataset.headingNote ?? "", page: s.dataset.page ?? "", replay: "replay" in s.dataset, html: s.innerHTML,
+    name: s.dataset.example, description: s.dataset.description ?? "", stage: s.dataset.stage ?? "", width: Number(s.dataset.width) || 0, bodyClass: s.dataset.bodyClass ?? "", height: s.dataset.height ?? "", styles: (s.dataset.styles ?? "").split(",").map((x) => x.trim()).filter(Boolean), heading: s.dataset.heading ?? "", headingNote: s.dataset.headingNote ?? "", page: s.dataset.page ?? "", replay: "replay" in s.dataset, html: s.innerHTML,
   }));
   return { meta, sections };
 }
@@ -33,12 +33,12 @@ function dedent(s) {
 // site's frame reaches it, and nothing from the system reaches the frame.
 function frameDocument(section) {
   const stage = section.stage;
-  const body = stage === "app" ? "padding:1.5rem" : stage === "tall" ? "padding:0;height:100vh;background:#fff" : "padding:1.5rem;background:#fff";
+  const body = stage === "app" ? "padding:1.5rem" : stage === "page" ? "padding:0" : stage === "tall-page" ? "padding:0;height:100vh" : stage === "tall" ? "padding:0;height:100vh;background:#fff" : "padding:1.5rem;background:#fff";
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <script src="https://kit.fontawesome.com/ae56b1ba10.js" crossorigin="anonymous"><\/script>
-<link rel="stylesheet" href="${ROOT}dist/configure.css">
+${(section.styles ?? []).filter((u) => /^https:/.test(u)).map((u) => `<link rel="stylesheet" href="${u}">`).join("")}<link rel="stylesheet" href="${ROOT}dist/configure.css">${(section.styles ?? []).filter((u) => !/^https:/.test(u)).map((u) => `<link rel="stylesheet" href="${ROOT}${u}">`).join("")}
 <style>html{overflow:hidden}body{margin:0;min-height:0;${body}}</style></head>
-<body>${section.html.replaceAll('src="assets/', `src="${ROOT}assets/`)}
+<body${section.bodyClass ? ` class="${section.bodyClass}"` : ""}>${section.html.replaceAll('src="assets/', `src="${ROOT}assets/`)}
 <script>
 document.addEventListener("click", function (e) {
   if (e.target.closest("a[href]")) e.preventDefault();
@@ -104,7 +104,12 @@ function mountFrame(section, label) {
   iframe.title = label;
   iframe.loading = "lazy";
   iframe.srcdoc = frameDocument(section);
-  if (section.stage !== "tall") {
+  const tall = section.stage === "tall" || section.stage === "tall-page";
+  // data-height: the height of a tall frame, for a page that fills the screen.
+  if (tall && section.height) iframe.style.height = section.height;
+  // A tall frame with data-width is a narrow screen, centered: the frame is not made smaller.
+  if (tall && section.width) { iframe.style.width = `${section.width}px`; iframe.style.maxWidth = "100%"; iframe.style.margin = "0 auto"; iframe.style.borderInline = "var(--border-width) solid var(--site-rule)"; }
+  if (!tall) {
     iframe.addEventListener("load", () => {
       const body = iframe.contentDocument.body;
       // data-width: the frame has the width of a larger screen, so the media
@@ -178,8 +183,9 @@ function parseGuide(md) {
 
 const TOKEN_GROUPS = [["Color", /^--color-/], ["Space", /^--space-/], ["Type", /^--(fs|ff)-/], ["Border", /^--border/], ["Elevation", /^--(elevation|inset-shadow|box-shadow|text-shadow)-/], ["Motion", /^--(transition|ease)-/], ["Layer", /^--z-/], ["Size", /^--(input|button)-/]];
 
-async function tokensFor(name, sources) {
-  const partials = sources.filter((p) => p.endsWith(`/_${name}.scss`) || p.includes(`/${name}s/`));
+// @partials in the example file names the partials where the name of the file does not.
+async function tokensFor(name, sources, named = []) {
+  const partials = named.length ? named : sources.filter((p) => p.endsWith(`/_${name}.scss`) || p.includes(`/${name}s/`));
   const css = (await Promise.all(partials.map((p) => text(p)))).join("\n");
   const local = new Set([...css.matchAll(/^\s*(--[\w-]+)\s*:/gm)].map((m) => m[1]));
   const used = [...new Set([...css.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]))].filter((t) => !local.has(t)).sort();
@@ -210,7 +216,8 @@ function sidebar(files, current) {
       ? `<li data-name="${t.toLowerCase()}"><a href="component.html?c=${f.replace(".html", "")}"${f === current ? ' aria-current="page"' : ""}>${t}</a></li>`
       : planned([t]);
   }).join("");
-  const live = Object.entries(groups).map(([g, list]) => `<h2>${g[0].toUpperCase() + g.slice(1)}</h2><ul>${list.map((f) =>
+  // Integrations are optional parts, so their group is last.
+  const live = Object.entries(groups).sort(([a], [b]) => (a === "integrations") - (b === "integrations")).map(([g, list]) => `<h2>${g[0].toUpperCase() + g.slice(1)}</h2><ul>${list.map((f) =>
     `<li data-name="${esc(titleOf(f).toLowerCase())}"><a href="component.html?c=${f.replace(".html", "")}"${f === current ? ' aria-current="page"' : ""}>${esc(titleOf(f))}</a></li>`).join("")}</ul>`).join("");
   return `<summary>Menu ${CHEVRON}</summary><div class="side__inner">
     <label for="filter">Filter the pages</label><input id="filter" type="search" autocomplete="off">
@@ -283,7 +290,7 @@ async function component() {
   const foundation = file.startsWith("foundations/");
   const tokens = foundation
     ? { partials: (meta.partials ?? "").split(",").map((x) => x.trim()).filter(Boolean), groups: [], total: 0 }
-    : await tokensFor(name, sources);
+    : await tokensFor(name, sources, (meta.partials ?? "").split(",").map((x) => x.trim()).filter(Boolean));
   const title = meta.component ?? titleOf(file);
   document.title = `${title} · Configure Design System`;
 
