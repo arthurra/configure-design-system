@@ -267,8 +267,8 @@ async function component() {
   const guideFile = file.replace(".html", ".md");
   const [html, guides, sources] = await Promise.all([text(`examples/${file}`), json("examples/guides.json"), json("src/index.json")]);
   const md = guides.includes(guideFile) ? await text(`examples/${guideFile}`) : null;
-  // The apps that used the component: examples/used-in.json, written by scripts/usage-audit.py.
-  const usedIn = (await json("examples/used-in.json").catch(() => null))?.pages?.[file.replace(".html", "")]?.apps ?? [];
+  // A reference page shows the component as it is. Where it came from (@source) and which apps
+  // used it (examples/used-in.json) are history: they stay in the files for the Story pages.
   const { meta, sections } = parseExample(html);
   const guide = parseGuide(md);
   // A foundation page names its partials (@partials) and has no "Tokens" part:
@@ -289,10 +289,8 @@ async function component() {
     <h1>${esc(title)}</h1>
     <p class="page__summary">${esc(meta.summary ?? "")}</p>
     <dl class="origin">
-      <dt>Came from</dt><dd>${esc(meta.source ?? "Not recorded")}</dd>
       ${decisions.length ? `<dt>Shaped by</dt><dd>${decisions.map((d) => `<a href="../decisions.html">Decision ${d}: ${esc(DECISIONS[d] ?? "")}</a>`).join(", ")}</dd>` : ""}
       <dt>Source</dt><dd>${sourceLine(tokens.partials, file)}</dd>
-      ${usedIn.length ? `<dt>Used in</dt><dd>${usedIn.map(esc).join(", ")}</dd>` : ""}
     </dl>
     ${sections[0]?.heading ? "" : `<h2 id="examples">Examples</h2>`}<div id="examples-list"></div>
     ${guidePart("Modifiers")}${guidePart("Exceptions")}${guidePart("Accessibility")}
