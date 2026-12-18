@@ -1,7 +1,3 @@
----
-decisions: 1, 2, 3, 10
----
-
 ## Modifiers
 
 | Class | Effect |

@@ -11,9 +11,6 @@ const titleOf = (file) => { const n = file.split("/")[1].replace(".html", "").re
 const ARROW = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg>`;
 const CHEVRON = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>`;
 
-// Prototype data. In the generator this comes from docs/provenance.md, section 7.
-const DECISIONS = { 10: "CTA fills", 11: "Tag text and border", 1: "CTA contrast", 2: "Secondary button contrast", 3: "Muted text", 4: "Italic h4", 5: "Tile font", 6: "Breakpoints", 7: "Original-spec badge", 8: "Filter sidebar on small screens", 9: "Radio card check badge" };
-
 /* ---------- Example files ---------- */
 
 function parseExample(html) {
@@ -274,13 +271,11 @@ async function component() {
   const body = document.getElementById("body");
   const part = (t) => guide.sections.find((s) => s.title === t);
   const guidePart = (t) => (part(t) ? `<h2 id="${slug(t)}">${t}</h2><div class="prose">${part(t).html}</div>` : "");
-  const decisions = (guide.data.decisions ?? "").split(",").map((d) => d.trim()).filter(Boolean);
 
   body.innerHTML = `
     <h1>${esc(title)}</h1>
     <p class="page__summary">${esc(meta.summary ?? "")}</p>
     <dl class="origin">
-      ${decisions.length ? `<dt>Shaped by</dt><dd>${decisions.map((d) => `<a href="../decisions.html">Decision ${d}: ${esc(DECISIONS[d] ?? "")}</a>`).join(", ")}</dd>` : ""}
       <dt>Source</dt><dd>${sourceLine(tokens.partials, file)}</dd>
     </dl>
     ${sections[0]?.heading ? "" : `<h2 id="examples">Examples</h2>`}<div id="examples-list"></div>

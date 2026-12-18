@@ -1,7 +1,3 @@
----
-decisions: 1, 2, 3, 10, 11
----
-
 ## Accessibility
 
 - Small text must have a contrast of 4.5:1 or more with its background. Icons and large text must have 3:1 or more.
