@@ -31,8 +31,10 @@
   z-index: var(--z-control);
   border-bottom: var(--border);
 
+  // The tabs sit on the bottom edge of the header. The apps also pulled them
+  // 0.5rem up to the title, which left 9px between the two. Only mockups used
+  // the combination. Without the pull the space is 17px. Ryan, 2026-12-18.
   .card__header > & {
-    margin-top: calc(var(--space-050) * -1);
     margin-bottom: calc(var(--space-150) * -1);
     border-bottom: none;
   }
