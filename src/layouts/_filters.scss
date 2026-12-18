@@ -60,6 +60,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .card > &:only-child {
+    --filter-layout-radius: var(--border-radius-700);
+  }
+
   &__sidebar {
     display: flex;
     flex-direction: column;
@@ -67,10 +71,17 @@
     min-width: 0;
     background-color: #fff;
     border-right: var(--border);
+    // The corners follow the container. Without this, the fill of the
+    // sidebar goes past the round corners of a card.
+    border-start-start-radius: var(--filter-layout-radius, 0);
+    border-end-start-radius: var(--filter-layout-radius, 0);
 
     @include mq(medium) {
       border-right: none;
       border-bottom: var(--border);
+      // The sidebar is above the results here.
+      border-start-end-radius: var(--filter-layout-radius, 0);
+      border-end-start-radius: 0;
     }
   }
 
