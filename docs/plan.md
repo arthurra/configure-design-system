@@ -2,25 +2,34 @@
 
 Where this project is going, what has been decided, and what is left. This file is the single record of the plan. Update it in the same commit as the work it describes: tick the box, add the decision, or move the open question.
 
-Last updated: 2026-12-17
+Last updated: 2026-12-18 (rewritten for the aim of 2026-12-18, section 1)
 
 ## 1. Where we want to end up
 
-A public documentation site for the Configure design system, in a public repo, linked from a case study on Ryan's portfolio.
+A public documentation site for the Configure design system: the one place where the whole system is on display. Before this project the system lived inside the apps, in several copies, and there was no good way to see it.
+
+The aim, restated by Ryan on 2026-12-18:
+
+- The site is the **canonical record of the design system**. It is not a record of this project.
+- It shows the **breadth** of the system and its **quality, scalability and maintainability**. The reader must come away impressed with what was built.
+- It must **never read as a post-mortem or a salvage job**. That cheapens the work. A page shows the system as it is. It does not show where a class came from, which app used it, what a merge changed, or which decision shaped it.
+- The story of the work (the audit of the apps, the merge into one source, the decisions) belongs to the **portfolio case study** (stage 6), told one time, as the system at work. The records for it stay in `docs/` as our own reference.
 
 The site has two jobs, in this order:
 
-1. **Case study evidence.** A portfolio reader can see the scale of the system, and how it supported a family of Configure apps, in about two minutes.
-2. **Reference.** Someone building a screen can find a component, see it live, copy the markup and understand when to use it. The reference is complete, which is what makes the story credible.
+1. **Reference and showcase.** Each part of the system has a page: live examples, the markup to copy, modifiers, accessibility notes and the tokens it uses. The reference is complete. Completeness is the proof of breadth.
+2. **Portfolio evidence.** A portfolio reader who follows the link from the case study sees the scale and the quality of the system in about two minutes. The home page does this job.
 
 The source files are the documentation. The site renders them and nothing is written twice.
 
 | Page type | Generated from |
 |---|---|
-| Component pages | `examples/<group>/<name>.html` and their `@component`, `@summary`, `@source`, `data-example` metadata |
-| Token pages (color, type, spacing, elevation, motion) | `src/tokens/*.scss` |
-| Guidelines | `docs/conventions.md` |
-| Story (audit, merge, decisions) | `docs/merge-analysis.md`, `docs/provenance.md`, `playground/decisions.html` |
+| Component, form, layout and utility pages | `examples/<group>/<name>.html` (`@component`, `@summary`, `data-example` metadata) and `examples/<group>/<name>.md` (Modifiers, Accessibility) |
+| Foundation pages (color, typography, spacing, elevation, motion) | `examples/foundations/*.html`, and in stage 3 `src/tokens/*.scss` |
+| Overview | Written for the site, in the everyday voice |
+| Guidelines ("how it is built") | `docs/conventions.md`, without its tables of old Atlas names, and `docs/writing.md` |
+
+Not on the site: `docs/provenance.md`, `docs/merge-analysis.md`, `docs/button-audit.md`, `playground/decisions.html`, `examples/used-in.json` and the `@source` line of each example. They are internal records.
 
 ### Home page
 
@@ -29,18 +38,18 @@ In order:
 1. **Headline** (working copy below).
 2. **Stats strip.** About 25,000 lines of hand-authored CSS and SCSS and about 450 Blazor views and components (the Configure suite, 2020 to 2025), plus counts of components, examples and tokens generated from the source at build time.
 3. **The apps it supported.** Real screens from the Configure marketplace and the seller tools, showing the same components in different products.
-4. **Three ways in:** the story, the decisions, the components.
+4. **Ways in:** the overview and the components. (Was "the story, the decisions, the components" until 2026-12-18.)
 
 Home page copy, approved by Ryan 2026-12-16. It is first person, in the voice of the portfolio. The full text is in `playground/site/index.html`.
 
 > **The design system behind the Configure suite.**
 > I built this system in code across five years of work on Configure, starting the week I replaced Bootstrap in the first prototype. It grew into the tokens and components behind the Configure marketplace and its seller tools, and it let me design in the browser alongside three engineers and ship without a handoff from Figma.
 
-The Clipboards line, the "Where to go next" list and the page's meta description still have their first-draft wording.
+The Clipboards line, the "Where to go next" list and the page's meta description still have their first-draft wording. The card "The story" in that list says "How the copies of the system living in each app were audited and merged into one source": it needs new wording from Ryan, for the Overview.
 
 ### Component page
 
-Summary, then each example as a live preview in an isolated frame with a show-code toggle and copy button. Below that: modifiers, accessibility notes, the tokens it uses, and the origin lines (where it came from, which decision shaped it, and which apps used it). The page has no usage counts and no "when to use" section (decided 2026-12-17).
+Summary, then each example as a live preview in an isolated frame with a show-code toggle and copy button. Below that: modifiers, accessibility notes and the tokens it uses. The header has the title, the source chip beside it, and the summary. The page has no origin lines, no decision links, no usage counts and no "when to use" section (decided 2026-12-17 and 2026-12-18).
 
 ### Writing style
 
@@ -49,27 +58,31 @@ Two voices, by section:
 | Where | Voice |
 |---|---|
 | Component, token, guideline and utility pages; example summaries and notes; usage guidance | ASD-STE100 Simplified Technical English, Issue 9, as the guide |
-| Welcome page and Story section | Everyday voice, matched to the portfolio, résumé and experience profile |
+| Welcome page and Overview | Everyday voice, matched to the portfolio, résumé and experience profile. Needs Ryan's approval |
 
 The specification is at <https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf>. It is copyrighted, so keep any local copy out of this repo. The working rules for this project are in [`writing.md`](writing.md). They are a summary in our own words. The local copy of the specification is in `configure/_Resources/`, outside this repo.
 
 ### Navigation
 
-A left sidebar grouped as Story, Foundations, Components, Forms, Layouts and Utilities, plus search. Story comes first.
+A left sidebar grouped as Overview, Foundations, Components, Forms, Layouts, Utilities and Guidelines, plus search. The top navigation has no link to a decisions page.
 
 ## 2. Decisions
 
 | Date | Decision | Outcome |
 |---|---|---|
+| 2026-12-18 | Aim of the site | The canonical record of the design system, on display. Reference and showcase first, portfolio evidence second. Never a post-mortem or a salvage job. See section 1. This replaces "Audience" and "Relation to the portfolio" of 2026-12-16 where they differ |
+| 2026-12-18 | History is off the site | No "Came from", "Used in" or "Shaped by" lines, no decision numbers, no counts of uses, no "Not used" marks, no "Exceptions" parts, no link to a decisions page. The records stay in `docs/` for our own reference. This replaces the "Used in" part of "Evidence from the apps" (2026-12-17) |
+| 2026-12-18 | Story section | Replaced by a short Overview: what the system is, how it is organized, and the apps it ran. The audit, the merge and the decisions are told in the portfolio case study, not on the site |
+| 2026-12-18 | Source of a page | A chip beside the title. One path, or a folder with a count, or "N source files" that opens a list |
 | 2026-12-18 | Icons: Font Awesome Pro through a kit | The apps used Font Awesome 6 Pro, mostly the regular style. The preview pages load Ryan's Pro kit (a hosted script, version 6, web font), so no Pro file is in this repository. Each example icon has the style the apps used for that icon: 109 regular, 24 solid, 5 brands. An icon the apps did not use is regular. The CSS still uses only codepoints that Font Awesome Free has, so a Free user gets every icon that the styles draw. Before the site is public: lock the kit to the site's domain and to localhost, and tell the reader that the examples use Pro. Ryan's decision |
 | 2026-12-17 | Tag text and border (decision 11) | All tag text at one darkness, about 6:1 on its tint. The default tag's border matches the color tags. The Archived status takes the default tag. Ryan chose L3 and then A2 of `playground/options-tag-chip.html`, and asked for the border |
 | 2026-12-17 | CTA fills (decision 10) | Each intent has a CTA with a mid-tone fill, a white label and a dark arrow chip. Replaces the dark fills of decision 1. `orange-500` was adjusted to carry a white label. Ryan chose set 7 of `playground/options-success-cta.html`, then a chip three steps from the fill for each intent |
 | 2026-12-15 | Nine visual design decisions | All applied. Log in `provenance.md` §7 and `playground/decisions.html` |
-| 2026-12-16 | Audience | Portfolio reader first, full reference underneath |
-| 2026-12-16 | Relation to the portfolio | Separate jobs. The portfolio case study is the short narrative and links here. This site's Story section is the long version |
+| 2026-12-16 | Audience | Portfolio reader first, full reference underneath. Superseded 2026-12-18: reference and showcase first |
+| 2026-12-16 | Relation to the portfolio | Separate jobs. The portfolio case study is the short narrative and links here. This site's Story section is the long version. Superseded 2026-12-18: the site has no long version of the story |
 | 2026-12-16 | Headline | Combines what the system made possible with the family of apps it ran. Copy must match the portfolio, résumé and experience profile |
 | 2026-12-16 | Look | Neutral chrome: a plain white and grey frame. The system's color appears only in examples, token swatches and app screens |
-| 2026-12-16 | Product names | "Configure marketplace" everywhere a reader sees it. Atlas was the original app's codename and appears only in the Story section |
+| 2026-12-16 | Product names | "Configure marketplace" everywhere a reader sees it. Atlas was the original app's codename. Since 2026-12-18 it does not appear on the site (the Story section is gone); it appears in the internal records and, if Ryan wants, in the case study |
 | 2026-12-16 | Repo | Public, so the case study can link to the source as well as the site |
 | 2026-12-16 | Customer data | Not a concern. Configure, Inc. is no longer in business and had no real customers, so no anonymizing pass is planned |
 | 2026-12-16 | Writing style | Reference copy follows ASD-STE100 Simplified Technical English (Issue 9) as its guide. The welcome page and the Story section use a more everyday voice to engage the reader |
@@ -92,7 +105,7 @@ A left sidebar grouped as Story, Foundations, Components, Forms, Layouts and Uti
 
 ## 3. Stages
 
-Work runs in this order. In stage 2, only the Sass modernization can overlap with stage 1. The example pages and usage guidance wait for the page schema that stage 1 produces, so they are written once.
+Work runs in this order. Stages 0 and 1 are done. The log of stage 2 keeps each item as it was written on its day, so some done items name things that were removed later the same day (the "Used in" line, the Exceptions parts): the later item says so.
 
 ### Stage 0: Foundation (done)
 
@@ -165,9 +178,15 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 - [x] No "Not used" marks and no counts of uses on the token pages (2026-12-18, Ryan's decision). Typography, Spacing, Elevation and Motion show each token with its size or look and what uses it; a token with no use has no note. The open question about the removal of those tokens keeps the list
 - [x] No "Came from" and no "Used in" line on a reference page (2026-12-18, Ryan's decision, later the same day). A reference page shows the component as it is. The site must not read as a post-mortem or a salvage job: it shows the breadth, quality, scalability and maintainability of the system. The history (`@source` in each example, `examples/used-in.json`, `provenance.md`) stays in the files, for the Story pages. "Source" stays, because the reader can open that file. Five example descriptions that named old Atlas classes were changed for the same reason. This replaces the "Used in" part of the decision of 2026-12-17
 - [x] The data for "Used in", for each component, form and layout page (2026-12-18). `scripts/usage-audit.py` is rewritten: it takes the classes of each example's markup, keeps those that the partial defines and that have the name of the component, and looks for them in the view templates of the six app repositories. It writes `examples/used-in.json` (apps only, no counts), and the page reads that file. It looks also for the names from before the merge (`FORMER` in the script, from `provenance.md`): the apps wrote `ghost`, not `skeleton`. 46 of 47 pages have a line. The input group has none: no app has its markup (decision of 2026-12-17). The checkbox, radio, number, file and toggle partials style only their classes, so a bare `input type="checkbox"` in an app does not count. The script that wrote `button.usage.json` is in the git history
-- [ ] Write the guidance file for every component from its Sass: `## Modifiers`, `## Accessibility` and the `decisions:` line
+- [ ] Write the guidance file for every component from its Sass: `## Modifiers` and `## Accessibility`. No `decisions:` line and no figures from the apps (2026-12-18). The rule still holds that guidance rests on evidence from the apps; the evidence is not shown
 - [x] Revise `docs/site-design.md` and the "Component pages" section of `docs/conventions.md` to the decision of 2026-12-17, and change the prototype to match (2026-12-17)
-- [ ] Correct the origin of the input group: an unused stub in Atlas, finished in the merge
+- [ ] Correct the origin of the input group in its `@source` line and in `provenance.md`: an unused stub in Atlas, finished in the merge. Low priority since 2026-12-18: the site does not show the origin
+- [ ] Pages for the parts of the system that have none (breadth, 2026-12-18). Each needs an example file with markup from the apps' real views:
+  - Layouts: navbar, static, golden
+  - Utilities: display, flex, grid, container, position, size. Color, margin, padding and text have a part on a foundation page; decide if each also needs a page
+  - Base: lists, horizontal rule, validation errors
+  - Integrations: DataTables
+- [ ] Clean the system where a page would show an inconsistency (2026-12-18). The open questions in section 5 list them: the tokens that no rule uses, the spaces, shadows and times that are not tokens, and the base font size. Each is Ryan's decision, one at a time
 - [ ] Modernize Sass: `sass:map` instead of global `map-get`, and fix the mixed-declaration warnings ahead of Dart Sass 3
 - [ ] Replace the invented `ridgelinemech.com` addresses in examples with `example.com`, in case the domain is real
 
@@ -177,17 +196,17 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 - [ ] Page templates from the agreed prototype
 - [ ] Component pages generated from `examples/`
 - [ ] Token pages generated from `src/tokens/`
-- [ ] Guideline pages from `docs/conventions.md`
+- [ ] Guideline pages (the sidebar group "Guidelines") from `docs/conventions.md` and `docs/writing.md`: naming, token layers, the partial template, accessibility rules, and the build checks (`check-tokens`, `check-prose`). These pages are the evidence for scalability and maintainability. Leave out the tables that map old Atlas names to new ones
 - [ ] Search index built at generation time
-- [ ] Provenance line per component, from `@source` plus a new tag linking to a design decision
+- Removed 2026-12-18: "Provenance line per component, from `@source` plus a new tag linking to a design decision"
 
-### Stage 4: Story and home content
+### Stage 4: Overview and home content
 
-- [ ] Home page: headline, stats strip, three ways in
+- [ ] Home page: headline, stats strip, ways in
 - [ ] "The apps it supported": source the screens (existing screen grabs, or run the old apps locally)
-- [ ] Story pages: the audit, the merge, the evolution from Atlas to Configure
-- [ ] Story page from the Button audit (`docs/button-audit.md`, `docs/button-audit.json`): how the conventions were measured in 492 views. Tell it as the system at work in the apps, not as a post-mortem (principle of 2026-12-18)
-- [ ] Decision pages from `playground/decisions.html`
+- [ ] Overview page: what the system is, how it is organized, the apps it ran. Everyday voice, Ryan's approval. It replaces the Story pages
+- [ ] New wording for the card "The story" on the home page, and confirm the name of the sidebar group (the prototype shows "Overview", with one planned page)
+- Removed from the site 2026-12-18, kept as material for the case study (stage 6): Story pages on the audit, the merge and the evolution from Atlas to Configure; the Story page from the Button audit (`docs/button-audit.md`, `docs/button-audit.json`: how the conventions were measured in 492 views); decision pages from `playground/decisions.html`
 
 ### Stage 5: Launch
 
@@ -195,10 +214,13 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 - [ ] Choose hosting and publish the site
 - [ ] Quality pass on the site's own frame: responsive layout and accessibility
 - [ ] Final check for secrets and licensed assets before the first push
+- [ ] Decide what the public repo contains (section 5), and act on it before the repo is public
+- [ ] The source chip becomes a link to the file on GitHub, if the repo is public
+- [ ] Lock the Font Awesome kit to the site's domain and to localhost
 
 ### Stage 6: Portfolio case study
 
-- [ ] Write the case study in `~/src/portfolio/_case-studies/`, linking to the site and the repo
+- [ ] Write the case study in `~/src/portfolio/_case-studies/`, linking to the site and the repo. It is the one place for the story of the work: the audit, the merge and the decisions. Material: `docs/merge-analysis.md`, `docs/provenance.md`, `docs/button-audit.md`, `playground/decisions.html`, `examples/used-in.json`. Tell it as the system at work in the apps
 - [ ] Screenshots of the live site
 
 ## 4. What Ryan needs to supply
@@ -208,20 +230,24 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 | Reactions to the prototype | Stage 1 | The page design is his decision |
 | Screens of the Configure marketplace and seller tools | Stage 4 | Existing screenshots, or confirmation that the old apps can run locally |
 | The go-ahead to make the repo public, and a hosting choice | Stage 5 | The private repo exists. Each push needs his go-ahead |
-| A read of the Story copy for accuracy | Stage 4 | Only he knows what happened |
+| Wording for the Overview and the home page card | Stage 4 | First-person copy is his |
+| A read of the case study for accuracy | Stage 6 | Only he knows what happened |
 
 ## 5. Open questions
 
 | Question | Needed by | Notes |
 |---|---|---|
-| Let the base font size follow the browser setting on wide screens? | Stage 2 | `html` has `font-size: var(--base-fs)` (16px) at 1040px or more and `100%` below. A user who sets a larger font size in the browser gets it only on a small screen. `100%` at each width would follow the setting. Check what each app had before a change |
-| Move the seven spaces that are not tokens to the scale? | Stage 2 | Counter padding `0.3rem` and the avatar in a counter `-0.3rem` (nearest steps 4px and 8px, so the look changes). Loading spinner `50px` (nearest 48px). Four rules with `1rem` can take `--space-100` with no change of look: avatar in a menu button, key-value pair, two in the lists |
-| Remove the tokens that no rule uses? | Stage 2 | `--fs-700`, `--fs-800`, `--fs-900`; `--space-700`, `--space-800` (and `--space-0`, which the utility loops use); `--elevation-500`, `--text-shadow-700`, `--inset-shadow-400`, `--inset-shadow-700`. Each page marks them as not used. Check the four apps for uses outside the system before a removal |
-| Move the shadows and times that are not tokens to tokens? | Stage 2 | Shadows: the full-screen loading spinner (two white shadows), the modal overlay (a dark inset shadow), the inset layers of the `glow-shadow` mixin. Times: the loading spinner (a cycle of 2s, squares 0.1s to 0.4s apart), the confirmation tooltip `tooltip--alert` (2s, after 200ms). These were the "Exceptions" parts of the Elevation and Motion pages |
-| Which other text on the reference pages reads as a post-mortem? | Stage 2 | To review with the principle of 2026-12-18: the Story page names "The audit" and "The merge" in the sidebar, and the card "The story" on the home page ("How the copies of the system living in each app were audited and merged into one source"). The home page copy is first-person and needs Ryan's approval |
+| Let the base font size follow the browser setting on wide screens? | Stage 2 (now a cleanup task) | `html` has `font-size: var(--base-fs)` (16px) at 1040px or more and `100%` below. A user who sets a larger font size in the browser gets it only on a small screen. `100%` at each width would follow the setting. Check what each app had before a change |
+| Move the seven spaces that are not tokens to the scale? | Stage 2 (now a cleanup task) | Counter padding `0.3rem` and the avatar in a counter `-0.3rem` (nearest steps 4px and 8px, so the look changes). Loading spinner `50px` (nearest 48px). Four rules with `1rem` can take `--space-100` with no change of look: avatar in a menu button, key-value pair, two in the lists |
+| Remove the tokens that no rule uses? | Stage 2 (now a cleanup task) | `--fs-700`, `--fs-800`, `--fs-900`; `--space-700`, `--space-800` (and `--space-0`, which the utility loops use); `--elevation-500`, `--text-shadow-700`, `--inset-shadow-400`, `--inset-shadow-700`. Check the four apps for uses outside the system before a removal |
+| Move the shadows and times that are not tokens to tokens? | Stage 2 (now a cleanup task) | Shadows: the full-screen loading spinner (two white shadows), the modal overlay (a dark inset shadow), the inset layers of the `glow-shadow` mixin. Times: the loading spinner (a cycle of 2s, squares 0.1s to 0.4s apart), the confirmation tooltip `tooltip--alert` (2s, after 200ms). These were the "Exceptions" parts of the Elevation and Motion pages |
+| What does the public repo contain? | Stage 5 | `docs/provenance.md`, `docs/merge-analysis.md`, `docs/button-audit.md`, `playground/decisions.html`, `examples/used-in.json`, the `@source` lines and this plan are the whole history of the project. No link on the site does not hide a file in a public repo. Options: keep them public, move them out before launch, or keep the repo private and publish only the site (then the source chip is not a link) |
+| Does each utility group need a page of its own? | Stage 2 | Color, margin, padding and text have a part on a foundation page. Display, flex, grid, container, position and size have none |
 | Make the other flex alignment classes direction-aware? | Stage 2 | `flex--inline-start`, `--inline-between` and `--inline-end` set `justify-content`. The `flex--block-*` classes set `align-items`. Each is correct in a row and acts on the other axis in a column. `flex--inline-center` is corrected (2026-12-18). Count the column uses in the apps before a change to the others |
 | Two home page facts to confirm | Stage 4 | "The week I replaced Bootstrap" is from the proof-of-concept case study. "Kept them looking like one product" is an inference drafted for Ryan |
 | Generator: Eleventy or Astro? | Stage 3 | Eleventy unless interactive pieces are needed |
 | Hosting | Stage 5 | GitHub Pages is the obvious fit for a public repo |
 | Do the old apps still run locally, for screenshots? | Stage 4 | Not checked |
+| Is 17px enough between a card title and tabs in a card header? | Stage 2 | Changed from 9px on 2026-12-18 |
+| The avatar fallback icon has a contrast of about 2.0:1. Darker? | Stage 2 | |
 | The résumé and experience profile call 2023 to 2025 work "the Atlas marketplace". Align with "Configure marketplace"? | Stage 6 | Neither file has been changed |

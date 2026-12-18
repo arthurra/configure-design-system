@@ -100,7 +100,7 @@ The order of the sections is:
 2. One live example with a caption.
 3. The size of the work: four numbers. The site counts the components, the examples and the tokens from the source.
 4. The apps that the system supported, each with a screen.
-5. Three links to the story, the decisions and the components.
+5. Links to the overview and the components.
 
 The live example is the list and detail screen of the master list, with no row selected.
 
@@ -108,25 +108,26 @@ The live example is the list and detail screen of the master list, with no row s
 
 The order of the sections is:
 
-1. Title and summary.
-2. Origin lines: "Came from", "Shaped by", "Source" and "Used in".
-3. Examples.
-4. Modifiers.
-5. Accessibility.
-6. Tokens.
+1. Title, with the source chip beside it, and the summary.
+2. Examples.
+3. Modifiers.
+4. Accessibility.
+5. Tokens.
 
-The page has no other sections. The "Used in" line gives the names of the apps that used the component. The page shows no counts of use, and it does not tell the reader when to use the component.
+The page has no other sections. It shows the component as it is. It does not show where the component came from, which apps used it or which decision changed it. It has no counts of use, and it does not tell the reader when to use the component (decisions of 2026-12-17 and 2026-12-18, `plan.md` section 1).
 
-### Audit page
+The source chip is at the end of the title row, centered on the title. It shows one path, or a folder and its number of files, or "N source files". The last form opens a list of the paths.
 
-Components do not have an evidence page. One page in the Story section shows the audit of the button: the use in each app, the conventions, where the apps did not agree, and the changes in the merge. Its draft is `playground/site/evidence.html`.
+### History
+
+The site has no page and no line about the history of the system: no audit page, no decisions page, no origin lines. Those records are in `docs/` for our own reference.
 
 `conventions.md` gives the source files of the component page.
 
 ## 8. Text
 
 - Reference pages obey `writing.md`.
-- The home page and the Story section use the everyday voice. Section 9 of `writing.md` gives its rules.
+- The home page and the Overview use the everyday voice. Section 9 of `writing.md` gives its rules.
 - Each statement about the apps must come from the code of the apps or from a document that Ryan wrote. If you cannot find the evidence, do not make the statement.
 
 ## 9. Accessibility

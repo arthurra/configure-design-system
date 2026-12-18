@@ -136,7 +136,6 @@ The docs site makes each component page from the files of the component. Do not 
 |---|---|---|
 | `examples/<group>/<name>.html` | A person | The examples and the header tags |
 | `examples/<group>/<name>.md` | A person | The guidance |
-| `examples/<group>/<name>.usage.json` | `scripts/usage-audit.py` | Which apps used the component |
 | `src/**/_<name>.scss` | A person | The styles. The site reads the tokens from them. |
 
 Each part of the page has one source.
@@ -145,36 +144,19 @@ Each part of the page has one source.
 |---|---|
 | Title | `@component` |
 | Summary | `@summary` |
-| "Came from" | `@source` |
-| "Shaped by" | `decisions:` in the guidance file |
-| "Source" | The paths of the partials |
-| "Used in" | The apps in the usage file that have a view with the component |
+| Source chip | The paths of the partials |
 | Examples | The `<section data-example>` elements |
 | Modifiers | `## Modifiers` in the guidance file |
 | Accessibility | `## Accessibility` in the guidance file |
 | Tokens | Each `var(--token)` in the partials |
 
-### Usage file
+### Records that the site does not show
 
-The usage file records which apps used the component. The site shows the names of those apps in the "Used in" line. It does not show counts.
-
-```bash
-python3 scripts/usage-audit.py button examples/components/button.usage.json
-```
-
-The script looks for the class of the block in the view templates of the six app repositories. Do not edit the result.
-
-Give the script the class that the markup uses, not the name of the file. The file `_tabs.scss` styles the class `tab-container`. A search for the wrong class finds no use.
-
-A component that no app used has no "Used in" line. It keeps its page.
+The `@source` tag of an example file records where the component came from. `examples/used-in.json` records which apps used each component; `scripts/usage-audit.py` writes it, with no arguments. The site shows neither. They are our own records (`plan.md` section 1).
 
 ### Guidance file
 
 ```markdown
----
-decisions: 1, 2, 3
----
-
 ## Modifiers
 
 | Class | Effect |
@@ -188,16 +170,14 @@ decisions: 1, 2, 3
 
 | Section | Rule |
 |---|---|
-| `decisions:` | The numbers of the decisions in the decisions log that changed the component. |
 | `## Modifiers` | A table with one row for each modifier in the Sass. Write what the modifier does. |
 | `## Accessibility` | What the markup must have. |
 
 Two rules apply to all the sections:
 
-1. Write what the Sass and the markup do. Do not tell the reader when to use the component. Guidance that does not come from the apps is not evidence.
+1. Write what the Sass and the markup do. Do not tell the reader when to use the component. A rule must have evidence in the apps, but the page does not show the evidence.
 2. Write the text to the rules in `writing.md`.
 
-The guidance file of the button has three more sections: `## Conventions in the apps`, `## Where the apps did not agree` and `## Changes in the merge`. They are the source of the audit page in the Story section. Other components do not have them.
 
 ## Building
 

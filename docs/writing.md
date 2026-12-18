@@ -14,7 +14,7 @@ Say that the text is "guided by" Simplified Technical English. Do not say that t
 | Guideline pages, which include `conventions.md` | These rules |
 | `@summary` and `data-description` text in the example files | These rules |
 | Usage guidance and accessibility notes | These rules |
-| Welcome page and Story section | Everyday voice. Refer to section 9 |
+| Welcome page and Overview | Everyday voice. Refer to section 9 |
 
 ## 2. Two types of text
 
@@ -128,7 +128,7 @@ The specification writes its warning rules for safety. This project applies the 
 
 ## 9. The everyday voice
 
-The welcome page and the Story section do not follow sections 2 to 8. They tell a story to a reader of a portfolio, so they can use contractions, longer sentences and all tenses.
+The welcome page and the Overview do not follow sections 2 to 8. They tell a story to a reader of a portfolio, so they can use contractions, longer sentences and all tenses.
 
 They still follow the voice of the portfolio, the résumé and the experience profile: warm, factual, confident without swagger. They do not use em dashes.
 

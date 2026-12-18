@@ -216,7 +216,7 @@ function sidebar(files, current) {
     <label for="filter">Filter the pages</label><input id="filter" type="search" autocomplete="off">
     <p class="side__empty" id="filter-empty" hidden>No page has that name.</p>
     <nav aria-label="Pages">
-      <h2>Story</h2><ul>${planned(["Overview", "The audit", "The merge"])}</ul>
+      <h2>Overview</h2><ul>${planned(["Overview"])}</ul>
       <h2>Foundations</h2><ul>${foundations}</ul>
       ${live}
       <h2>Guidelines</h2><ul>${planned(["Conventions", "Writing rules"])}</ul>
