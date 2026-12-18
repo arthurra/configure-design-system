@@ -10,19 +10,24 @@
       <div class="avatar avatar--sm"><img src="https://placehold.co/96x96/png?text=DM" alt=""></div>
       <span>Dana Morales</span>
     </div>
-    <span class="tile tile--light">Pricing and availability upon request</span>
+    <span class="tile tile--light u-text-h6">Pricing and availability upon request</span>
   </div>
 </section>
 
-<section data-example="Dashed" data-description="tile--dashed has a dashed border. Use it for an empty area.">
-  <div class="tile tile--dashed" style="max-width: 24rem">
-    <span>No documents. Add a submittal or a cut sheet.</span>
-  </div>
+<section data-example="Dashed" data-description="tile--dashed has a dashed border. The apps use it for a button that adds an item to a list.">
+  <button class="tile tile--light tile--dashed flex--block-center u-p-050 u-text-link">
+    <i class="fa-solid fa-plus" aria-hidden="true"></i> Add a customer
+  </button>
 </section>
 
-<section data-example="Info and danger" data-description="tile--info has a blue fill. tile--danger has a red fill, bold text and an icon.">
+<section data-example="Info and danger" data-description="tile--info has a blue fill. The apps use it for an active filter, with a tag__close button. tile--danger has a red fill, bold text and an icon.">
   <div class="flex flex--gap-100">
-    <div class="tile tile--info">This quote is valid for 30 days.</div>
+    <div class="tile tile--info">
+      Rooftop units
+      <button class="tag__close" aria-label="Remove the filter Rooftop units">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
     <div class="tile tile--danger">The supplier declined this request.</div>
   </div>
 </section>
@@ -30,11 +35,11 @@
 <section data-example="Link" data-description="tile--link makes the full tile a link, with a blue edge when the pointer is on it. tile__icon gives the icon a muted color.">
   <div class="flex flex--gap-100">
     <a href="#submittal" class="tile tile--link">
-      <span class="tile__icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></span>
+      <span class="tile__icon"><i class="fa-regular fa-file-lines" aria-hidden="true"></i></span>
       <span>48FC submittal data</span>
     </a>
     <a href="#installation" class="tile tile--link">
-      <span class="tile__icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></span>
+      <span class="tile__icon"><i class="fa-regular fa-file-lines" aria-hidden="true"></i></span>
       <span>Installation instructions</span>
     </a>
   </div>

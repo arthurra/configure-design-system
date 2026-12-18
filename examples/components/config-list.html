@@ -4,7 +4,7 @@
   @source Configure.Client · components/_config-list.scss
   @summary The list of option groups in the product configurator. Each group has a title and a row of options.
 -->
-<section data-example="Option groups" data-description="The title shows the name of the group and the selected value. Each option is a select tile.">
+<section data-example="Option groups" data-description="The title shows the name of the group and the selected value. Each option is a select tile. select-tile--original marks the option of the first specification.">
   <ul class="config-list" style="max-width: 32rem">
     <li class="config-list-group" aria-labelledby="config-voltage-title" aria-describedby="config-voltage-value">
       <div class="config-list-group__title">
@@ -13,7 +13,7 @@
       </div>
       <div class="config-list__variation-list-container">
         <ul class="config-list__variation-list">
-          <li><button class="config-list__variation-button select-tile">115V</button></li>
+          <li><button class="config-list__variation-button select-tile select-tile--original">115V</button></li>
           <li><button class="config-list__variation-button select-tile select-tile--active">208–230V</button></li>
           <li><button class="config-list__variation-button select-tile">460V</button></li>
         </ul>

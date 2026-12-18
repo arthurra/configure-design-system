@@ -5,42 +5,44 @@
   @summary A row of numbers below a row of tabs. The apps use it for sales statistics.
 -->
 <section data-example="Statistics" data-description="Each dashboard__cell has a title with an icon and a value. Below the small breakpoint, the cells are in one column.">
-  <div class="dashboard__cells-container">
-    <div class="dashboard__cell">
-      <h4 class="dashboard__cell-title">
-        <i class="fa-solid fa-circle-plus dashboard__cell-icon" aria-hidden="true"></i>
-        Promotions created
-      </h4>
-      <h2 class="dashboard__cell-value">12</h2>
+  <section class="dashboard-container">
+    <div class="dashboard__cells-container">
+      <div class="dashboard__cell">
+        <h4 class="dashboard__cell-title">
+          <i class="fa-solid fa-circle-plus dashboard__cell-icon" aria-hidden="true"></i>
+          Promotions created
+        </h4>
+        <h2 class="dashboard__cell-value">12</h2>
+      </div>
+      <div class="dashboard__cell">
+        <h4 class="dashboard__cell-title">
+          <i class="fa-solid fa-eye dashboard__cell-icon" aria-hidden="true"></i>
+          Impressions
+        </h4>
+        <h2 class="dashboard__cell-value">1,840</h2>
+      </div>
+      <div class="dashboard__cell">
+        <h4 class="dashboard__cell-title">
+          <i class="fa-solid fa-cart-shopping dashboard__cell-icon" aria-hidden="true"></i>
+          Purchases
+        </h4>
+        <h2 class="dashboard__cell-value">36</h2>
+      </div>
+      <div class="dashboard__cell">
+        <h4 class="dashboard__cell-title">
+          <i class="fa-solid fa-dollar-sign dashboard__cell-icon" aria-hidden="true"></i>
+          Commissions
+        </h4>
+        <h2 class="dashboard__cell-value">$4,280</h2>
+      </div>
     </div>
-    <div class="dashboard__cell">
-      <h4 class="dashboard__cell-title">
-        <i class="fa-solid fa-eye dashboard__cell-icon" aria-hidden="true"></i>
-        Impressions
-      </h4>
-      <h2 class="dashboard__cell-value">1,840</h2>
-    </div>
-    <div class="dashboard__cell">
-      <h4 class="dashboard__cell-title">
-        <i class="fa-solid fa-cart-shopping dashboard__cell-icon" aria-hidden="true"></i>
-        Purchases
-      </h4>
-      <h2 class="dashboard__cell-value">36</h2>
-    </div>
-    <div class="dashboard__cell">
-      <h4 class="dashboard__cell-title">
-        <i class="fa-solid fa-dollar-sign dashboard__cell-icon" aria-hidden="true"></i>
-        Commissions
-      </h4>
-      <h2 class="dashboard__cell-value">$4,280</h2>
-    </div>
-  </div>
+  </section>
 </section>
 
-<section data-example="Tabs" data-description="dashboard__tabs-container--border adds a line below the tabs. dashboard__tab-link--active marks the selected tab.">
+<section data-example="Tabs" data-description="The tabs set the period of the statistics. dashboard__tab-link--active marks the selected tab. dashboard__tabs-container--border adds a line below the tabs.">
   <ul class="dashboard__tabs-container dashboard__tabs-container--border">
-    <li><a class="dashboard__tab-link dashboard__tab-link--active" aria-current="true">This month</a></li>
-    <li><a class="dashboard__tab-link" href="#quarter">This quarter</a></li>
-    <li><a class="dashboard__tab-link" href="#year">This year</a></li>
+    <li class="dashboard__tab"><a href="#all-time" class="dashboard__tab-link dashboard__tab-link--active" aria-current="true">All-time</a></li>
+    <li class="dashboard__tab"><a href="#week" class="dashboard__tab-link">Last 7 days</a></li>
+    <li class="dashboard__tab"><a href="#month" class="dashboard__tab-link">Last 30 days</a></li>
   </ul>
 </section>

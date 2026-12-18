@@ -4,12 +4,12 @@
   @source Configure.Client · components/_kvp.scss
   @summary A label and its value in a description list. Below the small breakpoint, the label and the value are side by side.
 -->
-<section data-example="Order summary" data-description="Each pair is a dl with one kvp__key and one kvp__value. The value can contain a component, for example a tag.">
-  <ul class="flex flex--gap-200" style="list-style: none; margin: 0; padding: 0">
+<section data-example="Order summary" data-description="Each pair is a dl with one kvp__key and one kvp__value. The value can contain a component, for example a tag. Below the small breakpoint, flex--mobile-column puts the pairs in one column.">
+  <ul class="flex flex--mobile-column">
     <li>
       <dl class="kvp">
         <dt class="kvp__key">Status</dt>
-        <dd class="kvp__value"><span class="tag" data-status="Purchased">Purchased</span></dd>
+        <dd class="kvp__value"><div class="tag" data-status="Purchased">Purchased</div></dd>
       </dl>
     </li>
     <li>
@@ -20,8 +20,20 @@
     </li>
     <li>
       <dl class="kvp">
-        <dt class="kvp__key">Order date</dt>
-        <dd class="kvp__value">March 14, 2025</dd>
+        <dt class="kvp__key">Date</dt>
+        <dd class="kvp__value">03/14/2025</dd>
+      </dl>
+    </li>
+    <li>
+      <dl class="kvp">
+        <dt class="kvp__key">Supplier</dt>
+        <dd class="kvp__value">Ridgeline Mechanical</dd>
+      </dl>
+    </li>
+    <li>
+      <dl class="kvp">
+        <dt class="kvp__key">Order total</dt>
+        <dd class="kvp__value">$18,420.00</dd>
       </dl>
     </li>
   </ul>
