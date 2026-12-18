@@ -12,12 +12,6 @@
   </div>
 </section>
 
-<section data-example="Success" data-description="counter--success has a green fill.">
-  <div class="flex flex--block-center">
-    <span class="counter counter--success">2</span>
-    <span class="counter counter--success counter--lg">12</span>
-  </div>
-</section>
 
 <section data-example="In a tab" data-description="The apps put the counter after the label of a tab or a navigation link.">
   <ul class="tab-container">
@@ -28,4 +22,67 @@
       <a href="#orders">Orders</a>
     </li>
   </ul>
+</section>
+
+<section data-example="On the corner of a button" data-description="Add button__counter to the counter in an icon button. A number shows how many. Here, it is the filters that are on. A check shows that a state is true when the number is not important.">
+  <div class="flex flex--gap-150">
+    <button class="button button--icon" aria-label="Filter, 2 filters on">
+      <i class="fa-regular fa-filter" aria-hidden="true"></i>
+      <span class="counter button__counter">2</span>
+    </button>
+    <button class="button button--icon" aria-label="Filter, filters on">
+      <i class="fa-regular fa-filter" aria-hidden="true"></i>
+      <span class="counter button__counter"><i class="fa-regular fa-check" aria-hidden="true"></i></span>
+    </button>
+    <button class="button button--icon" aria-label="Menu, 3 quotes to view">
+      <i class="fa-regular fa-bars" aria-hidden="true"></i>
+      <span class="counter button__counter">3</span>
+    </button>
+  </div>
+</section>
+
+<section data-example="On the corner of a tag" data-description="Add tag__counter to the counter in a tag. A number shows how many. Here, it is the edits to a product. A check in counter--success shows that the user completed an action. Here, the user voted on the product.">
+  <div class="flex flex--gap-150">
+    <div class="tag tag--warning">
+      <i class="fa-regular fa-pen" aria-hidden="true"></i>
+      <span class="u-sr-only">Edits</span>
+      <span class="tag__counter counter">2</span>
+    </div>
+    <div class="tag">
+      Type A
+      <span class="tag__counter counter counter--success">
+        <i class="fa-solid fa-check fa-sm" aria-hidden="true"></i>
+        <span class="u-sr-only">You voted</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<section data-example="On the corner of an avatar" data-description="A counter in an avatar goes to the bottom corner. A number shows how many people or items the avatar is for. For the state of one person, use avatar__status-flag with an icon. Here, it is a check for a person who voted.">
+  <div class="flex flex--gap-150">
+    <div class="avatar avatar--sm avatar--flag">
+      <i class="fa-regular fa-user-group" aria-hidden="true"></i>
+      <span class="counter">12</span>
+    </div>
+    <div class="avatar avatar--sm">
+      <img src="" alt="Lily Dodson">
+      <span class="avatar__status-flag">
+        <i class="fa-solid fa-circle-check u-color-success-400" aria-hidden="true"></i>
+        <span class="u-sr-only">Voted</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<section data-example="With an avatar" data-description="An avatar in the counter shows that the user is one of the people counted. Here, the user voted for this option and 3 people voted in all.">
+  <div class="flex">
+    <span class="counter">
+      <span class="avatar"><img src="" alt="You voted for this option" data-fallback-icon="user"></span>
+      3
+    </span>
+    <span class="counter counter--lg">
+      <span class="avatar"><img src="" alt="You voted for this option" data-fallback-icon="user"></span>
+      3
+    </span>
+  </div>
 </section>

@@ -58,6 +58,22 @@
   }
 }
 
+// A counter on the bottom corner of a tag. The tag is the positioning parent.
+// Source: Configure Approvals components/_tag.css, ported 2026-12.
+.tag:has(> .tag__counter) {
+  position: relative;
+}
+
+.tag__counter {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  box-shadow: 0 0 0 var(--border-width) #fff;
+  // The center of the counter is on the corner of the tag. The app had
+  // translate(40%, -70%), which put the counter on the last letter of the tag.
+  transform: translate(50%, -50%);
+}
+
 .tag__close {
   padding: var(--space-025);
   color: currentColor;

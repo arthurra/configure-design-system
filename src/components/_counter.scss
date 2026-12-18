@@ -13,26 +13,40 @@
 /* ---------------------------------------- */
 
 .counter {
+  --counter-size: 1.25rem;
+
   @include h6;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-025);
-  min-width: 1.25rem;
-  height: 1.25rem;
+  min-width: var(--counter-size);
+  height: var(--counter-size);
   padding: 0 0.3rem;
-  line-height: 1.25rem;
+  line-height: var(--counter-size);
   white-space: nowrap;
   color: var(--color-text-700);
   background-color: var(--color-primary-050);
   border-color: var(--color-primary-400);
   border-width: var(--button-border-width);
   border-style: solid;
-  border-radius: 0.625rem;
+  border-radius: calc(var(--counter-size) / 2);
 }
 
+// An avatar in a counter takes the height of the counter and sits on its
+// start edge. Configure Approvals put the picture of the user there to show
+// that the user is one of the people counted.
 .counter .avatar {
-  margin-left: calc(-0.3rem - var(--border-width));
+  --counter-avatar-size: calc(var(--counter-size) - var(--button-border-width) * 2);
+
+  width: var(--counter-avatar-size);
+  min-width: var(--counter-avatar-size);
+  height: var(--counter-avatar-size);
+  margin-left: -0.3rem;
+  // The fallback icon is 150% of this size, the same ratio as in an avatar
+  // of the default size.
+  font-size: calc(var(--counter-avatar-size) / 3);
+  border: 0;
 }
 
 /* ---------------------------------------- */
@@ -40,12 +54,14 @@
 /* ---------------------------------------- */
 
 .counter--lg {
-  min-width: 1.75rem;
-  height: 1.75rem;
-  line-height: 1.75rem;
-  border-radius: 0.875rem;
+  --counter-size: 1.75rem;
 }
 
+// The success counter follows the default counter: step 050 for the fill and
+// step 400 for the border. Configure Approvals used it for a check, not for a
+// number. Before 2026-12 it changed only the fill, which put dark text on
+// success-400 at about 2.2:1.
 .counter--success {
-  background-color: var(--color-success-400);
+  background-color: var(--color-success-050);
+  border-color: var(--color-success-400);
 }
