@@ -75,13 +75,14 @@
 
   &-title {
     display: flex;
-    align-items: center;
+    // The icon sits on the baseline of the first line of the title, also when
+    // the title wraps. The app centered the icon on the full height.
+    align-items: baseline;
     gap: var(--space-050);
     color: var(--color-text-050);
   }
 
   &-icon {
-    padding-top: calc(var(--space-025) / 2);
     font-size: 75%;
     color: var(--color-text-050);
   }
