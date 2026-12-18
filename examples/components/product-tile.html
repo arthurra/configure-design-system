@@ -4,11 +4,11 @@
   @source Configure.Client · components/_product-tile.scss
   @summary An image of a product category with a caption of two lines.
 -->
-<section data-example="Default" data-description="The image is above the caption. Below the small breakpoint, the image is to the left of the caption.">
+<section data-example="Default" data-description="The image is above the caption. The products in these examples have no image, so each tile shows the fallback: a picture icon on a light blue fill. Below the small breakpoint, the image is to the left of the caption.">
   <ul class="grid grid--responsive">
     <li>
       <figure class="product-tile">
-        <img src="https://placehold.co/200x200/f5f5f5/53555c?text=Fan" alt="" class="product-tile__image">
+        <img src="" alt="" class="product-tile__image">
         <figcaption class="product-tile__caption">
           <span>HVLS fan</span>
           <span class="u-color-text-300">3 suppliers</span>
@@ -17,7 +17,7 @@
     </li>
     <li>
       <figure class="product-tile">
-        <img src="https://placehold.co/200x200/f5f5f5/53555c?text=RTU" alt="" class="product-tile__image">
+        <img src="" alt="" class="product-tile__image">
         <figcaption class="product-tile__caption">
           <span>Rooftop unit</span>
           <span class="u-color-text-300">Multiple manufacturers</span>
@@ -29,7 +29,7 @@
 
 <section data-example="Small" data-description="product-tile--small makes the image smaller.">
   <figure class="product-tile product-tile--small" style="max-width: 10rem">
-    <img src="https://placehold.co/200x200/f5f5f5/53555c?text=Fan" alt="" class="product-tile__image">
+    <img src="" alt="" class="product-tile__image">
     <figcaption class="product-tile__caption">
       <span>HVLS fan</span>
       <span class="u-color-text-300">3 suppliers</span>
@@ -39,20 +39,10 @@
 
 <section data-example="Horizontal" data-description="product-tile--horizontal puts the image to the left of the caption at each width and removes the border of the tile.">
   <figure class="product-tile product-tile--horizontal" style="max-width: 20rem">
-    <img src="https://placehold.co/200x200/f5f5f5/53555c?text=RTU" alt="" class="product-tile__image">
+    <img src="" alt="" class="product-tile__image">
     <figcaption class="product-tile__caption">
       <span>Rooftop unit</span>
       <span class="u-color-text-300">Multiple manufacturers</span>
-    </figcaption>
-  </figure>
-</section>
-
-<section data-example="Missing image" data-description="If the image does not load, the tile shows a picture icon on a light blue fill. The image in this example has an empty src.">
-  <figure class="product-tile" style="max-width: 12rem">
-    <img src="" alt="" class="product-tile__image">
-    <figcaption class="product-tile__caption">
-      <span>HVLS fan</span>
-      <span class="u-color-text-300">3 suppliers</span>
     </figcaption>
   </figure>
 </section>

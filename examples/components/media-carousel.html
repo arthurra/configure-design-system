@@ -4,10 +4,10 @@
   @source Configure.Client · components/_media-carousel.scss
   @summary One image at a time, with buttons for the previous and the next image and a row of markers.
 -->
-<section data-example="Default" data-description="marker--active shows the position of the current image. If there is only one image, leave out the buttons and the markers.">
+<section data-example="Default" data-description="marker--active shows the position of the current image. The product in this example has no image, so the carousel shows the fallback: a picture icon on a light blue fill. If there is only one image, leave out the buttons and the markers.">
   <div class="media-carousel" style="max-width: 28rem">
     <figure class="media-carousel__media-container">
-      <img src="https://placehold.co/800x640/f5f5f5/53555c?text=Rooftop+unit" alt="Rooftop unit, front view">
+      <img src="" alt="Rooftop unit, front view">
     </figure>
     <button class="media-carousel__button media-carousel__button--prev" aria-label="Previous image">
       <i class="fa-solid fa-angle-left" aria-hidden="true"></i>
@@ -21,13 +21,5 @@
       <div class="marker"></div>
       <div class="marker"></div>
     </div>
-  </div>
-</section>
-
-<section data-example="Missing image" data-description="If the image does not load, the carousel shows a picture icon on a light blue fill. The image in this example has an empty src.">
-  <div class="media-carousel" style="max-width: 28rem">
-    <figure class="media-carousel__media-container">
-      <img src="" alt="">
-    </figure>
   </div>
 </section>

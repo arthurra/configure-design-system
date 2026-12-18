@@ -62,6 +62,9 @@
 
   .media-carousel__button {
     @include focus;
+    // Positioned so that the buttons stay above the image fallback, which
+    // covers the carousel when the image does not load.
+    position: relative;
     appearance: none;
     width: var(--space-200);
     aspect-ratio: 1;
@@ -96,6 +99,7 @@
   }
 
   &__paginator {
+    position: relative;
     grid-area: page;
     display: flex;
     place-items: end center;
