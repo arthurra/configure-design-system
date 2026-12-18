@@ -139,9 +139,19 @@ code, kbd, pre { font-family: var(--site-ff-mono); font-weight: 500; font-size: 
 .page__toc { display: none; }
 
 .page h1 { font-size: var(--fs-600); letter-spacing: -0.03em; }
+.page__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-050) var(--space-200); }
+/* The source chip. It is centered on the title, and it has the same height on each page. */
+.page__source { font-size: var(--fs-200); line-height: 1; color: var(--site-ink-2); }
+.page__source code { display: inline-flex; align-items: center; gap: var(--space-050); padding: var(--space-025) var(--space-050); line-height: 1.25; white-space: nowrap; }
+.sources { position: relative; }
+.sources summary { display: block; list-style: none; cursor: pointer; border-radius: var(--border-radius-400); }
+.sources summary::-webkit-details-marker { display: none; }
+.sources summary code::after { content: ""; width: 0.4em; height: 0.4em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; translate: 0 -0.1em; rotate: 45deg; }
+.sources[open] summary code::after { translate: 0 0.1em; rotate: 225deg; }
+.sources summary:hover code { color: var(--site-ink); }
+.sources ul { position: absolute; top: calc(100% + var(--space-050)); right: 0; z-index: 5; display: grid; gap: var(--space-025); width: max-content; margin: 0; padding: var(--space-050); list-style: none; background: #fff; border: var(--border-width) solid var(--site-rule); border-radius: var(--border-radius-400); box-shadow: var(--elevation-400); }
+.sources li code { padding: var(--space-025) var(--space-050); background: none; }
 .page__summary { max-width: var(--site-measure); margin-top: var(--space-100); font-size: var(--fs-400); line-height: 1.5; }
-.origin { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-025) var(--space-150); max-width: var(--site-measure); margin-top: var(--space-150); padding-top: var(--space-100); border-top: var(--border-width) solid var(--site-rule); font-size: var(--fs-200); }
-.origin dt { color: var(--site-ink-2); }
 
 .page h2 { margin-top: var(--space-400); padding-top: var(--space-150); border-top: var(--border-width) solid var(--site-rule); font-size: var(--fs-500); }
 .page h3 { margin-top: var(--space-250); font-size: var(--fs-400); }
@@ -214,8 +224,8 @@ code, kbd, pre { font-family: var(--site-ff-mono); font-weight: 500; font-size: 
   .page { padding: var(--space-200) var(--space-100) var(--space-400); }
   .page h1 { font-size: var(--fs-500); }
   .page h2 { margin-top: var(--space-300); font-size: 1.5rem; }
-  .origin, .tokens { grid-template-columns: minmax(0, 1fr); }
-  .origin dd, .tokens dd { margin-bottom: var(--space-050); }
+  .tokens { grid-template-columns: minmax(0, 1fr); }
+  .tokens dd { margin-bottom: var(--space-050); }
 }
 
 @media (max-width: 30em) {

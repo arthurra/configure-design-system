@@ -191,8 +191,10 @@ async function tokensFor(name, sources) {
 function sourceLine(partials, file) {
   if (!partials.length) return `<code>examples/${file}</code>`;
   const dir = partials[0].slice(0, partials[0].lastIndexOf("/") + 1);
-  if (partials.length > 3 && partials.every((p) => p.startsWith(dir))) return `<code>${dir}</code> (${partials.length} partials)`;
-  return partials.map((p) => `<code>${p}</code>`).join(" ");
+  if (partials.length > 3 && partials.every((p) => p.startsWith(dir))) return `<code>${dir} · ${partials.length} files</code>`;
+  if (partials.length === 1) return `<code>${partials[0]}</code>`;
+  // Several files: one chip that opens the list, so the header has the same height on each page.
+  return `<details class="sources"><summary><code>${partials.length} source files</code></summary><ul>${partials.map((p) => `<li><code>${p}</code></li>`).join("")}</ul></details>`;
 }
 
 
@@ -273,11 +275,11 @@ async function component() {
   const guidePart = (t) => (part(t) ? `<h2 id="${slug(t)}">${t}</h2><div class="prose">${part(t).html}</div>` : "");
 
   body.innerHTML = `
-    <h1>${esc(title)}</h1>
+    <header class="page__head">
+      <h1>${esc(title)}</h1>
+      <div class="page__source"><span class="sr-only">Source: </span>${sourceLine(tokens.partials, file)}</div>
+    </header>
     <p class="page__summary">${esc(meta.summary ?? "")}</p>
-    <dl class="origin">
-      <dt>Source</dt><dd>${sourceLine(tokens.partials, file)}</dd>
-    </dl>
     ${sections[0]?.heading ? "" : `<h2 id="examples">Examples</h2>`}<div id="examples-list"></div>
     ${guidePart("Modifiers")}${guidePart("Exceptions")}${guidePart("Accessibility")}
     ${tokens.total ? `<h2 id="tokens">Tokens</h2><p class="prose">The partials of this component use ${tokens.total} tokens.</p>
@@ -314,6 +316,12 @@ async function component() {
 
   const toc = document.getElementById("toc");
   toc.innerHTML = `<h2>On this page</h2>${[...body.querySelectorAll("h2[id], h3[id]")].map((h) => `<a href="#${h.id}"${h.tagName === "H3" ? ' class="sub"' : ""}>${esc(h.textContent)}</a>`).join("")}`;
+  // The list of source files closes on a click outside it and on Escape.
+  const sourceList = body.querySelector(".sources");
+  if (sourceList) {
+    document.addEventListener("click", (e) => { if (!sourceList.contains(e.target)) sourceList.open = false; });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && sourceList.open) { sourceList.open = false; sourceList.querySelector("summary").focus(); } });
+  }
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 }
 
