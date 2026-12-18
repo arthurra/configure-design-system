@@ -114,6 +114,8 @@ Every component gets `examples/<group>/<name>.html`, where group is `components`
 
 Show realistic content: product, quote and order language from the Configure apps, no lorem ipsum. Show every modifier at least once.
 
+If an example uses a file of this repository, write its path from the root of the repository: `assets/images/configure-icon.png`. The site and the playground find the file from that path.
+
 Show components on the surface they're used on. Cards are layout containers that sit on the app's dark textured background, so an example built from cards gets `data-stage="app"` on its `<section>`. On a white surface, inside a card, group content with a tile (`.tile`, `.tile--light`), never a card.
 
 ### Attributes of an example

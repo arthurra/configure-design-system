@@ -57,7 +57,7 @@
       for (const sec of doc.querySelectorAll("section[data-example]")) {
         const wrap = document.createElement("div");
         wrap.innerHTML = `<h3 class="u-text-h5">${esc(sec.dataset.example)}</h3>${sec.dataset.description ? `<p class="pg-meta">${esc(sec.dataset.description)}</p>` : ""}
-          <div class="pg-stage" ${sec.dataset.stage ? `data-stage="${sec.dataset.stage}"` : ""}>${sec.innerHTML}</div>
+          <div class="pg-stage" ${sec.dataset.stage ? `data-stage="${sec.dataset.stage}"` : ""}>${sec.innerHTML.replaceAll('src="assets/', 'src="../assets/')}</div>
           <details class="pg-code"><summary class="pg-meta">Code</summary><pre>${esc(dedent(sec.innerHTML))}</pre></details>`;
         body.append(wrap);
       }

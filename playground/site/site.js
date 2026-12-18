@@ -41,7 +41,7 @@ function frameDocument(section) {
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="${ROOT}dist/configure.css">
 <style>html{overflow:hidden}body{margin:0;min-height:0;${body}}</style></head>
-<body>${section.html}
+<body>${section.html.replaceAll('src="assets/', `src="${ROOT}assets/`)}
 <script>
 document.addEventListener("click", function (e) {
   if (e.target.closest("a[href]")) e.preventDefault();
