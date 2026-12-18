@@ -109,6 +109,9 @@ aria-current="true".
     transition: all var(--transition-duration) var(--transition-timing-function);
 
     img {
+      // A picture icon shows if the image does not load.
+      @include img-fallback("\f03e");
+      position: relative;
       width: 100%;
       height: 100%;
       object-fit: contain;

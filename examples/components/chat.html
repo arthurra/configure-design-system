@@ -4,7 +4,7 @@
   @source Configure.Client · components/_chat.scss
   @summary A conversation between a user and the product assistant. A message can show text and a grid of results.
 -->
-<section data-example="Conversation" data-stage="app" data-description="The chat is in the body of a card, and the form is in the footer. Each chat__message has an avatar and a body. New messages move into view from below.">
+<section data-example="Conversation" data-stage="app" data-description="The chat is in the body of a card, and the form is in the footer. Each chat__message has an avatar and a body. The avatar of the user has no image here, so it shows the fallback icon. New messages move into view from below.">
   <div class="card" style="max-width: 44rem">
     <header class="card__header flex flex--baseline">
       <h3 class="card__title">ConfigureNow</h3>
@@ -14,7 +14,7 @@
       <div class="chat">
         <div class="chat__message">
           <div class="avatar avatar--sm u-mt-025">
-            <img src="https://placehold.co/96x96/png?text=DM" alt="Dana Morales">
+            <img src="" alt="" role="presentation" data-fallback-icon="user">
           </div>
           <span class="chat__message-body">
             <p class="chat__message-title u-mt-100">Me</p>
@@ -96,7 +96,7 @@
         <div class="chat">
           <div class="chat__message">
             <div class="avatar avatar--sm u-mt-025">
-              <img src="https://placehold.co/96x96/png?text=DM" alt="Dana Morales">
+              <img src="" alt="" role="presentation" data-fallback-icon="user">
             </div>
             <span class="chat__message-body">
               <p class="chat__message-title u-mt-100">Me</p>
