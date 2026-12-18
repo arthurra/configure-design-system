@@ -198,15 +198,6 @@ function sourceLine(partials, file) {
   return partials.map((p) => `<code>${p}</code>`).join(" ");
 }
 
-const count = (x) => x.toLocaleString("en-US");
-
-// The per-app table comes from the Button audit of 2026-12-16 (button.usage.json). The script that wrote it
-// is in the git history; scripts/usage-audit.py now writes only the apps. The table has no hand-written text.
-function usePerApp(u) {
-  const rows = u.apps.filter((a) => a.elements).map((a) => `<tr><td><code>${esc(a.repository)}</code></td><td>${esc(a.what)}</td><td>${count(a.viewsUsing)} of ${count(a.views)}</td><td>${count(a.elements)}</td></tr>`).join("");
-  return `<div class="table-wrap"><table><thead><tr><th scope="col">Repository</th><th scope="col">App</th><th scope="col">Views that used it</th><th scope="col">Elements</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="example__note">${esc(u.method)} Measured ${esc(u.measured)}.</p>`;
-}
 
 function sidebar(files, current) {
   const planned = (items) => items.map((i) => `<li><span>${i} <small class="planned">· planned</small></span></li>`).join("");
@@ -331,37 +322,4 @@ async function component() {
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 }
 
-// The evidence page: how the apps used one component. It is a page of its own, linked from the component
-// page's header, so that the component page shows only the component.
-async function evidence() {
-  const files = await json("examples/index.json");
-  const wanted = `${new URLSearchParams(location.search).get("c") ?? "components/button"}.html`;
-  const file = files.includes(wanted) ? wanted : "components/button.html";
-  const back = `component.html?c=${file.replace(".html", "")}`;
-
-  const side = document.getElementById("side");
-  side.innerHTML = sidebar(files, file);
-  wireSidebar(side);
-
-  const [html, guides] = await Promise.all([text(`examples/${file}`), json("examples/guides.json")]);
-  const guideFile = file.replace(".html", ".md"), usageFile = file.replace(".html", ".usage.json");
-  const guide = parseGuide(guides.includes(guideFile) ? await text(`examples/${guideFile}`) : null);
-  const usage = guides.includes(usageFile) ? await json(`examples/${usageFile}`) : null;
-  const title = parseExample(html).meta.component ?? titleOf(file);
-  document.title = `${title} in the apps · Configure Design System`;
-
-  const part = (t) => guide.sections.find((s) => s.title === t);
-  const guidePart = (t, label = t) => (part(t) ? `<h2 id="${slug(label)}">${label}</h2><div class="prose">${part(t).html}</div>` : "");
-  const body = document.getElementById("body");
-  body.innerHTML = `
-    <p class="page__back"><a href="${back}">${esc(title)}</a> <span aria-hidden="true">/</span> In the apps</p>
-    <h1>${esc(title)} in the apps</h1>
-    ${usage ? `<p class="page__summary">The Configure apps contained ${count(usage.total.elements)} of these elements, in ${count(usage.total.viewsUsing)} of ${count(usage.total.views)} views.</p>
-      <h2 id="use-in-each-app">Use in each app</h2>${usePerApp(usage)}`
-      : `<p class="page__gap">The use of this component in the apps is not measured. It is a stage 2 task. The Button page shows a measured page.</p>`}
-    ${guidePart("Conventions in the apps", "Conventions")}${guidePart("Where the apps did not agree")}${guidePart("Changes in the merge")}`;
-
-  document.getElementById("toc").innerHTML = `<h2>On this page</h2>${[...body.querySelectorAll("h2[id]")].map((h) => `<a href="#${h.id}">${esc(h.textContent)}</a>`).join("")}`;
-}
-
-({ home, component, evidence })[document.body.dataset.page]?.();
+({ home, component })[document.body.dataset.page]?.();
