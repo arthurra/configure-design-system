@@ -21,7 +21,7 @@ function parseExample(html) {
   const header = [...doc.body.childNodes].find((n) => n.nodeType === 8)?.textContent ?? "";
   const meta = Object.fromEntries([...header.matchAll(/@(\w+)\s+(.+)/g)].map((m) => [m[1], m[2].trim()]));
   const sections = [...doc.querySelectorAll("section[data-example]")].map((s) => ({
-    name: s.dataset.example, description: s.dataset.description ?? "", stage: s.dataset.stage ?? "", html: s.innerHTML,
+    name: s.dataset.example, description: s.dataset.description ?? "", stage: s.dataset.stage ?? "", width: Number(s.dataset.width) || 0, html: s.innerHTML,
   }));
   return { meta, sections };
 }
@@ -110,8 +110,21 @@ function mountFrame(section, label) {
   if (section.stage !== "tall") {
     iframe.addEventListener("load", () => {
       const body = iframe.contentDocument.body;
-      const fit = () => { iframe.style.height = `${Math.ceil(body.getBoundingClientRect().height)}px`; };
+      // data-width: the frame has the width of a larger screen, so the media
+      // queries of that screen apply, and is made smaller to fit the page.
+      const fit = () => {
+        const height = Math.ceil(body.getBoundingClientRect().height);
+        iframe.style.height = `${height}px`;
+        if (!section.width) return;
+        const scale = Math.min(1, figure.clientWidth / section.width);
+        iframe.style.width = `${section.width}px`;
+        iframe.style.transformOrigin = "0 0";
+        iframe.style.transform = `scale(${scale})`;
+        figure.style.height = `${Math.ceil(height * scale)}px`;
+        figure.style.overflow = "hidden";
+      };
       new ResizeObserver(fit).observe(body);
+      if (section.width) new ResizeObserver(fit).observe(figure);
       roomForPopovers(iframe.contentWindow, body);
       roomForTooltips(iframe.contentWindow, body);
       fit();

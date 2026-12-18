@@ -299,10 +299,12 @@
     </aside>
     <div class="filter-layout__content">
         <header class="filter-layout__header">
-            <h2 class="filter-layout__title">Exhaust fans</h2>
-            <button class="button button--sm filter-layout__toggle" aria-controls="filters" aria-expanded="false">
-                <i class="fa-solid fa-sliders" aria-hidden="true"></i> Filters <span class="counter button__counter">3</span>
-            </button>
+            <div class="flex flex--inline-between">
+                <h2 class="filter-layout__title">Exhaust fans</h2>
+                <button class="button button--sm filter-layout__toggle" aria-controls="filters" aria-expanded="false">
+                    <i class="fa-solid fa-sliders" aria-hidden="true"></i> Filters <span class="counter button__counter">3</span>
+                </button>
+            </div>
         </header>
         ...
     </div>

@@ -4,7 +4,7 @@
   @source Atlas · layout/_filters.css (layout-container__filters-* rebuilt as standalone blocks)
   @summary Faceted search: a sidebar of filter groups beside the results. .filter-layout is the shell; .filter-group is one facet (checkboxes for many-of, radios for one-of). Below the medium breakpoint, filter-layout--drawer turns the sidebar into a side panel opened by a Filters button; without the modifier the sidebar stacks above the results.
 -->
-<section data-stage="app" data-example="Product search" data-description="Collapse long groups with &lt;details&gt;. A counter in the title shows how many options in that group are on; active filters repeat above the results as removable tags. Narrow the window below 1040px to get the Filters button and side panel; the app opens it by adding filter-layout--open.">
+<section data-stage="app" data-width="1280" data-example="Product search" data-description="Collapse long groups with &lt;details&gt;. A counter in the title shows how many options in that group are on. Active filters repeat above the results as removable tags. The frame shows a screen 1280px wide at a smaller size.">
   <div class="card">
     <div class="filter-layout filter-layout--drawer">
       <div class="filter-layout__overlay"></div>
@@ -128,11 +128,13 @@
           </nav>
           <div class="flex flex--inline-between">
             <h2 class="filter-layout__title">Fans and ventilators</h2>
-            <button class="button button--sm">Clear all filters</button>
+            <div class="flex">
+              <button class="button button--sm filter-layout__toggle" aria-controls="product-filters" aria-expanded="false">
+                <i class="fa-regular fa-sliders" aria-hidden="true"></i> Filters <span class="counter button__counter">3</span>
+              </button>
+              <button class="button button--sm">Clear all filters</button>
+            </div>
           </div>
-          <button class="button button--sm filter-layout__toggle" aria-controls="product-filters" aria-expanded="false">
-            <i class="fa-regular fa-sliders" aria-hidden="true"></i> Filters <span class="counter button__counter">3</span>
-          </button>
           <ul class="tag-container" aria-label="Active filters">
             <li class="tag tag--primary">Fans and ventilators <button class="tag__close" aria-label="Remove filter: Fans and ventilators"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></li>
             <li class="tag tag--primary">Midwest Mechanical Supply <button class="tag__close" aria-label="Remove filter: Midwest Mechanical Supply"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></li>
@@ -158,6 +160,74 @@
             <figure class="product-tile">
               <img class="product-tile__image" src="" alt="Roof exhauster RE-9">
               <figcaption class="product-tile__caption"><span>Roof exhauster RE-9</span><span class="u-color-text-050">2 suppliers</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-stage="app" data-example="On a small screen" data-description="With filter-layout--drawer, the sidebar becomes a side panel below 1040px, and the Filters button shows. The counter in the button shows how many filters are on. The app opens the panel by adding filter-layout--open.">
+  <div class="card">
+    <div class="filter-layout filter-layout--drawer">
+      <div class="filter-layout__overlay"></div>
+      <aside class="filter-layout__sidebar" id="small-filters" aria-label="Filters">
+        <header class="filter-layout__drawer-header">
+          <h2 class="filter-layout__drawer-title">Filters</h2>
+          <button class="button button--icon tooltip--bottom tooltip--end" aria-label="Close filters"><i class="fa-regular fa-xmark" aria-hidden="true"></i></button>
+        </header>
+        <details class="filter-group" open>
+          <summary class="filter-group__title">Category <span class="counter">1</span></summary>
+          <ul class="filter-group__list">
+            <li class="filter-group__list-item">
+              <input type="checkbox" id="small-cat-fans" checked>
+              <label for="small-cat-fans"><span class="filter-group__list-item-title">Fans and ventilators</span><span class="filter-group__list-item-counter">38</span></label>
+            </li>
+            <li class="filter-group__list-item">
+              <input type="checkbox" id="small-cat-heat-pumps">
+              <label for="small-cat-heat-pumps"><span class="filter-group__list-item-title">Heat pumps</span><span class="filter-group__list-item-counter">24</span></label>
+            </li>
+          </ul>
+        </details>
+        <footer class="filter-layout__drawer-footer">
+          <button class="button button--primary">Show 35 results</button>
+          <button class="button">Clear all</button>
+        </footer>
+      </aside>
+
+      <div class="filter-layout__content">
+        <header class="filter-layout__header">
+          <div class="flex flex--inline-between">
+            <h2 class="filter-layout__title">Fans and ventilators</h2>
+            <div class="flex">
+              <button class="button button--sm filter-layout__toggle" aria-controls="small-filters" aria-expanded="false">
+                <i class="fa-regular fa-sliders" aria-hidden="true"></i> Filters <span class="counter button__counter">3</span>
+              </button>
+              <button class="button button--sm">Clear all filters</button>
+            </div>
+          </div>
+          <ul class="tag-container" aria-label="Active filters">
+            <li class="tag tag--primary">Fans and ventilators <button class="tag__close" aria-label="Remove filter: Fans and ventilators"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></li>
+            <li class="tag tag--primary">Midwest Mechanical Supply <button class="tag__close" aria-label="Remove filter: Midwest Mechanical Supply"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></li>
+            <li class="tag tag--primary">Lakeshore HVAC Distributors <button class="tag__close" aria-label="Remove filter: Lakeshore HVAC Distributors"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></li>
+          </ul>
+        </header>
+
+        <div class="filter-layout__body">
+          <p class="u-color-text-050 u-mb-100">35 products</p>
+          <div class="grid grid--responsive">
+            <figure class="product-tile">
+              <img class="product-tile__image" src="" alt="Northline SQ-120 inline fan">
+              <figcaption class="product-tile__caption"><span>Northline SQ-120 inline fan</span><span class="u-color-text-050">2 suppliers</span></figcaption>
+            </figure>
+            <figure class="product-tile">
+              <img class="product-tile__image" src="" alt="AirPro CF-14 cabinet fan">
+              <figcaption class="product-tile__caption"><span>AirPro CF-14 cabinet fan</span><span class="u-color-text-050">1 supplier</span></figcaption>
+            </figure>
+            <figure class="product-tile">
+              <img class="product-tile__image" src="" alt="HVLS fan, 16 ft">
+              <figcaption class="product-tile__caption"><span>HVLS fan, 16 ft</span><span class="u-color-text-050">3 suppliers</span></figcaption>
             </figure>
           </div>
         </div>
