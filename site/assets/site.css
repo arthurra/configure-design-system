@@ -131,7 +131,8 @@ code, kbd, pre { font-family: var(--site-ff-mono); font-weight: 500; font-size: 
 .app h3 { margin-top: var(--space-100); font-size: var(--fs-400); }
 .app__stack { color: var(--site-ink-2); font-size: var(--fs-200); }
 .app p { max-width: 52ch; margin-top: var(--space-050); }
-.screen { display: grid; place-items: center; aspect-ratio: 16 / 10; padding: var(--space-100); color: var(--site-ink-2); background: var(--site-sunken); border: var(--border-width) dashed var(--site-rule-strong); border-radius: var(--border-radius-700); font-size: var(--fs-200); text-align: center; }
+.screen { display: grid; place-items: center; aspect-ratio: 16 / 9; padding: var(--space-100); color: var(--site-ink-2); background: var(--site-sunken); border: var(--border-width) dashed var(--site-rule-strong); border-radius: var(--border-radius-700); font-size: var(--fs-200); text-align: center; }
+.screen--shot { display: block; width: 100%; height: auto; padding: 0; object-fit: cover; object-position: top; border-style: solid; border-color: var(--site-rule); }
 .apps__also { grid-column: 1 / -1; max-width: var(--site-measure); color: var(--site-ink-2); }
 
 .next__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-200); margin-top: var(--space-150); }

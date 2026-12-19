@@ -64,13 +64,13 @@ export default class {
       <p class="apps__intro">The apps were built at different times, on two stacks. One shared stylesheet kept them looking like one product.</p>
       <div class="apps__list">
         <article class="app">
-          <div class="screen">Screen to come: the Configure marketplace</div>
+          <img class="screen screen--shot" src="assets/images/home/marketplace-search.png" width="1600" height="900" loading="lazy" alt="Product search in the marketplace: the navbar, filters for category, supplier and voltage, three active filters, and eight product tiles.">
           <h3>Configure marketplace</h3>
           <p class="app__stack">Blazor</p>
           <p>Storefronts, search and the activity feed, all built from the same components. It started as Atlas, a proof of concept, and relaunched as Configure in 2023.</p>
         </article>
         <article class="app">
-          <div class="screen">Screen to come: the seller portal</div>
+          <img class="screen screen--shot" src="assets/images/home/seller-promotions.png" width="1600" height="833" loading="lazy" alt="The Promotions page of the seller tools: tabs for three periods, four totals, and six promotion cards with counts of views, shares and purchases.">
           <h3>Seller tools</h3>
           <p class="app__stack">Blazor, then Flask</p>
           <p>The seller portal began in Blazor and moved to Flask in 2024. The Flask app loaded the same compiled stylesheet, so it kept the same look.</p>
