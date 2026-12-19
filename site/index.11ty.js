@@ -1,10 +1,10 @@
 // The home page. The copy is in the first person and is Ryan's to approve.
 import { loadSite, titleOf } from "./_lib/source.js";
 import { layout, frame, href, ARROW, FIRST_PAGE } from "./_lib/render.js";
+import { foundationsPanel } from "./_lib/foundations.js";
 
 // The live example of the home page: a list with no open record, so the example's
 // aria-current is removed.
-const SPECIMEN = ["components/master-list", "List/detail screen"];
 
 export default class {
   data() {
@@ -16,9 +16,7 @@ export default class {
     const root = "";
     const first = href(root, FIRST_PAGE);
     const n = (x) => x.toLocaleString("en-US");
-    const found = pages.find((p) => p.id === SPECIMEN[0])?.sections.find((s) => s.name === SPECIMEN[1]);
-    if (!found) throw new Error(`The home page has no example: ${SPECIMEN.join(" # ")}`);
-    const specimen = frame({ ...found, html: found.html.replace(/\s+aria-current="[^"]*"/g, "") }, root, `Live example: ${titleOf(SPECIMEN[0])}, ${SPECIMEN[1]}`);
+    const specimen = frame(await foundationsPanel(), root, "Live example: the color, type, space and elevation tokens of the system");
     const main = `  <main class="home" id="main">
     <section class="lead">
       <h1>The Configure design system</h1>
@@ -31,7 +29,7 @@ export default class {
 
     <figure class="specimen" id="specimen">
       ${specimen}
-      <figcaption>One of ${n(counts.examples)} live examples on this site. Each one runs from the system's stylesheet.</figcaption>
+      <figcaption>The foundations, drawn live from the tokens: color, type, space and elevation. Every component is built from these.</figcaption>
     </figure>
 
     <section class="qualities" aria-label="What the system is good at">
