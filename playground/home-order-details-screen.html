@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!-- The Order details page of the seller tools: the markup of templates/mocks/order-details.html in SellerPortal.Python, with the quote in its edit state.
+     Sample data is in place of the template tokens (2026-12-19). The stylesheet is that of the design system.
+     The logo and the product images come from the running Configure.Client app (port 7102): they are not in
+     this repository. -->
+<script src="https://kit.fontawesome.com/ae56b1ba10.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../dist/configure.css">
+<style>html{overflow:hidden}body{margin:0}</style></head>
+<body>
+<header class="navbar">
+  <nav class="nav">
+    <div class="flex">
+      <a href="/" class="logo">
+        <img
+          src="http://localhost:7102/images/logo.png"
+          alt="configure logo"
+        />
+      </a>
+      
+      <a class="u-hide-mobile" href="/orders">Orders</a>
+      <a class="u-hide-mobile" href="/promotions">Promotions</a>
+      
+    </div>
+    
+    <div class="menu-button u-hide-mobile">
+      <div class="flex flex--gap-050">
+        <div class="u-text-end">
+          <span class="u-push-left" id="username"
+            >Dana Okafor</span
+          >
+          <br />
+          <small class="u-color-text-050">Seller</small>
+        </div>
+        <div class="avatar avatar--sm">
+          <img
+            src=""
+            alt="Dana Okafor"
+          />
+        </div>
+      </div>
+      <section class="menu-button__menu">
+        <a href="#" class="menu-button__menu-item">
+          <i class="fa-regular fa-arrow-up-arrow-down fa-rotate-90"></i>
+          Switch to Buyer
+        </a>
+        
+        <a href="/territory" class="menu-button__menu-item">
+          <i class="fa-regular fa-map"></i>
+          Territory
+        </a>
+        <a href="/logout" id="qsLogoutBtn" class="menu-button__menu-item">
+          <i class="fa-regular fa-arrow-right-from-bracket"></i>
+          Logout
+        </a>
+      </section>
+    </div>
+
+    <button
+      class="button button--icon button--icon-label-bottom u-show-mobile"
+      aria-label="Menu"
+      data-selector="navDrawerToggle"
+    >
+      <i class="fa-regular fa-bars"></i>
+    </button>
+    
+
+    <div id="navDrawerContainer" class="nav-drawer-container u-hidden">
+      <div class="nav-drawer-overlay" data-selector="navDrawerToggle"></div>
+      <section class="nav-drawer">
+        <header class="nav-drawer__header">
+          <h2>Menu</h2>
+
+          <button
+            class="button button--icon button--icon-label-bottom"
+            aria-label="Close"
+            data-selector="navDrawerToggle"
+          >
+            <i class="fa-regular fa-xmark"></i>
+          </button>
+        </header>
+
+        <ul class="nav-list nav-list--mobile">
+          <li class="nav-list-item">
+            <a class="nav-link" href="/orders" Match="NavLinkMatch.All"
+              >Orders</a
+            >
+          </li>
+          <li class="nav-list-item">
+            <a class="nav-link" href="/promotions" Match="NavLinkMatch.All"
+              >Promotions</a
+            >
+          </li>
+        </ul>
+        <footer class="nav-drawer__footer">
+          
+          <div class="tile flex--block-center">
+            <div class="avatar avatar--sm">
+              <img src="" alt="dana" />
+            </div>
+
+            <span class="u-text-truncate"
+              >dana</span
+            >
+          </div>
+
+          <a href="/logout" class="button">
+            <i class="fa-regular fa-arrow-right-from-bracket"></i>
+            Logout
+          </a>
+          
+        </footer>
+      </section>
+    </div>
+  </nav>
+</header>
+<main class="container">
+<section><div class="card u-mb-150"><div class="card__body flex flex--column flex--stretch flex--gap-200">
+<div class="flex flex--inline-between flex--mobile-column u-mt-100"><h1 class="card__title">Order CN-10482</h1><button class="button">Print</button></div>
+<ul class="flex flex--block-start flex--mobile-column u-mb-100">
+<li><dl><dt class="u-text-h6 u-color-text-050">Status</dt><dd><span class="tag tag--info">Request</span></dd></dl></li>
+<li><dl><dt class="u-text-h6 u-color-text-050">Received</dt><dd>Mar 3, 2025, 9:15 AM</dd></dl></li>
+<li><dl><dt class="u-text-h6 u-color-text-050">Customer</dt><dd>Priya Nair</dd></dl></li></ul></div></div></section>
+<section class="card u-mb-150"><div class="card__body">
+<div class="flex flex--inline-between flex--nowrap flex--mobile-column u-mb-100"><h3 class="card__title">Products</h3></div>
+<div class="table u-full-width"><table><thead><tr><th>Manufacturer</th><th>Model</th><th>Quantity</th></tr></thead>
+<tbody><tr><td aria-label="Manufacturer">Goodman</td><td aria-label="Model">GSX130301</td><td aria-label="Quantity">2</td></tr><tr><td aria-label="Manufacturer">Goodman</td><td aria-label="Model">DFK-B</td><td aria-label="Quantity">2</td></tr><tr><td aria-label="Manufacturer">Goodman</td><td aria-label="Model">HKSC08XC</td><td aria-label="Quantity">2</td></tr></tbody></table></div></div></section>
+<section><div class="card"><div class="card__body">
+<header class="flex flex--inline-between flex--nowrap flex--mobile-column u-mb-100"><h3 class="card__title">Quote</h3>
+<div class="flex flex--nowrap flex--mobile-column flex--mobile-column-reverse"><button class="button">Cancel</button><button class="button button--success">Save and Publish</button></div></header>
+<div class="table"><table><thead><tr><th>Select</th><th>Manufacturer</th><th>Model</th><th>Quantity</th><th>Lead Time</th><th>Price</th><th>Subtotal</th></tr></thead>
+<tbody><tr><td aria-label="Include Product"><input type="checkbox" name="select" checked aria-label="Include GSX130301" /></td>
+<td aria-label="Manufacturer">Goodman</td><td aria-label="Model">GSX130301</td><td aria-label="Quantity">2</td>
+<td aria-label="Lead Time"><div class="flex flex--nowrap flex--gap-050"><div class="form-group form-group--number"><input type="number" class="form-group__input" value="7" aria-label="Lead time in days" /></div> days</div></td>
+<td aria-label="Price"><div class="form-group form-group--has-icon-start"><input type="text" class="form-group__input" value="2,250.00" aria-label="Price" /><span class="form-group__icon form-group__icon--start"><i class="fa-regular fa-dollar-sign"></i></span></div></td>
+<td aria-label="Subtotal">$4,500.00</td></tr><tr><td aria-label="Include Product"><input type="checkbox" name="select" checked aria-label="Include DFK-B" /></td>
+<td aria-label="Manufacturer">Goodman</td><td aria-label="Model">DFK-B</td><td aria-label="Quantity">2</td>
+<td aria-label="Lead Time"><div class="flex flex--nowrap flex--gap-050"><div class="form-group form-group--number"><input type="number" class="form-group__input" value="5" aria-label="Lead time in days" /></div> days</div></td>
+<td aria-label="Price"><div class="form-group form-group--has-icon-start"><input type="text" class="form-group__input" value="96.00" aria-label="Price" /><span class="form-group__icon form-group__icon--start"><i class="fa-regular fa-dollar-sign"></i></span></div></td>
+<td aria-label="Subtotal">$192.00</td></tr><tr><td aria-label="Include Product"><input type="checkbox" name="select" checked aria-label="Include HKSC08XC" /></td>
+<td aria-label="Manufacturer">Goodman</td><td aria-label="Model">HKSC08XC</td><td aria-label="Quantity">2</td>
+<td aria-label="Lead Time"><div class="flex flex--nowrap flex--gap-050"><div class="form-group form-group--number"><input type="number" class="form-group__input" value="10" aria-label="Lead time in days" /></div> days</div></td>
+<td aria-label="Price"><div class="form-group form-group--has-icon-start"><input type="text" class="form-group__input" value="142.00" aria-label="Price" /><span class="form-group__icon form-group__icon--start"><i class="fa-regular fa-dollar-sign"></i></span></div></td>
+<td aria-label="Subtotal">$284.00</td></tr></tbody>
+<tfoot><tr><th scope="row" colspan="6">Order Total:</th><th>$4,976.00</th></tr></tfoot></table></div></div></div></section>
+</main>
+</body></html>

@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!-- The ConfigureNow assistant of the Configure marketplace: the markup that Configure.Client renders at /mockups/chat.
+     Sample data is in place of the template tokens (2026-12-19). The stylesheet is that of the design system.
+     The logo and the product images come from the running Configure.Client app (port 7102): they are not in
+     this repository. -->
+<script src="https://kit.fontawesome.com/ae56b1ba10.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../dist/configure.css">
+<style>html{overflow:hidden}body{margin:0}</style></head>
+<body>
+<header class="navbar"><nav class="nav"><div class="nav-list"><a href="/" class="logo"><img src="http://localhost:7102/images/logo.png" alt="configure logo"></a>
+
+            <ul class="flex u-hide-mobile"><li class="nav-list-item"><a href="/orders" class="nav-link">
+                        Orders
+</a></li>
+                <li class="nav-list-item"><a href="/promotions" class="nav-link">Promotions</a></li></ul></div>
+
+        <div class="flex"><div class="u-hide-mobile"><a class="button u-hide-mobile">Login</a></div>
+
+            <a href="/cart" class="button button--primary u-hide-mobile"><i class="fa-regular fa-cart-shopping"></i>
+                Cart
+
+</a>
+
+            <a href="/cart" class="button button--primary button--icon button--icon-label-bottom u-show-mobile" aria-label="Cart"><i class="fa-regular fa-cart-shopping"></i></a>
+
+            <button class="button button--icon button--icon-label-bottom u-show-mobile" aria-label="Menu"><i class="fa-regular fa-bars"></i></button></div></nav></header>
+<main><article class="container">
+<div id="chatContainer" class="chat-container chat-container--has-sidebar"><div class="card" style="background-color: var(--color-gray-025)"><header class="card__header flex flex--baseline" style="background-color: #fff"><h3 class="card__title">ConfigureNow</h3>
+<p>A natural language product selection solution.</p></header>
+<section class="card__body" style="display: flex; flex-direction: column-reverse; background-color: #fff;"><div id="chatMessages" class="chat">
+<div class="chat__message"><div class="avatar avatar--sm u-mt-025"><img src="http://localhost:7102/icon-512.png" alt="" role="presentation"></div>
+<span class="chat__message-body"><h5 class="chat__message-title u-mt-100">Configure</h5>
+<div class="chat__message-text">For a duplex with 1,400 square feet in each unit, a 2.5 ton system for each unit is the usual size. Do you want to keep the furnaces that are there now, or replace them too?</div></span></div>
+<div class="chat__message"><div class="avatar avatar--sm u-mt-025"><img src="" alt="" role="presentation" data-fallback-icon="user"></div>
+<span class="chat__message-body"><h5 class="chat__message-title u-mt-100">Me</h5>
+<div class="chat__message-text">Keep the furnaces. I only need the outdoor units, and I want them in stock near Cincinnati.</div></span></div>
+<div class="chat__message"><div class="avatar avatar--sm u-mt-025"><img src="http://localhost:7102/icon-512.png" alt="" role="presentation"></div>
+<span class="chat__message-body"><h5 class="chat__message-title u-mt-100">Configure</h5>
+<div class="chat__message-text">Then an AC-only condenser is the right fit. The Goodman GSX13 is a 2.5 ton, 13 SEER condenser that works with most furnaces, and three suppliers near Cincinnati have it. One of them has a promotion that saves 10%. You can narrow the results:</div>
+<div class="flex flex--gap-050"><button class="button button--icon button--link button--success u-color-text-025" aria-label="More like this"><i class="fa-regular fa-thumbs-up"></i></button>
+<button class="button button--icon button--link button--danger u-color-text-025" aria-label="Less like this"><i class="fa-regular fa-thumbs-down"></i></button></div>
+<ul class="flex flex--gap-100 u-mt-050 u-mb-200"><li class="tile tile--link"><i class="fa-regular fa-sparkles u-color-text-025"></i> 2.5 ton</li><li class="tile tile--link"><i class="fa-regular fa-sparkles u-color-text-025"></i> 13 SEER</li><li class="tile tile--link"><i class="fa-regular fa-sparkles u-color-text-025"></i> In stock</li><li class="tile tile--link"><i class="fa-regular fa-sparkles u-color-text-025"></i> Ships in 7 days</li><li class="tile tile--link"><i class="fa-regular fa-sparkles u-color-text-025"></i> Under $2,500</li><li class="tile tile--link"><i class="fa-regular fa-sparkles u-color-text-025"></i> With installation kit</li></ul></span></div>
+</div></section>
+<footer class="card__footer grid" style="--row:2;"><ul class="tag-container"><li class="tile tile--info">Air conditioner <button class="tag__close" aria-label="Remove Air conditioner"><i class="fa-solid fa-xmark"></i></button></li><li class="tile tile--info">Residential <button class="tag__close" aria-label="Remove Residential"><i class="fa-solid fa-xmark"></i></button></li><li class="tile tile--info">Cincinnati, OH <button class="tag__close" aria-label="Remove Cincinnati, OH"><i class="fa-solid fa-xmark"></i></button></li></ul>
+<div class="grid--inline-stretch"><form id="chatForm" class="flex flex--nowrap"><div class="form-group flex-grow"><label for="chatInput" class="form-group__label sr-only">Enter a prompt</label>
+<input type="text" id="chatInput" class="form-group__input" placeholder="Find products by application, system, and subject matter expertise..." autocomplete="off"></div>
+<button type="submit" class="button button--primary">Send</button></form></div></footer></div>
+<div class="card"><header class="card__header"><h3 class="card__title">Content Results</h3></header>
+<div class="card__body u-mb-025"><ul id="products" class="flex flex--column flex--stretch flex--gap-050">
+<li><div class="tile flex--column flex--gap-025"><figure class="flex flex--nowrap flex--block-start flex--gap-050 u-full-width"><div class="avatar avatar--lg avatar--square u-my-025 u-p-050" style="border-radius: var(--border-radius-100)"><img src="http://localhost:7102/images/ss-demo/ac-condenser.png" alt="" role="presentation" data-fallback-icon="image" style="border-radius: var(--border-radius-100)"></div>
+<figcaption class="flex-grow"><p class="u-color-text-700 u-mb-025">2.5 Ton 13 SEER Air Conditioner Condenser</p>
+<p class="u-color-text-050 u-mb-025"><small>Goodman</small></p>
+<p class="u-color-text-050"><small>GSX130301</small></p></figcaption></figure><a href="#" class="tile__segment flex flex--nowrap flex--block-start flex--gap-050 u-full-width"><div class="avatar avatar--sm"><img src="http://localhost:7102/images/ss-demo/steve2x.png" alt="Steve Smith"></div>
+<div class="flex-grow"><p>Spring Cooling Replacement</p>
+<p class="u-color-text-050"><small>Steve Smith</small></p>
+<p class="u-color-text-050"><small>Goodman</small></p></div></a><a href="#" class="tile__segment flex flex--nowrap flex--block-start flex--gap-050 u-full-width"><div class="avatar avatar--sm"><img src="" alt="Marcus Lee"></div>
+<div class="flex-grow"><p>Duplex Retrofit Package</p>
+<p class="u-color-text-050"><small>Marcus Lee</small></p>
+<p class="u-color-text-050"><small>Twin City Supply</small></p></div></a><a href="#" class="tile__segment flex flex--nowrap flex--block-start flex--gap-050 u-full-width"><div class="avatar avatar--sm"><img src="" alt="Ana Ruiz"></div>
+<div class="flex-grow"><p>Contractor Bundle</p>
+<p class="u-color-text-050"><small>Ana Ruiz</small></p>
+<p class="u-color-text-050"><small>Hammerstein HVAC</small></p></div></a></div></li>
+<li><div class="tile flex--column flex--gap-025"><figure class="flex flex--nowrap flex--block-start flex--gap-050 u-full-width"><div class="avatar avatar--lg avatar--square u-my-025 u-p-050" style="border-radius: var(--border-radius-100)"><img src="http://localhost:7102/images/ss-demo/more-products-4.png" alt="" role="presentation" data-fallback-icon="image" style="border-radius: var(--border-radius-100)"></div>
+<figcaption class="flex-grow"><p class="u-color-text-700 u-mb-025">Air Conditioning Installation Kit</p>
+<p class="u-color-text-050 u-mb-025"><small>Goodman</small></p>
+<p class="u-color-text-050"><small>30' 3/8 x 3/4</small></p></figcaption></figure><a href="#" class="tile__segment u-text-center">Show 2 Promotions</a></div></li>
+<li><div class="tile flex--column flex--gap-025"><figure class="flex flex--nowrap flex--block-start flex--gap-050 u-full-width"><div class="avatar avatar--lg avatar--square u-my-025 u-p-050" style="border-radius: var(--border-radius-100)"><img src="http://localhost:7102/images/ss-demo/more-products-1.png" alt="" role="presentation" data-fallback-icon="image" style="border-radius: var(--border-radius-100)"></div>
+<figcaption class="flex-grow"><p class="u-color-text-700 u-mb-025">Insulated Line Set, 30 Feet</p>
+<p class="u-color-text-050 u-mb-025"><small>Goodman</small></p>
+<p class="u-color-text-050"><small>3/8&quot; LL x 3/4&quot; SL</small></p></figcaption></figure></div></li>
+</ul></div></div></div></article></main>
+</body></html>

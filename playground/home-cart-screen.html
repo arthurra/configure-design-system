@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!-- The Cart page of the Configure marketplace: the markup that Configure.Client renders at /mockups/cart.
+     Sample data is in place of the template tokens (2026-12-19). The stylesheet is that of the design system.
+     The logo and the product images come from the running Configure.Client app (port 7102): they are not in
+     this repository. -->
+<script src="https://kit.fontawesome.com/ae56b1ba10.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../dist/configure.css">
+<style>html{overflow:hidden}body{margin:0}</style></head>
+<body>
+<header class="navbar"><nav class="nav"><div class="nav-list"><a href="/" class="logo"><img src="http://localhost:7102/images/logo.png" alt="configure logo"></a>
+
+            <ul class="flex u-hide-mobile"><li class="nav-list-item"><a href="/orders" class="nav-link">
+                        Orders
+</a></li>
+                <li class="nav-list-item"><a href="/promotions" class="nav-link">Promotions</a></li></ul></div>
+
+        <div class="flex"><div class="u-hide-mobile"><a class="button u-hide-mobile">Login</a></div>
+
+            <a href="/cart" class="button button--primary u-hide-mobile"><i class="fa-regular fa-cart-shopping"></i>
+                Cart
+
+</a>
+
+            <a href="/cart" class="button button--primary button--icon button--icon-label-bottom u-show-mobile" aria-label="Cart"><i class="fa-regular fa-cart-shopping"></i></a>
+
+            <button class="button button--icon button--icon-label-bottom u-show-mobile" aria-label="Menu"><i class="fa-regular fa-bars"></i></button></div></nav></header>
+<main><article class="container">
+<div class="card"><div class="card__body"><header class="flex flex--inline-between u-mb-150"><h1 class="card__title">Cart</h1>
+<div class="flex flex--baseline"><span class="u-color-text-100">Cart Total</span>
+<span class="u-text-h2">$5,864.00</span></div></header>
+<ul class="flex flex--column flex--stretch">
+<li class="table"><header class="flex flex--inline-between u-p-150"><div class=""><h3 class="u-mb-050">Twin City Supply</h3>
+<div class="flex flex--gap-050"><span class="tag tag--info tooltip" aria-label="Quotes are valid for 30 days"><i class="fa-solid fa-pen-to-square"></i> Quote*</span>
+<span class="u-color-text-050">Published Mar 4, 2025</span></div></div>
+<button class="button button--success">Checkout $4,878.00</button></header>
+<table><thead><tr><th>Manufacturer</th><th>Series</th><th>Model</th><th>Lead Time</th><th>Unit Price</th><th>Quantity</th><th>Subtotal</th></tr></thead>
+<tbody><tr><td aria-label="Manufacturer">Goodman</td><td aria-label="Series">GSX13</td><td aria-label="Model">GSX130301</td><td aria-label="Lead Time">7 days</td><td aria-label="Price">$2,250.00</td><td aria-label="Quantity">2</td><td aria-label="Subtotal">$4,500.00</td></tr><tr><td aria-label="Manufacturer">Goodman</td><td aria-label="Series">Installation Kit</td><td aria-label="Model">30' 3/8 x 3/4</td><td aria-label="Lead Time">3 days</td><td aria-label="Price">$189.00</td><td aria-label="Quantity">2</td><td aria-label="Subtotal">$378.00</td></tr></tbody>
+<tfoot><tr><th scope="row" colspan="6">Quote Total</th><th colspan="2">$4,878.00</th></tr></tfoot></table></li>
+<li class="table"><header class="flex flex--inline-between u-p-150"><h3 class="u-mb-0">Hammerstein HVAC</h3>
+<button class="button button--success">Checkout $476.00</button></header>
+<table><thead><tr><th>Manufacturer</th><th>Series</th><th>Model</th><th>Lead Time</th><th>Unit Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr></thead>
+<tbody><tr><td>Goodman</td><td>Downflow Kit</td><td>DFK-B</td><td>5 days</td><td>$96.00</td><td><div class="form-group form-group--number"><input type="number" class="form-group__input" name="quantity" min="1" step="1" value="2" required>
+<button class="form-group__button form-group__button--start" aria-label="Subtract 1"><i class="fa-regular fa-minus"></i></button>
+<button class="form-group__button form-group__button--end" aria-label="Add 1"><i class="fa-regular fa-plus"></i></button></div></td><td>$192.00</td><td><button class="button button--icon button--link button--danger" aria-label="Remove"><i class="fa-regular fa-trash-can"></i></button></td></tr><tr><td>Goodman</td><td>Heater Coil</td><td>HKSC08XC</td><td>10 days</td><td>$142.00</td><td><div class="form-group form-group--number"><input type="number" class="form-group__input" name="quantity" min="1" step="1" value="2" required>
+<button class="form-group__button form-group__button--start" aria-label="Subtract 1"><i class="fa-regular fa-minus"></i></button>
+<button class="form-group__button form-group__button--end" aria-label="Add 1"><i class="fa-regular fa-plus"></i></button></div></td><td>$284.00</td><td><button class="button button--icon button--link button--danger" aria-label="Remove"><i class="fa-regular fa-trash-can"></i></button></td></tr></tbody>
+<tfoot><tr><th scope="row" colspan="6">Order Total:</th><th colspan="2">$476.00</th></tr></tfoot></table></li>
+<li class="table"><header class="flex flex--inline-between u-p-150"><h3 class="u-mb-0">Cool Wave Air Supply</h3>
+<button class="button button--success">Checkout $510.00</button></header>
+<table><thead><tr><th>Manufacturer</th><th>Series</th><th>Model</th><th>Lead Time</th><th>Unit Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr></thead>
+<tbody><tr><td>Northline</td><td>SQ Inline Fan</td><td>SQ-120</td><td>4 days</td><td>$318.00</td><td><div class="form-group form-group--number"><input type="number" class="form-group__input" name="quantity" min="1" step="1" value="1" required>
+<button class="form-group__button form-group__button--start" aria-label="Subtract 1"><i class="fa-regular fa-minus"></i></button>
+<button class="form-group__button form-group__button--end" aria-label="Add 1"><i class="fa-regular fa-plus"></i></button></div></td><td>$318.00</td><td><button class="button button--icon button--link button--danger" aria-label="Remove"><i class="fa-regular fa-trash-can"></i></button></td></tr><tr><td>Northline</td><td>Wall Thermostat</td><td>WT-24</td><td>2 days</td><td>$64.00</td><td><div class="form-group form-group--number"><input type="number" class="form-group__input" name="quantity" min="1" step="1" value="3" required>
+<button class="form-group__button form-group__button--start" aria-label="Subtract 1"><i class="fa-regular fa-minus"></i></button>
+<button class="form-group__button form-group__button--end" aria-label="Add 1"><i class="fa-regular fa-plus"></i></button></div></td><td>$192.00</td><td><button class="button button--icon button--link button--danger" aria-label="Remove"><i class="fa-regular fa-trash-can"></i></button></td></tr></tbody>
+<tfoot><tr><th scope="row" colspan="6">Order Total:</th><th colspan="2">$510.00</th></tr></tfoot></table></li>
+</ul></div></div></article></main>
+</body></html>

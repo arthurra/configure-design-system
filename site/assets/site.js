@@ -168,3 +168,30 @@ if (search) {
   document.addEventListener("click", (e) => { if (!search.contains(e.target)) close(); });
   search.addEventListener("focusout", (e) => { if (e.relatedTarget && !search.contains(e.relatedTarget)) close(); });
 }
+
+// The screens of an app on the home page. The strip scrolls with no script. The script adds
+// the two buttons, and the name and the number of the screen in view.
+for (const shots of document.querySelectorAll(".shots")) {
+  const track = shots.querySelector(".shots__track"), slides = [...track.children];
+  const status = shots.querySelector(".shots__status"), buttons = shots.querySelector(".shots__buttons");
+  const [prev, next] = buttons.querySelectorAll("button");
+  if (slides.length < 2) continue;
+  let at = -1;
+  const show = () => {
+    const i = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / (slides[1].offsetLeft - slides[0].offsetLeft))));
+    if (i === at) return;
+    at = i;
+    status.textContent = `${slides[i].dataset.name} · ${i + 1} of ${slides.length}`;
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+  };
+  const go = (step) => { const to = slides[at + step]; if (to) track.scrollTo({ left: to.offsetLeft - slides[0].offsetLeft }); };
+  buttons.hidden = false;
+  buttons.addEventListener("click", (e) => { const b = e.target.closest("[data-shots]"); if (b) go(Number(b.dataset.shots)); });
+  track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { go(1); e.preventDefault(); }
+    else if (e.key === "ArrowLeft") { go(-1); e.preventDefault(); }
+  });
+  track.addEventListener("scroll", show, { passive: true });
+  show();
+}

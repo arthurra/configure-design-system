@@ -1,0 +1,155 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!-- The Orders page of the seller tools: the markup of templates/mocks/orders.html in SellerPortal.Python.
+     Sample data is in place of the template tokens (2026-12-19). The stylesheet is that of the design system.
+     The logo and the product images come from the running Configure.Client app (port 7102): they are not in
+     this repository. -->
+<script src="https://kit.fontawesome.com/ae56b1ba10.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../dist/configure.css">
+<style>html{overflow:hidden}body{margin:0}</style></head>
+<body>
+<header class="navbar">
+  <nav class="nav">
+    <div class="flex">
+      <a href="/" class="logo">
+        <img
+          src="http://localhost:7102/images/logo.png"
+          alt="configure logo"
+        />
+      </a>
+      
+      <a class="u-hide-mobile" href="/orders">Orders</a>
+      <a class="u-hide-mobile" href="/promotions">Promotions</a>
+      
+    </div>
+    
+    <div class="menu-button u-hide-mobile">
+      <div class="flex flex--gap-050">
+        <div class="u-text-end">
+          <span class="u-push-left" id="username"
+            >Dana Okafor</span
+          >
+          <br />
+          <small class="u-color-text-050">Seller</small>
+        </div>
+        <div class="avatar avatar--sm">
+          <img
+            src=""
+            alt="Dana Okafor"
+          />
+        </div>
+      </div>
+      <section class="menu-button__menu">
+        <a href="#" class="menu-button__menu-item">
+          <i class="fa-regular fa-arrow-up-arrow-down fa-rotate-90"></i>
+          Switch to Buyer
+        </a>
+        
+        <a href="/territory" class="menu-button__menu-item">
+          <i class="fa-regular fa-map"></i>
+          Territory
+        </a>
+        <a href="/logout" id="qsLogoutBtn" class="menu-button__menu-item">
+          <i class="fa-regular fa-arrow-right-from-bracket"></i>
+          Logout
+        </a>
+      </section>
+    </div>
+
+    <button
+      class="button button--icon button--icon-label-bottom u-show-mobile"
+      aria-label="Menu"
+      data-selector="navDrawerToggle"
+    >
+      <i class="fa-regular fa-bars"></i>
+    </button>
+    
+
+    <div id="navDrawerContainer" class="nav-drawer-container u-hidden">
+      <div class="nav-drawer-overlay" data-selector="navDrawerToggle"></div>
+      <section class="nav-drawer">
+        <header class="nav-drawer__header">
+          <h2>Menu</h2>
+
+          <button
+            class="button button--icon button--icon-label-bottom"
+            aria-label="Close"
+            data-selector="navDrawerToggle"
+          >
+            <i class="fa-regular fa-xmark"></i>
+          </button>
+        </header>
+
+        <ul class="nav-list nav-list--mobile">
+          <li class="nav-list-item">
+            <a class="nav-link" href="/orders" Match="NavLinkMatch.All"
+              >Orders</a
+            >
+          </li>
+          <li class="nav-list-item">
+            <a class="nav-link" href="/promotions" Match="NavLinkMatch.All"
+              >Promotions</a
+            >
+          </li>
+        </ul>
+        <footer class="nav-drawer__footer">
+          
+          <div class="tile flex--block-center">
+            <div class="avatar avatar--sm">
+              <img src="" alt="dana" />
+            </div>
+
+            <span class="u-text-truncate"
+              >dana</span
+            >
+          </div>
+
+          <a href="/logout" class="button">
+            <i class="fa-regular fa-arrow-right-from-bracket"></i>
+            Logout
+          </a>
+          
+        </footer>
+      </section>
+    </div>
+  </nav>
+</header>
+<main class="container">
+<div class="card"><div class="card__body flex flex--column flex--stretch flex--gap-200">
+<div class="flex flex--inline-between"><h1 class="card__title">Orders</h1><button class="button">New Quote</button></div>
+<section><div class="dashboard-container"><ul class="dashboard__tabs-container">
+<li class="dashboard__tab"><a href="#" class="dashboard__tab-link">All-time</a></li>
+<li class="dashboard__tab"><a href="#" class="dashboard__tab-link dashboard__tab-link--active">Last 30 Days</a></li>
+<li class="dashboard__tab"><a href="#" class="dashboard__tab-link">Last 7 Days</a></li></ul>
+<div class="dashboard__cells-container"><div class="dashboard__cell"><h4 class="dashboard__cell-title"><i class="fa-regular fa-cart-shopping dashboard__cell-icon"></i> Purchases</h4><h2 class="dashboard__cell-value">14</h2></div><div class="dashboard__cell"><h4 class="dashboard__cell-title"><i class="fa-regular fa-user-plus dashboard__cell-icon"></i> New Customers</h4><h2 class="dashboard__cell-value">6</h2></div><div class="dashboard__cell"><h4 class="dashboard__cell-title"><i class="fa-regular fa-person-walking-arrow-loop-left dashboard__cell-icon"></i> Returning Customers</h4><h2 class="dashboard__cell-value">9</h2></div><div class="dashboard__cell"><h4 class="dashboard__cell-title"><i class="fa-regular fa-circle-dollar dashboard__cell-icon"></i> Revenue</h4><h2 class="dashboard__cell-value">$48,315.00</h2></div></div></div></section>
+<section><header class="flex flex--inline-between flex--gap-050 u-mb-050"><p class="u-color-text-050">Showing 1 - 7 of 23</p>
+<form action=""><div class="form-group form-group--has-icon-start"><label for="search" class="form-group__label sr-only">Search</label>
+<input type="search" id="search" class="form-group__input" placeholder="Search..." /><span class="form-group__icon form-group__icon--start"><i class="fa-regular fa-magnifying-glass"></i></span></div></form></header>
+<div class="table u-full-width"><table><thead><tr><th>Status</th><th>Order Number</th><th>Received</th><th>Customer</th><th>Total</th><th></th></tr></thead>
+<tbody>
+<tr><td aria-label="Status"><span class="tag tag--info">Request</span></td>
+<td aria-label="Order ID"><a href="#">CN-10482</a></td><td aria-label="Received">Mar 3, 9:15 AM</td><td aria-label="Customer">priya.nair@example.com</td><td aria-label="Total">$0.00</td>
+<td><div class="flex flex--inline-end flex--mobile-column"><a href="#" class="button button--primary">Add Pricing</a></div></td></tr>
+<tr><td aria-label="Status"><span class="tag tag--warning">Quote</span></td>
+<td aria-label="Order ID"><a href="#">CN-10479</a></td><td aria-label="Received">Mar 2, 4:02 PM</td><td aria-label="Customer">m.ortega@example.com</td><td aria-label="Total">$5,682.00</td>
+<td><div class="flex flex--inline-end flex--mobile-column"><button class="button">Edit</button><button class="button">View</button></div></td></tr>
+<tr><td aria-label="Status"><span class="tag tag--success">Purchased</span></td>
+<td aria-label="Order ID"><a href="#">CN-10471</a></td><td aria-label="Received">Feb 28, 11:49 AM</td><td aria-label="Customer">jlin@example.com</td><td aria-label="Total">$9,090.00</td>
+<td><div class="flex flex--inline-end flex--mobile-column"><button class="button">View</button></div></td></tr>
+<tr><td aria-label="Status"><span class="tag tag--warning">Quote</span></td>
+<td aria-label="Order ID"><a href="#">CN-10466</a></td><td aria-label="Received">Feb 27, 2:30 PM</td><td aria-label="Customer">t.abara@example.com</td><td aria-label="Total">$1,225.00</td>
+<td><div class="flex flex--inline-end flex--mobile-column"><button class="button">Edit</button><button class="button">View</button></div></td></tr>
+<tr><td aria-label="Status"><span class="tag tag--success">Purchased</span></td>
+<td aria-label="Order ID"><a href="#">CN-10458</a></td><td aria-label="Received">Feb 25, 8:07 AM</td><td aria-label="Customer">priya.nair@example.com</td><td aria-label="Total">$3,412.00</td>
+<td><div class="flex flex--inline-end flex--mobile-column"><button class="button">View</button></div></td></tr>
+<tr><td aria-label="Status"><span class="tag tag--info">Request</span></td>
+<td aria-label="Order ID"><a href="#">CN-10455</a></td><td aria-label="Received">Feb 24, 3:44 PM</td><td aria-label="Customer">s.kowalski@example.com</td><td aria-label="Total">$0.00</td>
+<td><div class="flex flex--inline-end flex--mobile-column"><a href="#" class="button button--primary">Add Pricing</a></div></td></tr>
+<tr><td aria-label="Status"><span class="tag tag--success">Purchased</span></td>
+<td aria-label="Order ID"><a href="#">CN-10449</a></td><td aria-label="Received">Feb 21, 10:21 AM</td><td aria-label="Customer">m.ortega@example.com</td><td aria-label="Total">$12,760.00</td>
+<td><div class="flex flex--inline-end flex--mobile-column"><button class="button">View</button></div></td></tr>
+</tbody></table></div>
+<footer class="u-mt-200"><div class="pagination-container"><button class="button pagination-button" aria-label="Previous page"><i class="fa-solid fa-angle-left"></i></button>
+<button class="button pagination-button pagination-button--active">1</button><button class="button pagination-button">2</button><button class="button pagination-button">3</button><button class="button pagination-button">4</button>
+<button class="button pagination-button" aria-label="Next page"><i class="fa-solid fa-angle-right"></i></button></div></footer></section>
+</div></div></main>
+</body></html>
