@@ -45,7 +45,7 @@ Home page copy, approved by Ryan 2026-12-16. On 2026-12-18 he removed "starting 
 > **The design system behind the Configure suite.**
 > I built this system in code across five years of work on Configure. It grew into the tokens and components behind the Configure marketplace and its seller tools, and it let me design in the browser alongside three engineers and ship without a handoff from Figma.
 
-The Clipboards line, the "Where to go next" list and the page's meta description still have their first-draft wording. The card "The story" in that list says "How the copies of the system living in each app were audited and merged into one source": it needs new wording from Ryan, for the Overview.
+The Clipboards line, the "Where to go next" list and the page's meta description still have their first-draft wording. The card for the Overview in that list has its new wording (2026-12-18).
 
 ### Component page
 
@@ -234,7 +234,7 @@ The prototype was in `playground/site/`. It was removed on 2026-12-18, when the 
 - [ ] Home page: headline, stats strip, ways in
 - [ ] "The apps it supported": source the screens (existing screen grabs, or run the old apps locally)
 - [x] Overview page (2026-12-18): `examples/overview/overview.md`, approved by Ryan. Parts: What it is, What's in it, How it works, Where it was used, Where to start. It took three drafts. Ryan rejected the second, which followed his cover letters, and asked for the voice of his portfolio site (`~/src/portfolio`, outside this repo): describe the thing first, in short plain sentences, with little about his role. He removed the line about Bootstrap and asked that "How it works" say that the source is Sass, compiled to CSS, and that a component is semantic HTML with BEM class names. Its facts about the apps are the ones of the home page. A text page can have `**bold**`, a link `[text](group/name)`, and a count that the build makes, such as `{{tokens}}` or `{{components}}`
-- [ ] New wording for the card "The story" on the home page, and confirm the name of the sidebar group (the prototype shows "Overview", with one planned page)
+- [x] The card "The story" on the home page is "Overview", with a link to the Overview page and the text "What the system is, what's in it and how it works." (2026-12-18, approved by Ryan). The sidebar group is "Overview"
 - Removed from the site 2026-12-18, kept as material for the case study (stage 6): Story pages on the audit, the merge and the evolution from Atlas to Configure; the Story page from the Button audit (`docs/button-audit.md`, `docs/button-audit.json`: how the conventions were measured in 492 views); decision pages from `playground/decisions.html`
 
 ### Stage 5: Launch
@@ -259,7 +259,6 @@ The prototype was in `playground/site/`. It was removed on 2026-12-18, when the 
 | Reactions to the prototype | Stage 1 | The page design is his decision |
 | Screens of the Configure marketplace and seller tools | Stage 4 | Existing screenshots, or confirmation that the old apps can run locally |
 | The go-ahead to make the repo public, and a hosting choice | Stage 5 | The private repo exists. Each push needs his go-ahead |
-| Wording for the home page card "The story" | Stage 4 | First-person copy is his. The Overview is approved (2026-12-18) |
 | A read of the case study for accuracy | Stage 6 | Only he knows what happened |
 
 ## 5. Open questions

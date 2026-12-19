@@ -70,8 +70,8 @@ export default class {
       <h2 id="next-title">Where to go next</h2>
       <ul class="next__list">
         <li>
-          <b>The story <small class="planned">· not written yet</small></b>
-          <p>How the copies of the system living in each app were audited and merged into one source.</p>
+          <a href="${href(root, "overview/overview")}">Overview ${ARROW}</a>
+          <p>What the system is, what's in it and how it works.</p>
         </li>
         <li>
           <a href="${first}">The components ${ARROW}</a>
