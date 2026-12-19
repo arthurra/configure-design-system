@@ -304,7 +304,7 @@
 }
 
 .menu-button .avatar {
-  margin-right: 1rem;
+  margin-right: var(--space-100);
 
   &::after {
     content: "\f0d7";

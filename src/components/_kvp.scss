@@ -31,7 +31,7 @@
     @include h5;
     @include mq(small) {
       background-color: var(--color-gray-025);
-      padding: 1rem 0;
+      padding: var(--space-100) 0;
     }
   }
 }
