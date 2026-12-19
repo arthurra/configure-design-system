@@ -7,7 +7,7 @@ summary: The Configure design system is the set of tokens, components and layout
 
 The system gives every Configure app the same building blocks. Design tokens hold the colors, type, spacing, shadows and motion. The components, form elements and page layouts are all built from those tokens, so a screen in one app looks and behaves like a screen in another.
 
-I started it the week I replaced Bootstrap in the first prototype and kept building on it for five years as the products grew.
+I built it over five years, as the products grew.
 
 ## What's in it
 
