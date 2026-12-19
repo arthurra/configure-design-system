@@ -55,7 +55,6 @@ const GROUPS = ["components", "forms", "layouts", "utilities", "integrations"];
 
 export function sidebar(pages, root, current) {
   const item = (p) => `<li data-name="${esc(p.title.toLowerCase())}"><a href="${href(root, p.id)}"${p.id === current ? ' aria-current="page"' : ""}>${esc(p.title)}</a></li>`;
-  const planned = (t) => `<li><span>${t} <small class="planned">· planned</small></span></li>`;
   const inGroup = (g) => pages.filter((p) => p.group === g);
   const foundations = FOUNDATIONS.map((n) => inGroup("foundations").find((p) => p.name === n)).filter(Boolean);
   const group = (g) => (inGroup(g).length ? `<h2>${g[0].toUpperCase() + g.slice(1)}</h2><ul>${inGroup(g).map(item).join("")}</ul>` : "");
@@ -63,7 +62,7 @@ export function sidebar(pages, root, current) {
     <label for="filter">Filter the pages</label><input id="filter" type="search" autocomplete="off">
     <p class="side__empty" id="filter-empty" hidden>No page has that name.</p>
     <nav aria-label="Pages">
-      <h2>Overview</h2><ul>${planned("Overview")}${inGroup("overview").map(item).join("")}</ul>
+      <h2>Overview</h2><ul>${inGroup("overview").sort((a, b) => (b.name === "overview") - (a.name === "overview")).map(item).join("")}</ul>
       <h2>Foundations</h2><ul>${foundations.map(item).join("")}</ul>
       ${GROUPS.map(group).join("\n      ")}
     </nav></div></details>`;

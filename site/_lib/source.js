@@ -59,7 +59,12 @@ export function dedent(s) {
 
 /* ---------- Guidance files (a small Markdown subset: h2, paragraphs, lists, tables) ---------- */
 
-const inline = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+// Inline Markdown: `code`, **bold**, and [text](group/name), a link to a page of the site.
+// Each page is two folders below the top of the site.
+const inline = (s) => esc(s)
+  .replace(/`([^`]+)`/g, "<code>$1</code>")
+  .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+  .replace(/\[([^\]]+)\]\(([\w-]+\/[\w-]+)\)/g, '<a href="../../$2/">$1</a>');
 
 export function parseGuide(md) {
   const out = { data: {}, sections: [] };
@@ -133,12 +138,21 @@ async function readSite() {
     const tokens = group === "foundations" ? { partials: named, groups: [], total: 0 } : await tokensFor(name, sources, named);
     pages.push({ id, group, name, kind: "reference", title: meta.component ?? titleOf(id), summary: meta.summary ?? "", sections, guide, tokens });
   }
+  const tokenFile = (await read("dist/configure-tokens.css")) ?? "";
+  // A text page can give a count that the build makes: {{tokens}}, {{examples}}, {{pages}}, or
+  // the number of pages in a group, such as {{components}}.
+  const numbers = {
+    tokens: (tokenFile.match(/^\s*--[\w-]+:/gm) ?? []).length,
+    examples: pages.reduce((n, p) => n + p.sections.filter((s) => !s.only).length, 0),
+    pages: pages.length,
+  };
+  for (const p of pages) numbers[p.group] = (numbers[p.group] ?? 0) + 1;
+  const counted = (md) => md.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in numbers)) throw new Error(`A text page has a count that the build does not make: ${m}`); return numbers[k]; });
   for (const file of [...guides].filter((g) => g.startsWith("examples/overview/"))) {
     const id = file.replace(/^examples\//, "").replace(/\.md$/, "");
-    const guide = parseGuide(await read(file));
+    const guide = parseGuide(counted(await read(file)));
     pages.push({ id, group: "overview", name: id.split("/")[1], kind: "text", title: guide.data.title ?? titleOf(id), summary: guide.data.summary ?? "", guide });
   }
-  const tokenFile = (await read("dist/configure-tokens.css")) ?? "";
   // The page of all tokens. Its list comes from the token file that the build makes from the Sass.
   const all = [...tokenFile.matchAll(/^\s*(--[\w-]+):\s*([^;]+);/gm)].map(([, name, value]) => ({ name, value: value.trim() }));
   const rest = new Set(all);
@@ -156,9 +170,9 @@ async function readSite() {
   return {
     pages,
     counts: {
-      pages: pages.filter((p) => p.kind === "reference").length,
-      examples: pages.reduce((n, p) => n + (p.sections ?? []).filter((s) => !s.only).length, 0),
-      tokens: (tokenFile.match(/^\s*--[\w-]+:/gm) ?? []).length,
+      pages: numbers.pages,
+      examples: numbers.examples,
+      tokens: numbers.tokens,
     },
   };
 }
