@@ -1,13 +1,13 @@
 ---
 title: Overview
-summary: The Configure design system is the set of tokens, components and layouts behind the Configure marketplace and its seller tools. I designed it and wrote it in Sass.
+summary: The Configure design system is the set of tokens, components and layouts behind the Configure marketplace and its seller tools. Ryan Arthur designed it and wrote it in Sass.
 ---
 
 ## What it is
 
 The system gives every Configure app the same building blocks. Design tokens hold the colors, type, spacing, shadows and motion. The components, form elements and page layouts are all built from those tokens, so a screen in one app looks and behaves like a screen in another.
 
-I built it over five years, as the products grew.
+It was built over five years, as the products grew.
 
 ## What's in it
 
