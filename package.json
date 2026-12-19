@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "The Configure design system: tokens, base styles, components and layouts shared by the Configure apps.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "files": [
     "src",

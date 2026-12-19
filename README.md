@@ -58,3 +58,9 @@ npm run site:serve   # the documentation site at http://localhost:4320/
 ```
 
 Without npm, Dart Sass 1.80 or later builds the system: `sass --no-source-map src/index.scss dist/configure.css`.
+
+## License
+
+The code is available under the [MIT License](LICENSE).
+
+The license does not apply to the screen captures in `assets/images/home/`. They show the Configure apps, with names, logos and photos that are the property of other companies. Font Awesome and the fonts from Google Fonts have their own licenses.
