@@ -233,7 +233,7 @@ The prototype was in `playground/site/`. It was removed on 2026-12-18, when the 
 
 - [ ] Home page: headline, stats strip, ways in
 - [ ] "The apps it supported": source the screens (existing screen grabs, or run the old apps locally)
-- [ ] Overview page: what the system is, how it is organized, the apps it ran. Everyday voice, Ryan's approval. It replaces the Story pages. **A draft is in `examples/overview/overview.md` (2026-12-18) and waits for Ryan's approval.** It is the third draft. Ryan rejected the second, which followed his cover letters, and asked for the voice of his portfolio site (`~/src/portfolio`, outside this repo): describe the thing first, in short plain sentences, with little about his role. Parts: What it is, What's in it, How it works, Where it was used, Where to start. Its facts about the apps are the ones of the home page, and it has no claim about how he worked. A text page can now have `**bold**`, a link `[text](group/name)`, and a count that the build makes, such as `{{tokens}}` or `{{components}}`
+- [x] Overview page (2026-12-18): `examples/overview/overview.md`, approved by Ryan. Parts: What it is, What's in it, How it works, Where it was used, Where to start. It took three drafts. Ryan rejected the second, which followed his cover letters, and asked for the voice of his portfolio site (`~/src/portfolio`, outside this repo): describe the thing first, in short plain sentences, with little about his role. He removed the line about Bootstrap and asked that "How it works" say that the source is Sass, compiled to CSS, and that a component is semantic HTML with BEM class names. Its facts about the apps are the ones of the home page. A text page can have `**bold**`, a link `[text](group/name)`, and a count that the build makes, such as `{{tokens}}` or `{{components}}`
 - [ ] New wording for the card "The story" on the home page, and confirm the name of the sidebar group (the prototype shows "Overview", with one planned page)
 - Removed from the site 2026-12-18, kept as material for the case study (stage 6): Story pages on the audit, the merge and the evolution from Atlas to Configure; the Story page from the Button audit (`docs/button-audit.md`, `docs/button-audit.json`: how the conventions were measured in 492 views); decision pages from `playground/decisions.html`
 
@@ -259,7 +259,7 @@ The prototype was in `playground/site/`. It was removed on 2026-12-18, when the 
 | Reactions to the prototype | Stage 1 | The page design is his decision |
 | Screens of the Configure marketplace and seller tools | Stage 4 | Existing screenshots, or confirmation that the old apps can run locally |
 | The go-ahead to make the repo public, and a hosting choice | Stage 5 | The private repo exists. Each push needs his go-ahead |
-| Wording for the Overview and the home page card | Stage 4 | First-person copy is his |
+| Wording for the home page card "The story" | Stage 4 | First-person copy is his. The Overview is approved (2026-12-18) |
 | A read of the case study for accuracy | Stage 6 | Only he knows what happened |
 
 ## 5. Open questions
