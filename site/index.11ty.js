@@ -99,13 +99,13 @@ export default class {
           ${shots("the Configure marketplace", MARKETPLACE)}
           <h3>Configure marketplace</h3>
           <p class="app__stack">Blazor</p>
-          <p>Storefronts, search and the activity feed, all built from the same components. It started as Atlas, a proof of concept, and relaunched as Configure in 2023.</p>
+          <p>A buyer finds a product, compares suppliers and checks out, on pages built from the same components. It started as a proof of concept and launched as Configure in 2023.</p>
         </article>
         <article class="app">
           ${shots("the seller tools", SELLER)}
           <h3>Seller tools</h3>
           <p class="app__stack">Blazor, then Flask</p>
-          <p>The seller portal began in Blazor and moved to Flask in 2024. The Flask app loaded the same compiled stylesheet, so it kept the same look.</p>
+          <p>A seller receives a request, prices it and sends a quote. The seller portal began in Blazor and moved to Flask in 2024. The Flask app loaded the same compiled stylesheet, so it kept the same look.</p>
         </article>
         <p class="apps__also">It also ran the Clipboards approvals concept, a browser prototype from 2022.</p>
       </div>

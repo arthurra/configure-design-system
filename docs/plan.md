@@ -6,7 +6,7 @@ Last updated: 2026-12-19 (the search for app screens, in "Start here next sessio
 
 ## Start here next session
 
-**"The apps it supported" has three screens for each app, in a carousel (2026-12-19).** Ryan asked for three or four screens for each app and a carousel. He approved the six screens and the carousel the same day. Next: the caption of the marketplace ("Storefronts, search and the activity feed, all built from the same components") does not describe the screens, and Ryan must approve new words. Then stage 5.
+**"The apps it supported" has three screens for each app, in a carousel (2026-12-19).** Ryan asked for three or four screens for each app and a carousel. He approved the six screens and the carousel the same day. The two captions are new (2026-12-19, Ryan's choice): each starts with what the user of the app does, and the marketplace caption no longer has the name Atlas. Then stage 5.
 
 - Marketplace (Configure.Client, markup from the running app): Promotion (`home-promotion-screen.html`, chosen by Ryan, with the Goodman brand; the media carousel is added by hand with `ac-condenser.png`, because this build of the app does not render it), Product assistant (`home-assistant-screen.html`, from `/mockups/chat`), Cart (`home-cart-screen.html`, from `/mockups/cart`).
 - Seller tools (markup of `templates/mocks/` in SellerPortal.Python): Quote (`home-quote-screen.html`, chosen by Ryan), Orders (`home-orders-screen.html`), Order (`home-order-details-screen.html`, with the quote in its edit state).
