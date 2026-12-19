@@ -61,7 +61,7 @@ code, kbd, pre { font-family: var(--site-ff-mono); font-weight: 500; font-size: 
 
 /* ---------- Search ---------- */
 
-.search { position: relative; flex: 0 1 22rem; min-width: 0; margin-inline: auto var(--space-050); }
+.search { position: relative; flex: 0 1 22rem; min-width: 0; margin-left: auto; }
 .search input { width: 100%; min-height: 2.5rem; padding: 0 var(--space-050); color: var(--site-ink); background: var(--site-bg); border: var(--border-width) solid var(--site-rule-strong); border-radius: var(--border-radius-400); font: inherit; caret-color: var(--site-ink); }
 .search input::placeholder { color: var(--site-ink-2); opacity: 1; }
 .search__panel { position: absolute; top: calc(100% + var(--space-050)); right: 0; width: min(32rem, calc(100vw - var(--space-200))); max-height: min(70vh, 34rem); overflow: auto; padding: var(--space-050); background: var(--site-bg); border: var(--border-width) solid var(--site-rule-strong); border-radius: var(--border-radius-400); box-shadow: var(--elevation-400); }

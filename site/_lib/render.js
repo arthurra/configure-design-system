@@ -10,7 +10,7 @@ const CHEVRON = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stro
 export const href = (root, id) => `${root}${id}/`;
 export const FIRST_PAGE = "components/button";
 
-export function layout({ root, title, description, current, main, home = false }) {
+export function layout({ root, title, description, main, home = false }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -35,9 +35,6 @@ export function layout({ root, title, description, current, main, home = false }
         <ul class="search__list" id="search-list"></ul>
       </div>
     </search>
-    <nav class="bar__nav" aria-label="Site">
-      <a href="${href(root, FIRST_PAGE)}"${current && !home ? ' aria-current="true"' : ""}>Components</a>
-    </nav>
   </header>
 ${main}
   <footer class="foot"${home ? "" : ' style="margin-top: 0"'}>
@@ -172,5 +169,5 @@ export function docPage(page, pages) {
       <nav class="page__toc" id="toc" aria-label="On this page"><h2>On this page</h2>${toc.map((t) => `<a href="#${t.id}"${t.sub ? ' class="sub"' : ""}>${esc(t.title)}</a>`).join("")}</nav>
     </main>
   </div>`;
-  return layout({ root, title: `${page.title} · Configure Design System`, description: page.summary, current: page.id, main });
+  return layout({ root, title: `${page.title} · Configure Design System`, description: page.summary, main });
 }
