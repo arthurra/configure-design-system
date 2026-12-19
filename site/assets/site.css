@@ -175,6 +175,9 @@ code, kbd, pre { font-family: var(--site-ff-mono); font-weight: 500; font-size: 
 
 .prose { max-width: var(--site-measure); }
 .prose > * + * { margin-top: var(--space-100); }
+/* The text under a heading has the space of one paragraph above it. */
+.page h2 + .prose { margin-top: var(--space-100); }
+.prose > .table-wrap:first-child { margin-top: 0; }
 .prose ul { padding-left: 1.25em; list-style: disc; }
 .prose li + li { margin-top: var(--space-025); }
 .prose li::marker { color: var(--site-rule-strong); }
