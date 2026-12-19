@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Options: fallback icon color · Configure Design System</title>
+  <script src="https://kit.fontawesome.com/ae56b1ba10.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="../dist/configure.css">
+  <style>
+    /* Page chrome. Everything inside .op-stage is the real system plus one option's override. */
+    body { background: var(--color-gray-010); }
+    .op { display: grid; gap: var(--space-200); max-width: 90rem; margin: 0 auto; padding: var(--space-200); }
+    .op p { max-width: 75ch; }
+    .op-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: var(--space-150); }
+    .op-option { display: grid; align-content: start; gap: var(--space-050); }
+    .op-head { display: flex; align-items: center; gap: var(--space-050); }
+    .op-code { padding: var(--space-025) var(--space-050); font: 700 var(--fs-200)/1 var(--ff-mono); color: #fff; background: var(--color-secondary-700); border-radius: var(--border-radius-100); }
+    .op-stage { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-200); padding: var(--space-150); background: #fff; border: var(--border); border-radius: var(--border-radius-400); }
+    .op-ratio { font-size: var(--fs-300); color: var(--color-text-400); }
+    .op-ratio b { font-family: var(--ff-mono); }
+    .op-ratio .fail { color: var(--color-danger-500); }
+    /* Option B: the icon takes the color of the initials fallback. */
+    .c img::after { color: var(--color-blue-300) !important; }
+    .b img::after { color: var(--color-info-400) !important; }
+  </style>
+</head>
+<body>
+  <main class="op">
+    <header>
+      <h1>Fallback icon color</h1>
+      <p>The icon that shows when an avatar or a product has no image. The fill is <code>--color-info-025</code> in each option. An icon that has a meaning needs a contrast of 3:1.</p>
+    </header>
+    <div class="op-options">
+      <section class="op-option">
+        <div class="op-head"><span class="op-code">A</span><strong>Now: <code>--color-info-100</code></strong></div>
+        <div class="op-stage a">
+        <div class="flex flex--gap-100">
+          <div class="avatar avatar--xs"><img src="" alt="" data-fallback-icon="user"></div>
+          <div class="avatar avatar--sm"><img src="" alt="" data-fallback-icon="user"></div>
+          <div class="avatar"><img src="" alt="" data-fallback-icon="user"></div>
+          <div class="avatar avatar--lg"><img src="" alt="" data-fallback-icon="user"></div>
+          <div class="avatar avatar--lg avatar--square"><img src="" alt="" data-fallback-icon="image"></div>
+          <div class="avatar avatar--lg avatar--rect"><img src="" alt="" data-fallback-icon="image"></div>
+        </div>
+        <ul class="grid grid--responsive" style="--min: 9rem; width: 100%">
+          <li><figure class="product-tile"><img src="" alt="" class="product-tile__image"><figcaption class="product-tile__caption"><span>HVLS fan</span><span class="u-color-text-300">3 suppliers</span></figcaption></figure></li>
+          <li><figure class="product-tile"><img src="" alt="" class="product-tile__image"><figcaption class="product-tile__caption"><span>Heat pump</span><span class="u-color-text-300">5 suppliers</span></figcaption></figure></li>
+        </ul>
+        <div class="flex flex--gap-050">
+          <div class="avatar avatar--sm"><img src="" alt="" role="presentation" data-fallback-icon="user"></div>
+          <div><strong>Dana Okafor</strong><br><small class="u-color-text-050">Buyer</small></div>
+        </div>
+        </div>
+        <p class="op-ratio">Icon on fill: <b class="fail">2.0:1</b>, below 3:1.</p>
+      </section>
+      <section class="op-option">
+        <div class="op-head"><span class="op-code">C</span><strong><code>--color-blue-300</code></strong></div>
+        <div class="op-stage c">
+        <div class="flex flex--gap-100">
+          <div class="avatar avatar--xs"><img src="" alt="" data-fallback-icon="user"></div>
+          <div class="avatar avatar--sm"><img src="" alt="" data-fallback-icon="user"></div>
+          <div class="avatar"><img src="" alt="" data-fallback-icon="user"></div>
+          <div class="avatar avatar--lg"><img src="" alt="" data-fallback-icon="user"></div>
+          <div class="avatar avatar--lg avatar--square"><img src="" alt="" data-fallback-icon="image"></div>
+          <div class="avatar avatar--lg avatar--rect"><img src="" alt="" data-fallback-icon="image"></div>
+        </div>
+        <ul class="grid grid--responsive" style="--min: 9rem; width: 100%">
+          <li><figure class="product-tile"><img src="" alt="" class="product-tile__image"><figcaption class="product-tile__caption"><span>HVLS fan</span><span class="u-color-text-300">3 suppliers</span></figcaption></figure></li>
+          <li><figure class="product-tile"><img src="" alt="" class="product-tile__image"><figcaption class="product-tile__caption"><span>Heat pump</span><span class="u-color-text-300">5 suppliers</span></figcaption></figure></li>
+        </ul>
+        <div class="flex flex--gap-050">
+          <div class="avatar avatar--sm"><img src="" alt="" role="presentation" data-fallback-icon="user"></div>
+          <div><strong>Dana Okafor</strong><br><small class="u-color-text-050">Buyer</small></div>
+        </div>
+        </div>
+        <p class="op-ratio">Icon on fill: <b>3.55:1</b>. The lightest step that is 3:1 or more.</p>
+      </section>
+      <section class="op-option">
+        <div class="op-head"><span class="op-code">B</span><strong><code>--color-info-400</code></strong></div>
+        <div class="op-stage b">
+        <div class="flex flex--gap-100">
+          <div class="avatar avatar--xs"><img src="" alt="" data-fallback-icon="user"></div>
+          <div class="avatar avatar--sm"><img src="" alt="" data-fallback-icon="user"></div>
+          <div class="avatar"><img src="" alt="" data-fallback-icon="user"></div>
+          <div class="avatar avatar--lg"><img src="" alt="" data-fallback-icon="user"></div>
+          <div class="avatar avatar--lg avatar--square"><img src="" alt="" data-fallback-icon="image"></div>
+          <div class="avatar avatar--lg avatar--rect"><img src="" alt="" data-fallback-icon="image"></div>
+        </div>
+        <ul class="grid grid--responsive" style="--min: 9rem; width: 100%">
+          <li><figure class="product-tile"><img src="" alt="" class="product-tile__image"><figcaption class="product-tile__caption"><span>HVLS fan</span><span class="u-color-text-300">3 suppliers</span></figcaption></figure></li>
+          <li><figure class="product-tile"><img src="" alt="" class="product-tile__image"><figcaption class="product-tile__caption"><span>Heat pump</span><span class="u-color-text-300">5 suppliers</span></figcaption></figure></li>
+        </ul>
+        <div class="flex flex--gap-050">
+          <div class="avatar avatar--sm"><img src="" alt="" role="presentation" data-fallback-icon="user"></div>
+          <div><strong>Dana Okafor</strong><br><small class="u-color-text-050">Buyer</small></div>
+        </div>
+        </div>
+        <p class="op-ratio">Icon on fill: <b>4.61:1</b>. The same color as the initials fallback.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
