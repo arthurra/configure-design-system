@@ -16,7 +16,7 @@ export default class {
     const root = "";
     const first = href(root, FIRST_PAGE);
     const n = (x) => x.toLocaleString("en-US");
-    const specimen = frame(await foundationsPanel(), root, "Live example: the color, type, space and elevation tokens of the system");
+    const specimen = frame(await foundationsPanel(), root, "Live example: the color, type, space and motion tokens of the system");
     const main = `  <main class="home" id="main">
     <section class="lead">
       <h1>The Configure design system</h1>
@@ -29,7 +29,7 @@ export default class {
 
     <figure class="specimen" id="specimen">
       ${specimen}
-      <figcaption>The foundations, drawn live from the tokens: color, type, space and elevation. Every component is built from these.</figcaption>
+      <figcaption>The foundations, drawn live from the tokens: color, type, space and motion. Every component is built from these.</figcaption>
     </figure>
 
     <section class="qualities" aria-label="What the system is good at">
