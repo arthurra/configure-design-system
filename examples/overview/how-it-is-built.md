@@ -62,4 +62,4 @@ These rules apply to each component.
 | `npm run check` | Builds, then fails if the CSS refers to a custom property that no rule defines. |
 | `npm run watch` | Compiles the stylesheet again after each change. |
 
-The build needs only Dart Sass.
+The build needs only Dart Sass. The system is built and checked with Dart Sass 1.80, and the Sass has the syntax of that version.

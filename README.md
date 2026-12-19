@@ -58,7 +58,7 @@ The full plan, the decisions behind it and the progress checklist live in [`docs
 
 0. ~~Foundation: merge every copy, resolve the design decisions~~ (v0.1)
 1. Prototype the docs site's home page and a component page
-2. Complete the source: the 18 missing example pages, token pages, usage guidance, Sass modernization
+2. Complete the source: the 18 missing example pages, token pages, usage guidance
 3. Build the docs app
 4. Story and home content
 5. Launch publicly
