@@ -149,7 +149,17 @@
     gap: var(--space-100);
     padding-inline-end: var(--space-025);
 
+    // In a button that is wider than its content, the chip stays at the end
+    // and the label is centered in the space before it. The two auto margins
+    // share the free space. The empty ::before has no width and its negative
+    // margin removes its gap, so a button of its own width does not change.
+    &::before {
+      content: "";
+      margin-inline: calc(var(--space-100) * -1) auto;
+    }
+
     &::after {
+      margin-inline-start: auto;
       content: "\f061"; // arrow-right (FA Free + Pro)
       content: "\f061" / "";
       display: grid;
