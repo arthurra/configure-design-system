@@ -22,11 +22,10 @@ const STYLE = `
   .found__type > p { max-width: 24rem; margin-top: var(--space-050); line-height: 1.5; color: var(--color-text-100); }
   .found__bars { display: grid; gap: var(--space-050); }
   .found__bar { height: var(--space-050); max-width: 100%; background-color: var(--color-primary-400); border-radius: var(--border-radius-100); }
-  .found__curves { display: grid; gap: var(--space-050); }
-  .found__curve { background-color: var(--color-gray-025); border-radius: var(--space-100); }
-  .found__curve span { display: block; width: var(--space-100); height: var(--space-100); background-color: var(--color-primary-400); border-radius: 50%; animation: found-move calc(var(--transition-duration) * 10) infinite alternate both; }
-  @keyframes found-move { from { margin-left: 0; } to { margin-left: calc(100% - var(--space-100)); } }
-  @media (prefers-reduced-motion: reduce) { .found__curve span { animation: none; } }
+  .found__curves { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-100) var(--space-050); }
+  .found__curve { display: grid; gap: var(--space-025); font-size: var(--fs-100); color: var(--color-text-700); text-align: center; }
+  .found__curve svg { display: block; width: 100%; height: auto; background-color: var(--color-gray-025); border-radius: var(--border-radius-400); }
+  .found__curve path { fill: none; stroke: var(--color-primary-400); stroke-width: 3; stroke-linecap: round; }
   @media (max-width: 40rem) {
     .found { grid-template-columns: minmax(0, 1fr); }
     .found__hue { height: var(--space-100); }
@@ -40,12 +39,17 @@ export async function foundationsPanel() {
   const hues = HUES.map((hue) => names(new RegExp(`^\\s*(--color-${hue}-\\d+):`, "gm")).filter((t) => t !== "--color-gray-010"));
   const steps = hues[0].length;
   const spaces = names(/^\s*(--space-\d+):/gm).filter((t) => t !== "--space-0");
-  const curves = names(/^\s*(--ease-[a-z]+):/gm);
+  // Each easing curve is drawn from the four numbers of its cubic-bezier value. It does not move.
+  const curves = [...tokens.matchAll(/^\s*--ease-([a-z]+):\s*cubic-bezier\(([^)]+)\)/gm)].map((m) => {
+    const [x1, y1, x2, y2] = m[2].split(",").map(Number);
+    const x = (v) => 10 + 80 * v, y = (v) => 70 - 40 * v;
+    return `<div class="found__curve"><svg viewBox="0 0 100 100" role="img" aria-label="The curve ${m[1]}"><path d="M${x(0)},${y(0)} C${x(x1)},${y(y1)} ${x(x2)},${y(y2)} ${x(1)},${y(1)}"/></svg><span>${m[1]}</span></div>`;
+  });
   // The samples of the six headings are the ones of the Typography page.
   const type = await readFile(join(ROOT, "examples/foundations/typography.html"), "utf8");
   const sample = (cls) => type.match(new RegExp(`<span class="${cls}">([^<]+)</span>`))?.[1];
   const text = type.match(/<p>([^<.]+\.)/)?.[1];
-  const lockup = [["u-text-h1", sample("u-text-h1")], ["u-text-h2", sample("u-text-h2")]];
+  const lockup = [["u-text-h1", sample("u-text-h1")], ["u-text-h4", sample("u-text-h4")]];
   if (!hues.every((h) => h.length === steps) || !spaces.length || !curves.length || !text || lockup.some(([, t]) => !t)) throw new Error("The foundations panel has a part with no tokens.");
 
   const count = (n, word) => `${n} ${word}`;
@@ -55,7 +59,7 @@ export async function foundationsPanel() {
 ${part("Color", `${count(hues.length, "hues")}, ${count(steps, "steps")} each`, `<div class="found__hues">${hues.map((steps) => `<div class="found__hue">${steps.map((t) => `<span style="background-color: var(${t})"></span>`).join("")}</div>`).join("")}</div>`, true)}
 ${part("Type", "DM Sans and Barlow", `<div class="found__type">${lockup.map(([cls, t]) => `<span class="${cls}">${t}</span>`).join("")}<p>${text}</p></div>`)}
 ${part("Space", count(spaces.length + 1, "steps"), `<div class="found__bars">${spaces.map((t) => `<span class="found__bar" style="width: var(${t})"></span>`).join("")}</div>`)}
-${part("Motion", count(curves.length, "easing curves"), `<div class="found__curves">${curves.map((t) => `<div class="found__curve"><span style="animation-timing-function: var(${t})"></span></div>`).join("")}</div>`)}
+${part("Motion", count(curves.length, "easing curves"), `<div class="found__curves">${curves.join("")}</div>`)}
 </div>`;
   return { html, styles: [], stage: "", name: "Foundations" };
 }
