@@ -96,15 +96,7 @@
     }
   }
 
-  // Placement of a counter in a button. The look comes from the counter
-  // component: write class="counter button__counter". Before 2026-12-18 this
-  // class had its own dark look, which only a commented-out cart button in
-  // Configure.Client used. Atlas and Configure Approvals paired it with
-  // .counter in all 35 uses.
   &__counter {
-    // Pulls the counter into the end padding of the button. The value is
-    // for the default padding (--space-150). button--sm has less padding
-    // and sets a smaller pull, or the counter went past the button's edge.
     margin-inline-end: var(--button-counter-pull, calc(var(--space-100) * -1));
   }
 }
@@ -112,8 +104,6 @@
 /* ---------------------------------------- */
 /*             PRESSED / ACTIVE             */
 /* ---------------------------------------- */
-// Toggle buttons and the selected member of a button group.
-// Source: Atlas base/_button.css (button--active, button--pressed), ported 2026-12.
 
 .button[aria-pressed="true"],
 .button--active {

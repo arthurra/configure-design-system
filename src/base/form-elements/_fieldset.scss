@@ -1,8 +1,3 @@
-// Fieldset (joined form groups)
-// Source: Atlas base/form/_fieldset.css, ported to Configure tokens (2026-12).
-// Two or more form groups in one row that share a border, such as a scope
-// select joined to a search field. For separate fields under one label, use
-// .input-group.
 @use "../../tokens/mixins" as *;
 
 /* ---------------------------------------- */
@@ -44,12 +39,10 @@
     display: flex;
     align-items: start;
 
-    // No flex shorthand here, so .flex-grow on a group still works.
     > .form-group {
       min-width: 0;
     }
 
-    // Overlap the shared edge so the seam is one border thick.
     > .form-group + .form-group {
       margin-inline-start: calc(var(--input-border-width) * -1);
     }
@@ -58,8 +51,6 @@
       border-radius: 0;
     }
 
-    // Lift the hovered or focused group (not just its field, which would
-    // cover the select arrows and icons) so its whole border shows.
     > .form-group:is(:hover, :focus-within) {
       z-index: var(--z-raised);
     }

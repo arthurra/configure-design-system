@@ -1,5 +1,3 @@
-// Master list
-// Source: Atlas components/_master-list.css (paired with layout/_campaign.css), ported to Configure tokens (2026-12).
 @use "../tokens/mixins" as *;
 @use "../base/typography" as *;
 
@@ -8,11 +6,6 @@
 /* ---------------------------------------- */
 
 /*
-The left-hand list of a list/detail screen. Each row is a button (or a link)
-that loads its record into the detail pane. Mark the open row with
-aria-current="true" (aria-current="page" on links). Inside a role="listbox"
-or role="tablist", use aria-selected="true" instead.
-
 <ul class="master-list" aria-label="Quotes">
     <li class="master-list__item">
         <button class="master-list__button" aria-current="true">
@@ -32,8 +25,6 @@ or role="tablist", use aria-selected="true" instead.
 /* ---------------------------------------- */
 
 .master-list {
-  // The list scrolls on its own so the detail pane stays in view.
-  // Set to `none` to let it grow with its content.
   --master-list-max-height: 41rem;
 }
 
@@ -49,8 +40,6 @@ or role="tablist", use aria-selected="true" instead.
   padding: 0;
   overflow-y: auto;
   list-style: none;
-  // The end corners follow the container. Without this, the fill of the last
-  // row goes past the round corners of a card.
   border-end-start-radius: var(--master-list-end-radius, 0);
   border-end-end-radius: var(--master-list-end-radius, 0);
 
@@ -91,7 +80,6 @@ or role="tablist", use aria-selected="true" instead.
       background-color: var(--color-secondary-025);
     }
 
-    // Lift the focus ring above the neighboring rows.
     &:focus-visible {
       z-index: var(--z-base);
     }

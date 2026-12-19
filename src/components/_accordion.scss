@@ -43,7 +43,7 @@
     transition: all var(--transition-duration) var(--transition-timing-function);
 
     &::after {
-      content: "\2b"; // plus (FA Free + Pro). Was \e59e plus-large, Pro-only.
+      content: "\2b";
       margin-left: auto;
       font-family: var(--ff-icon);
       color: var(--color-text-025);
@@ -54,7 +54,7 @@
 
       .accordion[open] > &,
       .accordion.is-open > & {
-        content: "\f068"; // minus. Was \e404 minus-large, Pro-only.
+        content: "\f068";
       }
     }
 
@@ -100,8 +100,6 @@
 
   &__content {
     padding-top: var(--space-050);
-    // The overflow is hidden only while the accordion opens (see grow-in).
-    // After that, a tooltip or a menu in the content can show outside it.
     min-height: 0;
     animation: none;
     animation-fill-mode: both;
@@ -145,12 +143,6 @@
 /* ---------------------------------------- */
 /*                TREE VIEW                 */
 /* ---------------------------------------- */
-// Nested accordions drawn as a plain outline (categories → products → options).
-// Source: Atlas components/_accordion.css (tree-view, accordion__summary-actions), ported 2026-12.
-// Atlas accordions had no tile, so nesting drew no boxes. Here the base
-// accordion is a tile, so the tree turns it off at every level, and restores
-// Atlas's tree summary (body text, its padding and line height). Hover is a
-// tint instead of the lift.
 
 .tree-view {
   display: flex;
@@ -210,7 +202,6 @@
   margin: calc(var(--space-050) * -1) 0 calc(var(--space-050) * -1) auto;
 }
 
-// Actions take the auto margin, so the open/close icon sits right after them.
 .accordion__summary:has(> .accordion__summary-actions)::after {
   margin-left: var(--space-100);
 }

@@ -1,12 +1,3 @@
-// Skeleton
-// Source: Atlas components/_ghost.css (renamed from "ghost") and the
-// moving-gradient animation in Atlas tokens/_animation.css, ported to
-// Configure tokens (2026-12).
-//
-// Grey shapes that hold the place of content while it loads, so the
-// layout doesn't jump when the content arrives. Skeletons are decorative:
-// add aria-hidden="true" to them, aria-busy="true" to the region that is
-// loading, and a visually hidden "Loading …" message for screen readers.
 @use "../tokens/mixins" as *;
 
 /* ---------------------------------------- */
@@ -31,8 +22,6 @@
 /*                VARIABLES                 */
 /* ---------------------------------------- */
 
-// The same steps as .avatar, so an avatar skeleton matches the avatar
-// that replaces it.
 $skeleton-sizes: (
   xs: 2rem,
   sm: 3rem,
@@ -51,7 +40,6 @@ $skeleton-sizes: (
   width: 100%;
   max-width: 100%;
   min-height: 1em;
-  // Hides placeholder text used to size an inline skeleton.
   color: transparent;
   background-color: var(--color-gray-025);
   background-image: linear-gradient(
@@ -71,8 +59,6 @@ $skeleton-sizes: (
 /*                  SHAPES                  */
 /* ---------------------------------------- */
 
-// One line of text, as tall as the surrounding font size. Put it inside
-// a heading to get a heading-sized line.
 .skeleton--text {
   height: 1em;
 
@@ -81,8 +67,6 @@ $skeleton-sizes: (
   }
 }
 
-// A short value inside a sentence ("Ships in __ weeks"). Empty, it is 2ch
-// wide; put placeholder text inside to size it ("$0,000.00").
 .skeleton--inline {
   display: inline-block;
   width: auto;
@@ -92,13 +76,10 @@ $skeleton-sizes: (
   vertical-align: text-bottom;
 }
 
-// Product or card image: full width, 10rem tall.
 .skeleton--image {
   height: 10rem;
 }
 
-// Fills its container up to 25rem. Square when the container has no
-// set height.
 .skeleton--fill {
   height: 100%;
   max-width: 25rem;
@@ -106,8 +87,6 @@ $skeleton-sizes: (
   aspect-ratio: 1;
 }
 
-// Square boxes and circles take their size from --skeleton-size. Set it
-// inline for a one-off size: style="--skeleton-size: 4rem".
 %skeleton-square {
   flex-shrink: 0;
   width: var(--skeleton-size);
@@ -115,8 +94,6 @@ $skeleton-sizes: (
   aspect-ratio: 1;
 }
 
-// A circle the size of a default .avatar (4.5rem). Add a size modifier to
-// match .avatar--sm, .avatar--md and so on.
 .skeleton--avatar {
   @extend %skeleton-square;
   --skeleton-size: 4.5rem;
@@ -127,7 +104,6 @@ $skeleton-sizes: (
 /*                  SIZES                   */
 /* ---------------------------------------- */
 
-// Square on their own, circles with --avatar.
 @each $name, $size in $skeleton-sizes {
   .skeleton--#{$name} {
     @extend %skeleton-square;
@@ -139,7 +115,6 @@ $skeleton-sizes: (
 /*                  WIDTHS                  */
 /* ---------------------------------------- */
 
-// For text lines: vary the widths so a block of lines reads as a paragraph.
 .skeleton--quarter {
   width: 25%;
 }
@@ -156,8 +131,6 @@ $skeleton-sizes: (
 /*                ANIMATION                 */
 /* ---------------------------------------- */
 
-// The highlight sweeps left to right, with a short pause between passes.
-// The reduced-motion reset in base/_reset stops it.
 @keyframes skeleton-shimmer {
   from {
     background-position-x: 0%;

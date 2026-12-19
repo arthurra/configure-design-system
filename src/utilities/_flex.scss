@@ -59,9 +59,6 @@
   justify-content: start;
 }
 
-// Centers the items on the inline axis. In a column that axis is align-items,
-// which is the declaration the apps had. In a row it is justify-content. The
-// first rule is not changed, so a column in the apps looks the same.
 .flex--inline-center {
   align-items: center;
 }

@@ -36,8 +36,6 @@
   width: 4.5rem;
   min-width: 4.5rem;
   height: 4.5rem;
-  // Avatars can be buttons (avatar--editable); without this the browser's
-  // button padding squeezes the image out of round.
   padding: 0;
   border: 2px solid white;
   border-radius: 50%;
@@ -192,9 +190,6 @@
   letter-spacing: 6rem;
 }
 
-// Squares and rects hold logos and product shots, often on white, so they
-// need a visible edge. --rect matches --square (it had no border, so logos
-// floated on white surfaces). 2026-12.
 .avatar--square,
 .avatar--rect {
   border: var(--border);
@@ -274,9 +269,6 @@
   border: var(--border);
 }
 
-// A status icon on the bottom corner of an avatar, for example a check for a
-// person who voted. The icon sets its own color.
-// Source: Configure Approvals components/_avatar.css, ported 2026-12.
 .avatar__status-flag {
   position: absolute;
   right: 0;
@@ -321,9 +313,6 @@
 /* ---------------------------------------- */
 /*                 EDITABLE                 */
 /* ---------------------------------------- */
-// Hover/focus overlay that invites the user to replace an image.
-// Source: Configure.Client branch mockup/user-profile-form (2023-12), never merged; ported 2026-12.
-// Override the label per instance with style="--avatar-edit-label: 'Change'".
 
 .avatar--editable {
   position: relative;

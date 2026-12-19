@@ -1,7 +1,3 @@
-// Checkbox
-// Source: Atlas base/form/_checkbox-radio.css (form-group--checkbox,
-// form-group--icon-checkbox / --icon-radio, .checkbox), ported to Configure
-// tokens (2026-12). Cards share the canonical radio card styles (choice-card).
 @use "../../tokens/mixins" as *;
 @use "../typography" as *;
 @use "radio" as *;
@@ -11,8 +7,6 @@
 /* ---------------------------------------- */
 
 /*
-Checkbox cards: same structure as form-group--radio.
-
 <fieldset class="form-group form-group--checkbox">
   <legend class="form-group__label">Select Products</legend>
   <div class="form-group__checkbox-group">
@@ -46,8 +40,6 @@ Standalone checkbox (table rows, single opt-ins).
 /* ---------------------------------------- */
 /*                  CARDS                   */
 /* ---------------------------------------- */
-// Exactly like radio cards: nothing in the corner until checked, then the
-// green check badge. Atlas drew its checkbox and radio tiles with one rule.
 
 .form-group--checkbox {
   @include choice-card(checkbox);
@@ -60,10 +52,6 @@ Standalone checkbox (table rows, single opt-ins).
 /* ---------------------------------------- */
 /*                  TILES                   */
 /* ---------------------------------------- */
-// Atlas form-group--icon-radio / --icon-checkbox. Equal-width cards with a
-// large icon over the label, for short choices such as account type.
-// select-tile (product pickers) and toggle-tag (filter chips) stay separate:
-// they are not native form controls.
 
 .form-group--tiles:is(.form-group--radio, .form-group--checkbox) {
   display: grid;
@@ -111,9 +99,6 @@ Standalone checkbox (table rows, single opt-ins).
 /* ---------------------------------------- */
 /*                STANDALONE                */
 /* ---------------------------------------- */
-// Atlas .checkbox ("lonely checkbox"), rebuilt as BEM. Use it for row
-// selection in tables and single opt-ins. Give a box without a visible label
-// an aria-label. Set indeterminate from script for "some rows selected".
 
 .checkbox {
   --checkbox-size: var(--space-150);

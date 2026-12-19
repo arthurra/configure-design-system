@@ -1,8 +1,6 @@
 @use "../tokens" as *;
 @use "../tokens/mixins" as *;
 
-// Base font size. 100% follows the font size that the user sets in the
-// browser, at each screen width. It is 16px with the default setting.
 html {
   font-size: var(--base-fs);
 }
@@ -116,7 +114,6 @@ main {
   --transition-timing-function: var(--ease-cubic);
 }
 
-// Stacking
 :root {
   @each $layer, $value in $z-layers {
     --z-#{$layer}: #{$value};

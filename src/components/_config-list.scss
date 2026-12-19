@@ -58,7 +58,6 @@
 .config-list__variation-scroll-button {
   @include focus;
   display: none;
-  // The button is a flex container when it shows. Center the chevron in it.
   place-content: center;
   place-items: center;
   position: absolute;

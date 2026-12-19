@@ -75,15 +75,11 @@
 
   &-title {
     display: flex;
-    // The icon is centered on the first line of the title, also when the
-    // title wraps. The app centered the icon on the full height.
     align-items: start;
     gap: var(--space-050);
     color: var(--color-text-050);
   }
 
-  // The icon box is as tall as one line of the title, and the glyph is
-  // centered in it. The glyph is 75% of the title size.
   &-icon {
     display: flex;
     align-items: center;

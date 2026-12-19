@@ -140,19 +140,11 @@
   }
 }
 
-// Call-to-action arrow chip. Decision 1K, revised by decision 10, 2026-12.
-// A white arrow on a dark chip at the end of a CTA. The arrow is an icon, so it
-// needs 3:1 against the chip. Each chip is three steps darker than the fill of
-// its intent, and the lowest ratio is 10.73:1. It stays the same on hover. Disabled and icon-only CTAs don't get one.
 @mixin button-cta-arrow($chip) {
   &:not(.button--icon, .disabled, [disabled]) {
     gap: var(--space-100);
     padding-inline-end: var(--space-025);
 
-    // In a button that is wider than its content, the chip stays at the end
-    // and the label is centered in the space before it. The two auto margins
-    // share the free space. The empty ::before has no width and its negative
-    // margin removes its gap, so a button of its own width does not change.
     &::before {
       content: "";
       margin-inline: calc(var(--space-100) * -1) auto;
@@ -160,7 +152,7 @@
 
     &::after {
       margin-inline-start: auto;
-      content: "\f061"; // arrow-right (FA Free + Pro)
+      content: "\f061";
       content: "\f061" / "";
       display: grid;
       place-items: center;

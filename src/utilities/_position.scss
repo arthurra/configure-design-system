@@ -6,8 +6,6 @@
   position: absolute !important;
 }
 
-// The key for all four edges is empty in the list of directions. Its class is
-// u-inset-<step>.
 @each $abbv, $directions in $directions-list {
   $name: if($abbv == "", "inset", $abbv);
 
@@ -66,8 +64,6 @@
   scroll-margin-block: var(--space-500);
 }
 
-// Sticky at the top on every screen size (u-sticky-t turns off on small screens).
-// Source: Configure/Web utilities/_position.scss (2023), dropped later; restored 2026-12.
 .u-sticky {
   position: sticky;
   top: 0;

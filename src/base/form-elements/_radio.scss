@@ -1,6 +1,3 @@
-// Radio cards
-// Source: Configure.Client (canonical). The card styles live in the
-// choice-card mixin so _checkbox.scss can share them (2026-12).
 @use "../../tokens/mixins" as *;
 @use "../typography" as *;
 
@@ -28,14 +25,9 @@
 /* ---------------------------------------- */
 /*                  MIXIN                   */
 /* ---------------------------------------- */
-// A visually hidden native control ($control: radio | checkbox) followed by a
-// label.form-group__input that acts as the card. Checked cards turn green and
-// show a check badge in the top-right corner.
 
 @mixin choice-card($control) {
   display: block;
-  // .form-group sets place-items: start; browsers now apply that to block
-  // children too, which would shrink every card to its text. Fill instead.
   place-items: normal;
 
   & .form-group {
@@ -50,7 +42,6 @@
         box-shadow: none;
       }
 
-      // Was `:checked + …` (missing &), so the badge never showed.
       &:checked + .form-group__input::before,
       &:checked + .form-group__input::after {
         opacity: 1;
@@ -95,8 +86,6 @@
           var(--transition-timing-function);
       }
 
-      // A plain check: the badge is already round, and a circle-check inside it
-      // shrinks to a thin ring at this size (2026-12).
       & + .form-group__input::after {
         content: "\f00c";
         font-family: var(--ff-icon);
@@ -141,7 +130,7 @@
 
       &-footer {
         margin: calc(var(--space-100) * -1);
-        margin-top: 0; // was var(--space--100), an undefined token that resolved to 0
+        margin-top: 0;
         width: calc(var(--space-100) * 2 + 100%);
         padding: var(--space-050) var(--space-100);
         border-top: var(--border);

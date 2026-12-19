@@ -2,7 +2,6 @@
 @use "../tokens/mixins" as *;
 
 :root {
-  // Override to translate or rename the badge, e.g. "Original".
   --select-tile-original-label: "Spec";
 }
 
@@ -57,11 +56,6 @@
     pointer-events: none !important;
   }
 
-  // Marks the option the product was originally specified with, so an
-  // estimator can see what changed (Configure.Client OptionGroup.razor compares
-  // each option to OriginalOption). A text badge, not an icon: the old glyph was
-  // Font Awesome Pro only. --recommended is the old name, kept as an alias.
-  // Decision 7C, 2026-12.
   &--original::after,
   &--recommended::after {
     content: var(--select-tile-original-label);
@@ -84,7 +78,6 @@
     background-color: #fff;
 
     img {
-      // A picture icon shows if the image does not load.
       @include img-fallback("\f03e");
       position: relative;
       font-size: var(--fs-100);
@@ -121,8 +114,6 @@
     var(--elevation-400), var(--elevation-100), var(--elevation-100);
 }
 
-// An avatar in a tile shows "Add to List" when the pointer is on the tile.
-// select-tile--danger changes it to "Remove".
 .select-tile:hover .avatar::before,
 .select-tile:hover .avatar::after {
   opacity: 1;

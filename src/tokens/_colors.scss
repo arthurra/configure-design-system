@@ -36,7 +36,7 @@ $colors: (
     200: hsl(22, 96%, 67%),
     300: hsl(21, 96%, 60%),
     400: hsl(17, 96%, 56%),
-    500: hsl(17, 90%, 43%), // Was hsl(17, 76%, 46%), which carried white at 4.41:1. Now 4.68:1. Decision 10, 2026-12.
+    500: hsl(17, 90%, 43%),
     600: hsl(18, 76%, 37%),
     700: hsl(19, 76%, 28%),
     800: hsl(20, 75%, 21%),
@@ -104,9 +104,9 @@ $colors: (
     100: var(--color-orange-200),
     400: var(--color-orange-400),
     500: var(--color-orange-500),
-    600: var(--color-orange-600), // Text of the primary tag. Decision 11, 2026-12.
+    600: var(--color-orange-600),
     700: var(--color-orange-700),
-    800: var(--color-orange-800), // CTA arrow chip, three steps from the fill as in each intent. Decision 10, 2026-12.
+    800: var(--color-orange-800),
   ),
   secondary: (
     "025": hsl(209, 92%, 95%),
@@ -127,7 +127,7 @@ $colors: (
   warning: (
     "025": var(--color-yellow-025),
     "050": var(--color-yellow-050),
-    100: var(--color-yellow-400), // Was yellow-200 (1.71:1 on white). The tag border, its one use, now matches the other intents (2.13:1). Decision 11, 2026-12.
+    100: var(--color-yellow-400),
     400: var(--color-yellow-500),
     500: var(--color-yellow-600),
     700: var(--color-yellow-700),
@@ -139,7 +139,7 @@ $colors: (
     400: var(--color-red-400),
     500: var(--color-red-500),
     700: var(--color-red-700),
-    800: var(--color-red-800), // CTA arrow chip. Decision 10, 2026-12. danger-700 was tried on the chip on 2026-12-18 and looked weaker.
+    800: var(--color-red-800),
   ),
   info: (
     "025": var(--color-blue-025),

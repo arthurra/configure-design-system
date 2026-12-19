@@ -1,5 +1,3 @@
-// Configure Design System — entry point
-// Compiles to dist/configure.css. Order matters: base → components → utilities → layouts.
 @use "base";
 @use "components";
 @use "utilities";

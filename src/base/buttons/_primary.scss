@@ -30,8 +30,6 @@
     background-color: #fff;
   }
 
-  // Mid-tone fill, white label (4.68:1) and a dark arrow chip. The fill is the
-  // lightest step of the intent that carries a white label. Decision 10, 2026-12.
   &.button--cta {
     @include button-cta-arrow(var(--color-primary-800));
   }

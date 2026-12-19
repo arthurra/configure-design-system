@@ -1,7 +1,3 @@
-// Image gallery
-// Source: Atlas components/_image-gallery.css, ported to Configure tokens (2026-12).
-// The viewer is a media-carousel; this partial adds only the thumbnail strip
-// and the layout that pairs the two.
 @use "../tokens/mixins" as *;
 
 /* ---------------------------------------- */
@@ -9,10 +5,6 @@
 /* ---------------------------------------- */
 
 /*
-Thumbnails are radio buttons (arrow keys move between them, no script needed
-to track the selection) or, when script drives the viewer, buttons marked
-aria-current="true".
-
 <div class="image-gallery">
     <ul class="image-gallery__thumbnails" aria-label="Product images">
         <li>
@@ -76,7 +68,6 @@ aria-current="true".
     overscroll-behavior: contain;
     scroll-snap-type: y mandatory;
     scroll-padding: var(--space-050);
-    // The viewer sets the row height; the strip fills it and scrolls.
     contain: size;
 
     @include mq(medium) {
@@ -109,7 +100,6 @@ aria-current="true".
     transition: all var(--transition-duration) var(--transition-timing-function);
 
     img {
-      // A picture icon shows if the image does not load.
       @include img-fallback("\f03e");
       position: relative;
       width: 100%;
@@ -136,10 +126,6 @@ aria-current="true".
     }
   }
 
-  // Product shots come in every shape. Letterbox them inside the carousel
-  // frame instead of letting a tall image stretch it. Size containment stops
-  // the photo from sizing the frame; the intrinsic width keeps the gallery
-  // from collapsing when it sits in a shrink-to-fit parent (a flex row).
   &__viewer {
     grid-area: viewer;
 

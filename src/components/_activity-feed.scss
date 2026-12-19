@@ -1,5 +1,3 @@
-// Activity feed
-// Source: Atlas components/_activity-feed.css, ported to Configure tokens (2026-12).
 @use "../tokens/mixins" as *;
 @use "../base/typography" as *;
 
@@ -161,10 +159,6 @@
 /*                MODIFIERS                 */
 /* ---------------------------------------- */
 
-// A milestone worth noticing (first order, a supplier joins, a quote is won).
-// The shimmer is decoration only: under reduced motion it stops, and the tinted
-// background still sets the item apart. Stagger several celebrations with
-// style="--activity-feed-offset: n"; each step starts the shimmer ¾s further in.
 .activity-feed__item--celebration {
   --activity-feed-offset: 0;
   margin-block: var(--space-100);
@@ -178,7 +172,6 @@
   );
   background-size: 200% 100%;
   border-radius: var(--border-radius-700);
-  // ≈5s cycle, as in Atlas.
   animation: activity-feed-shimmer calc(var(--transition-duration) * 33) linear
     infinite;
   animation-delay: calc(

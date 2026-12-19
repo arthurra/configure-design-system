@@ -33,9 +33,6 @@
   border-radius: calc(var(--counter-size) / 2);
 }
 
-// An avatar in a counter takes the height of the counter and sits on its
-// start edge. Configure Approvals put the picture of the user there to show
-// that the user is one of the people counted.
 .counter .avatar {
   --counter-avatar-size: calc(var(--counter-size) - var(--button-border-width) * 2);
 
@@ -43,8 +40,6 @@
   min-width: var(--counter-avatar-size);
   height: var(--counter-avatar-size);
   margin-left: -0.3rem;
-  // The fallback icon is 150% of this size, the same ratio as in an avatar
-  // of the default size.
   font-size: calc(var(--counter-avatar-size) / 3);
   border: 0;
 }
@@ -57,10 +52,6 @@
   --counter-size: 1.75rem;
 }
 
-// The success counter follows the default counter: step 050 for the fill and
-// step 400 for the border. Configure Approvals used it for a check, not for a
-// number. Before 2026-12 it changed only the fill, which put dark text on
-// success-400 at about 2.2:1.
 .counter--success {
   background-color: var(--color-success-050);
   border-color: var(--color-success-400);

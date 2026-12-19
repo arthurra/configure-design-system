@@ -12,8 +12,6 @@
   width: 50%;
 
   &__footer {
-    // Action row. Source: Atlas base/form/_form-footer.css (.form-footer),
-    // merged 2026-12. Flex utilities on the footer still override this.
     display: flex;
     flex-wrap: wrap;
     align-items: center;

@@ -116,7 +116,7 @@
     // TODO: refactor this to be more generic for layout and use button classes for styling
     &__file-list-item-button {
       @include tooltip;
-      @include tooltip-end; // sits at the row's end; a centred bubble overflowed the page
+      @include tooltip-end;
       appearance: none;
       aspect-ratio: 1;
       display: flex;

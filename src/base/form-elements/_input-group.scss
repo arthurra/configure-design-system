@@ -1,8 +1,3 @@
-// Input group
-// Source: Atlas base/form/_input-group.css, ported to Configure tokens
-// (2026-12). One label over a row of related form groups that keep their own
-// borders, such as width × height × depth or city / state / ZIP. To join the
-// fields into one bordered control, use .fieldset.
 @use "../../tokens/mixins" as *;
 
 /* ---------------------------------------- */
@@ -34,7 +29,6 @@
 .input-group {
   min-inline-size: 0;
 
-  // A legend sits outside the fieldset's layout box, so space it with margin.
   &__label {
     display: flex;
     flex-direction: column;

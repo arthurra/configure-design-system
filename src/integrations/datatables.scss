@@ -1,9 +1,3 @@
-// DataTables integration (opt-in) → dist/integrations/datatables.css
-// Skins the jQuery DataTables plugin (length menu, search, info, pagination)
-// with Configure tokens. Load after configure.css and the DataTables CSS.
-// Source: SellerPortal.Python overrides.css (2024-10/11), folded in 2026-12.
-//
-// <div class="table table--data-table"><table id="orders" class="display">…</table></div>
 @use "../tokens/mixins" as *;
 
 .table--data-table {
@@ -31,7 +25,6 @@
     }
   }
 
-  // Length menu + search box
   .dataTables_length,
   .dataTables_filter {
     margin-bottom: var(--space-100);
@@ -48,7 +41,6 @@
       color: var(--color-text-050);
     }
 
-    // !important: DataTables ships inline-level styles with higher specificity.
     select,
     input {
       display: inline-flex;
@@ -90,7 +82,6 @@
     .dataTables_paginate {
       padding-top: var(--space-050);
 
-      // Mirrors .button / .button--sm so pagination matches the system's buttons.
       .paginate_button {
         @include glow-shadow();
         @include focus;
@@ -135,7 +126,6 @@
           color: var(--color-text-025) !important;
         }
 
-        // The text color matches the hover state.
         &.current {
           pointer-events: none;
           color: var(--color-text-700) !important;

@@ -12,8 +12,6 @@
 /*                  STYLES                  */
 /* ---------------------------------------- */
 
-// Dark text, like primary: white on secondary-050 was 1.66:1 (1.13:1 on hover).
-// text-700 is 6.64:1 at rest and 9.78:1 on hover. Decision 2B, 2026-12.
 .button--secondary {
   color: var(--color-text-700);
   text-shadow: none;
@@ -33,8 +31,6 @@
     background-color: #fff;
   }
 
-  // Mid-tone fill, white label (7.24:1) and a dark arrow chip. The fill is the
-  // lightest step of the intent that carries a white label. Decision 10, 2026-12.
   &.button--cta {
     @include button-cta-arrow(var(--color-secondary-700));
   }

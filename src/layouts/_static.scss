@@ -38,7 +38,6 @@ body.static-layout {
   overflow: auto;
 }
 
-// card--stretch shows its content outside the card in this layout also.
 .static-layout .card--stretch,
 .static-layout .card--stretch .card__body {
   overflow: unset;

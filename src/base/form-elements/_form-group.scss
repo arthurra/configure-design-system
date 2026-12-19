@@ -126,7 +126,6 @@
     background-color: var(--color-gray-010);
     transition: all var(--transition-duration) var(--transition-timing-function);
 
-    // text-050: text-025 was 3.84:1 on the field fill. Decision 3B, 2026-12.
     &::placeholder {
       color: var(--color-text-050);
       opacity: 1;
@@ -142,8 +141,6 @@
       box-shadow: 0 0 0 var(--space-025) var(--color-primary-050);
     }
 
-    // Native disabled, for inputs used without form-group--is-disabled.
-    // Source: Atlas base/form/_form-group.css (.form-group__input[disabled]).
     &:disabled {
       color: var(--color-text-100);
       background-color: var(--color-gray-025);
@@ -153,7 +150,7 @@
     }
 
     &[readonly] {
-      @include focus; // read-only inputs still take focus, so keep it visible
+      @include focus;
       cursor: default;
       background-color: transparent;
       padding: 0;
@@ -195,8 +192,6 @@
 
 .form-group__button {
   appearance: none;
-  // Was --color-text-300, which is not a token (rendered as `unset`, i.e. the
-  // inherited body color). text-100 is that body color.
   color: var(--color-text-100);
   border: var(--border);
   border-width: var(--button-border-width);
@@ -265,10 +260,6 @@
 /* ---------------------------------------- */
 /*                  SIZES                   */
 /* ---------------------------------------- */
-// Source: Atlas base/form/_form-group.css (form-group--sm / --md / --xl),
-// ported to Configure tokens (2026-12). Width presets for the field column:
-// they set --input-length, so an inline style still wins and small screens
-// still go full width. No modifier = the field's natural width (Atlas --md).
 
 /*
 <div class="form-group form-group--sm">…quantity, ZIP, short price…</div>
@@ -286,9 +277,6 @@
 /* ---------------------------------------- */
 /*                  INLINE                  */
 /* ---------------------------------------- */
-// Label beside the field instead of above it. Set --label-length on the group
-// or an ancestor to line up a stack of inline groups. Stacks again on small
-// screens.
 
 /*
 <div class="form-group form-group--inline" style="--label-length: 12ch">
@@ -331,12 +319,6 @@
 /* ---------------------------------------- */
 /*                  STATES                  */
 /* ---------------------------------------- */
-// Source: Atlas base/form/_form-group.css (form-group--success, --warning,
-// --error / --danger, --info and form-group__help-text--*), ported to
-// Configure tokens (2026-12). Atlas help text is form-group__description here.
-// A state colors the field border and the description and adds an icon, so it
-// never relies on color alone. Hover and focus keep their usual colors.
-// `.invalid` stays the validation hook that reveals form-group__error-message.
 
 /*
 <div class="form-group form-group--success">…</div>
@@ -391,10 +373,6 @@ $form-group-states: (
 /* ---------------------------------------- */
 /*                 READONLY                 */
 /* ---------------------------------------- */
-// Hook used in Configure.Client (UserProfile) but never styled until now.
-// Read-only shows a value people can read, select and copy but not change
-// here: full-contrast text, no fill, a dashed underline and a lock icon.
-// Disabled (form-group--is-disabled, :disabled) is dimmed and refuses input.
 
 /*
 <div class="form-group form-group--readonly">
@@ -432,10 +410,6 @@ $form-group-states: (
 /* ---------------------------------------- */
 /*              INPUT VARIANTS              */
 /* ---------------------------------------- */
-// Source: Atlas form-group__input--nobox, renamed --plain (as card--ghost →
-// card--plain). A field without fill or border until hover or focus, for
-// inline edits in tables and dense rows. Atlas --white is not ported: the
-// canonical field fill (gray-010) already reads as white.
 
 .form-group__input--plain {
   background-color: transparent;

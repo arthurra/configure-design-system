@@ -1,6 +1,3 @@
-// Big money (large currency field, e.g. Quote Total)
-// Source: Configure.Client (canonical); SellerPortal.Python fix folded in 2026-12.
-
 /* ---------------------------------------- */
 /*                 EXAMPLE                  */
 /* ---------------------------------------- */
@@ -27,8 +24,6 @@
   padding-inline-end: var(--space-200);
   padding-block-end: var(--space-200);
   padding-inline-start: 2ch;
-  // `place-items: center` removed: SellerPortal.Python, the later copy,
-  // resets it to `normal` in overrides.css.
   font-family: var(--ff-title-alt);
   font-style: italic;
   font-size: var(--fs-600);

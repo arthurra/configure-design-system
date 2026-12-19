@@ -1,16 +1,3 @@
-// Popover
-// Source: Atlas components/_popover.css and Configure Approvals components/_popover.css,
-// ported to Configure tokens (2026-12).
-//
-// A white panel with an optional title, anchored to a trigger. Use it for
-// content a tooltip can't hold: a few lines of copy, a list of people, a link.
-// For a one-line hint, use `.tooltip`.
-//
-// Two ways to open it:
-// - Hover or focus (default). The trigger points at the panel with
-//   `aria-describedby`, so the panel's text is read as its description.
-// - Click. Make the block a `<details>` and the trigger its `<summary>`.
-//   Use this whenever the panel holds links or buttons.
 @use "../tokens/mixins" as *;
 @use "../base/typography" as *;
 
@@ -47,7 +34,6 @@
   position: relative;
   display: inline-block;
 
-  // Hide the disclosure triangle when the block is a <details>.
   > summary {
     list-style: none;
     cursor: pointer;
@@ -87,7 +73,6 @@
       var(--transition-timing-function),
     visibility calc(var(--transition-duration) / 2);
 
-  // Arrow: a bordered square turned 45deg, centred on the bottom edge.
   &::after {
     content: "";
     position: absolute;
@@ -102,8 +87,6 @@
     rotate: 45deg;
   }
 
-  // Bridge the gap to the trigger so the panel stays open while the
-  // pointer travels into it.
   &::before {
     content: "";
     position: absolute;
@@ -125,7 +108,6 @@
     visibility 0s;
 }
 
-// A <details> panel isn't rendered while closed, so give it a start state.
 @starting-style {
   .popover[open] > .popover__panel {
     opacity: 0;
@@ -142,10 +124,6 @@
 /*                 MODIFIERS                */
 /* ---------------------------------------- */
 
-// Panel starts at the trigger's left edge and opens to the right, so it
-// stays on screen when the trigger sits at the left of a row. The panel's
-// text lines up with the trigger's edge, and the arrow sits over the
-// middle of a 3rem trigger, such as a small avatar.
 .popover--right > .popover__panel {
   left: calc(var(--space-100) * -1);
   transform: none;

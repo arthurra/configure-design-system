@@ -161,12 +161,6 @@
   }
 }
 
-/* ---------------------------------------- */
-/*                ADDITIONS                 */
-/* ---------------------------------------- */
-// Source: Atlas base/_table.css (table__actions, table__indicator) and
-// SellerPortal.Python overrides.css (table--highlight-info, tfoot, row focus), 2026-12.
-
 .table__actions {
   display: flex;
   gap: var(--space-050);
@@ -174,7 +168,6 @@
   margin: calc(var(--space-050) * -1) 0;
 }
 
-// Unread / new-row dot. Put it in the first cell; that cell needs position: relative.
 .table__indicator {
   position: absolute;
   top: 50%;
@@ -191,9 +184,6 @@
   border-color: var(--color-info-400);
   box-shadow: var(--elevation-100), 0 0 0 var(--space-025) var(--color-info-050);
 }
-
-// The rows of the footer have the padding and the border of the other rows,
-// so each row has the same height.
 
 .table tr:focus-visible {
   outline: var(--space-025) solid var(--color-primary-050);

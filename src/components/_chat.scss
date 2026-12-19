@@ -43,7 +43,6 @@
 .chat__message-media {
   opacity: 0;
   display: grid;
-  // Column count is overridable per message. Source: SellerPortal.Python, 2024-11.
   grid-template-columns: repeat(var(--col, 2), 1fr);
   gap: var(--space-150);
   margin-top: var(--space-150);
@@ -75,7 +74,6 @@
   }
 }
 
-// Breathing room in AI/markdown answers. Source: SellerPortal.Python, 2024-11.
 .chat__message-text :is(ol, ul) li + li {
   margin-top: var(--space-100);
 }

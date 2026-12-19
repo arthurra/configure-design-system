@@ -1,10 +1,3 @@
-// Key/value inputs
-// Source: Atlas base/form/_keyvalue.css, ported to Configure tokens (2026-12).
-// Rows of name + value fields joined into one pair, such as schedule
-// attributes on a product. Add and remove buttons are ordinary buttons.
-// Renamed: form-group--keyvalue-grid → form-group--keyvalue,
-// form-group__input-keyvalue-key / -value → form-group__input--key / --value,
-// new row element form-group__pair.
 @use "../../tokens/mixins" as *;
 
 /* ---------------------------------------- */
@@ -34,7 +27,7 @@
 
 .form-group--keyvalue {
   display: block;
-  place-items: normal; // see choice-card in _radio.scss
+  place-items: normal;
 
   .form-group__pair {
     display: grid;
@@ -52,8 +45,6 @@
     margin-top: var(--space-050);
   }
 
-  // The base field spans the icon columns of the form-group grid; here each
-  // field takes one column of the pair instead.
   .form-group__input {
     grid-area: auto;
 

@@ -34,7 +34,6 @@
   }
 
   &__text {
-    // Was var(--color-text-600), which doesn't exist, so it always inherited.
     color: inherit;
     text-align: center;
   }
@@ -51,7 +50,6 @@
     @include alert(danger);
   }
 
-  // Source: Atlas components/_alert.css (alert--primary, alert--warning), ported 2026-12.
   &--primary {
     @include alert(primary);
     color: var(--color-primary-700);
@@ -64,7 +62,6 @@
 
   &--warning {
     @include alert(warning);
-    // warning-400 is only 3.3:1 on white; 700 keeps alert text readable.
     color: var(--color-warning-700);
   }
 }

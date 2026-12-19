@@ -1,20 +1,5 @@
 @use "../base/typography" as *;
 
-// The placement of the bubble comes from custom properties, so that a
-// placement modifier works on each element that has a tooltip: a .tooltip,
-// an icon button, a disabled button. A modifier sets the properties on the
-// element. It does not compete with the rule that draws the bubble.
-//
-//   --tooltip-top         the top of the bubble, from the top of the element
-//   --tooltip-left/-right the inline position of the bubble
-//   --tooltip-x           the inline shift of the bubble
-//   --tooltip-y-rest      the block shift before the bubble shows
-//   --tooltip-y           the block shift when the bubble shows
-//   --tooltip-arrow-top   the top of the arrow
-//   --tooltip-arrow-color the border-color of the arrow
-// The properties inherit, because the bubble is a pseudo-element and reads
-// them from its element. So a modifier on an element also moves the tooltips
-// of the elements inside it.
 @mixin tooltip {
   position: relative;
 
@@ -88,8 +73,6 @@
   }
 }
 
-// Below: the bubble opens below the element. Use it for an element at the top
-// edge of a container that hides its overflow.
 @mixin tooltip-bottom {
   --tooltip-top: calc(100% + var(--space-025));
   --tooltip-y-rest: var(--space-025);
@@ -99,17 +82,12 @@
     transparent;
 }
 
-// End-aligned: the bubble lines up with the end edge of the element and opens
-// toward the start. Use it for an element at the right edge of a row. The
-// arrow stays in the center of the element.
 @mixin tooltip-end {
   --tooltip-left: auto;
   --tooltip-right: 0;
   --tooltip-x: 0px;
 }
 
-// Start-aligned: the bubble lines up with the start edge of the element and
-// opens toward the end. Use it for an element at the left edge of a row.
 @mixin tooltip-start {
   --tooltip-left: 0;
   --tooltip-right: auto;
