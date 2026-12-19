@@ -167,7 +167,11 @@ code, kbd, pre { font-family: var(--site-ff-mono); font-weight: 500; font-size: 
 .page table { width: 100%; border-collapse: collapse; font-size: var(--fs-200); }
 .page th, .page td { padding: var(--space-050) var(--space-100) var(--space-050) 0; border-bottom: var(--border-width) solid var(--site-rule); text-align: left; vertical-align: top; }
 .page th { color: var(--site-ink-2); font-weight: 500; border-bottom-color: var(--site-ink); white-space: nowrap; }
-.page td:first-child:has(code) { white-space: nowrap; }
+/* A cell can list several classes: each name stays whole, and the list wraps between names,
+   so the first column never pushes the second one out of the table. */
+.page td code { white-space: nowrap; }
+.page td:first-child:has(code) { max-width: 22rem; line-height: 1.9; }
+.page td:first-child:has(code + code) { width: 22rem; }
 
 .example:has(> .example__replay) { position: relative; }
 .example__replay { position: absolute; top: 0; right: 0; }
