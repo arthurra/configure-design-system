@@ -40,10 +40,10 @@ In order:
 3. **The apps it supported.** Real screens from the Configure marketplace and the seller tools, showing the same components in different products.
 4. **Ways in:** the overview and the components. (Was "the story, the decisions, the components" until 2026-12-18.)
 
-Home page copy, approved by Ryan 2026-12-16. It is first person, in the voice of the portfolio. The full text is in `site/index.11ty.js`.
+Home page copy, approved by Ryan 2026-12-16. On 2026-12-18 he removed "starting the week I replaced Bootstrap in the first prototype" from it and from the Overview. It is first person, in the voice of the portfolio. The full text is in `site/index.11ty.js`.
 
 > **The design system behind the Configure suite.**
-> I built this system in code across five years of work on Configure, starting the week I replaced Bootstrap in the first prototype. It grew into the tokens and components behind the Configure marketplace and its seller tools, and it let me design in the browser alongside three engineers and ship without a handoff from Figma.
+> I built this system in code across five years of work on Configure. It grew into the tokens and components behind the Configure marketplace and its seller tools, and it let me design in the browser alongside three engineers and ship without a handoff from Figma.
 
 The Clipboards line, the "Where to go next" list and the page's meta description still have their first-draft wording. The card "The story" in that list says "How the copies of the system living in each app were audited and merged into one source": it needs new wording from Ryan, for the Overview.
 

@@ -22,7 +22,7 @@ export default class {
     const main = `  <main class="home" id="main">
     <section class="lead">
       <h1>The design system behind the Configure suite.</h1>
-      <p>I built this system in code across five years of work on Configure, starting the week I replaced Bootstrap in the first prototype. It grew into the tokens and components behind the Configure marketplace and its seller tools, and it let me design in the browser alongside three engineers and ship without a handoff from Figma.</p>
+      <p>I built this system in code across five years of work on Configure. It grew into the tokens and components behind the Configure marketplace and its seller tools, and it let me design in the browser alongside three engineers and ship without a handoff from Figma.</p>
       <div class="lead__actions">
         <a class="action" href="${first}">Browse the components</a>
       </div>
