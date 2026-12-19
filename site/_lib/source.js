@@ -1,6 +1,5 @@
 // Reads the source of the design system for the docs site: the example files, the guidance
-// files and the Sass partials. Each function is the build-time form of what the prototype
-// in playground/site/ did in the browser.
+// files and the Sass partials.
 
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";

@@ -1,5 +1,5 @@
 /*
-  Docs site frame (prototype). Neutral chrome: white and grey only.
+  Docs site frame. Neutral chrome: white and grey only.
   Loads dist/configure-tokens.css for the system's tokens, and none of its element or
   component rules. Every live example renders in its own iframe with dist/configure.css,
   so the frame and the system cannot affect each other.

@@ -1,4 +1,4 @@
-// Writes the HTML of the docs site. The page design is the prototype in playground/site/.
+// Writes the HTML of the docs site. docs/site-design.md has the rules of the page design.
 
 import { esc, slug } from "./source.js";
 

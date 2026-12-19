@@ -1,6 +1,6 @@
 # Site design rules
 
-These rules control the look and the structure of the documentation site. The stage 1 prototype in `playground/site/` settled them, and `playground/site/site.css` is the reference implementation. `plan.md` records the decisions and their dates.
+These rules control the look and the structure of the documentation site. A prototype settled them in stage 1. The docs app in `site/` has them now, and `site/assets/site.css` is the reference implementation. `plan.md` records the decisions and their dates.
 
 The site has two types of surface. The frame is all that the site adds: the top bar, the sidebar, the page text and the tables. An example is a piece of the design system that the site shows.
 

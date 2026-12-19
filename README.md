@@ -21,7 +21,6 @@ src/
 assets/images/        background tile
 examples/<group>/     documentation examples (components, forms, layouts, utilities): 30 pages, 104 examples
 playground/           zero-dependency viewer for the examples
-playground/site/      prototype of the docs site: home page and component page
 site/                 the docs site (Eleventy): templates, stylesheet and browser scripts
 scripts/              serve.mjs (playground server), check-tokens.mjs (token lint), build-tokens.mjs (tokens-only CSS), usage-audit.py (how the apps used a component)
 docs/                 plan, conventions, writing rules, site design rules, merge analysis, provenance, legacy artifacts

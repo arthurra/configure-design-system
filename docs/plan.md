@@ -40,7 +40,7 @@ In order:
 3. **The apps it supported.** Real screens from the Configure marketplace and the seller tools, showing the same components in different products.
 4. **Ways in:** the overview and the components. (Was "the story, the decisions, the components" until 2026-12-18.)
 
-Home page copy, approved by Ryan 2026-12-16. It is first person, in the voice of the portfolio. The full text is in `playground/site/index.html`.
+Home page copy, approved by Ryan 2026-12-16. It is first person, in the voice of the portfolio. The full text is in `site/index.11ty.js`.
 
 > **The design system behind the Configure suite.**
 > I built this system in code across five years of work on Configure, starting the week I replaced Bootstrap in the first prototype. It grew into the tokens and components behind the Configure marketplace and its seller tools, and it let me design in the browser alongside three engineers and ship without a handoff from Figma.
@@ -150,7 +150,7 @@ What the prototype established, for review:
 - The home page counts its components, examples and tokens from the source. The app screens are placeholders.
 - The home page's live example is the master list's list and detail screen with no row selected (`data-no-selection` on the figure removes the example's `aria-current`). Ryan chose it 2026-12-16, after he rejected the selected row, the product search layout, the activity feed, the comparison table, the line items table and the quote card.
 
-To view: `npm run playground`, then open `http://localhost:4310/playground/site/`.
+The prototype was in `playground/site/`. It was removed on 2026-12-18, when the docs app in `site/` replaced it. To view the site: `npm run site:serve`, then open `http://localhost:4320/`.
 - [x] Write down what the prototype settled, as two guides (2026-12-16):
   - Site design rules: `docs/site-design.md`
   - Page schema: "Component pages" in `docs/conventions.md` (the files of a component page, the usage file, the guidance file and its rules)
@@ -225,7 +225,7 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 - [x] A page of all tokens, generated (2026-12-18): "All tokens", the last page of the Foundations group. It lists the 208 tokens of `dist/configure-tokens.css`, which the build makes from the Sass, in nine parts. A color has a swatch, and a size in rem has its size in pixels. The five foundation pages stay as they are, written by hand in `examples/foundations/`
 - [x] Render the text pages of the Overview group (`examples/overview/*.md`) in the generator (2026-12-18)
 - [x] Code highlighting with Shiki at build time (2026-12-18). `site/_lib/code.js` uses Shiki 4.6 with a theme of custom properties, and `site.css` gives them values from the tokens: tag names and attribute values `--color-blue-600` (8.62:1 on the background of the code), attribute names `--color-gray-900`, the other text `--color-gray-500` (6.52:1). No script for it in the browser. The Copy button copies the code as it is written
-- [ ] Decide when to remove the prototype in `playground/site/`. The docs app replaces it
+- [x] The prototype in `playground/site/` is removed (2026-12-18). The docs app replaces it. The git history has its four files
 - [x] Search index built at generation time (2026-12-18). Pagefind 1.6 makes the index after each Eleventy build (`eleventy.after` in `eleventy.config.js`), from the 70 pages that have `data-pagefind-body`. The home page is not in the index. The search field is in the top bar of each page and uses the Pagefind API with the site's own HTML and tokens, not the Pagefind UI. A result shows the title, the group and an excerpt. Down, Up and Escape work in the results. The script of Pagefind loads when the field first gets the focus. The page filter of the sidebar stays. Not checked on a small screen
 - Removed 2026-12-18: "Provenance line per component, from `@source` plus a new tag linking to a design decision"
 
