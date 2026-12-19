@@ -203,6 +203,7 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
   - Table example: `aria-label` on each `td` (the label on a small screen) and `aria-hidden` on the icons
   - Loading spinner example: `aria-hidden` on `loading-spinner-grid`
   - Chat example: each avatar image has an empty `alt` and `role="presentation"`, because the title of the message names the sender
+- [x] Footer rows of a table have one height (2026-12-18). The seller app removed the bottom padding of each footer row but the last, and its rule to remove the line between them did not win here, so the rows looked cut. The two rules are removed: a footer row has the padding and the line of the other rows
 - [ ] Decide if the color, margin, padding and text utilities each need a page. Each has a part on a foundation page now
 - [ ] Clean the system where a page would show an inconsistency (2026-12-18). The open questions in section 5 list them: the tokens that no rule uses, the spaces, shadows and times that are not tokens, and the base font size. Each is Ryan's decision, one at a time
 - [ ] Modernize Sass: `sass:map` instead of global `map-get`, and fix the mixed-declaration warnings ahead of Dart Sass 3

@@ -192,13 +192,8 @@
   box-shadow: var(--elevation-100), 0 0 0 var(--space-025) var(--color-info-050);
 }
 
-.table tfoot :is(th, td) {
-  border-bottom: none;
-}
-
-.table tfoot tr:not(:last-of-type) :is(th, td) {
-  padding-bottom: 0;
-}
+// The rows of the footer have the padding and the border of the other rows,
+// so each row has the same height.
 
 .table tr:focus-visible {
   outline: var(--space-025) solid var(--color-primary-050);
