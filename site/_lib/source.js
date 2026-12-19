@@ -95,6 +95,18 @@ async function tokensFor(name, sources, named) {
   return { partials, groups, total: used.length };
 }
 
+// The parts of the page of all tokens: a title, the names that it has, and a sentence.
+const ALL_TOKEN_GROUPS = [
+  ["Color", /^--color-/, "The hues come first, then the roles. A role points to a step of a hue."],
+  ["Type", /^--(base-fs|fs|ff)-?/, "The sizes are in rem, so each is a multiple of the base size."],
+  ["Space", /^--space-/, "The number in the name is the size in rem, multiplied by 100."],
+  ["Border", /^--border/, ""],
+  ["Elevation", /^--(elevation|inset-shadow|box-shadow|text-shadow)-/, ""],
+  ["Motion", /^--(ease|transition)-/, ""],
+  ["Layer", /^--z-/, "A larger number is nearer to the reader."],
+  ["Size", /^--(input|button)-/, "The heights and the border widths that the form elements and the buttons share."],
+];
+
 /* ---------- The pages of the site ---------- */
 
 // Each page has an id, "group/name". A reference page comes from examples/<id>.html, with
@@ -128,6 +140,20 @@ async function readSite() {
     pages.push({ id, group: "overview", name: id.split("/")[1], kind: "text", title: guide.data.title ?? titleOf(id), summary: guide.data.summary ?? "", guide });
   }
   const tokenFile = (await read("dist/configure-tokens.css")) ?? "";
+  // The page of all tokens. Its list comes from the token file that the build makes from the Sass.
+  const all = [...tokenFile.matchAll(/^\s*(--[\w-]+):\s*([^;]+);/gm)].map(([, name, value]) => ({ name, value: value.trim() }));
+  const rest = new Set(all);
+  const groups = ALL_TOKEN_GROUPS.map(([title, re, note]) => {
+    const list = all.filter((t) => re.test(t.name));
+    for (const t of list) rest.delete(t);
+    return { title, note, list };
+  });
+  if (rest.size) groups.push({ title: "Components", note: "A token that one component has for its text.", list: [...rest] });
+  pages.push({
+    id: "foundations/tokens", group: "foundations", name: "tokens", kind: "tokens", title: "All tokens",
+    summary: `The ${all.length} tokens of the system and the value of each. The list comes from the Sass each time the site is built.`,
+    groups: groups.filter((g) => g.list.length),
+  });
   return {
     pages,
     counts: {

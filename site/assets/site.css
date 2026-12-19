@@ -207,6 +207,13 @@ code, kbd, pre { font-family: var(--site-ff-mono); font-weight: 500; font-size: 
 .code pre { --code-foreground: var(--color-gray-500); --code-token-string-expression: var(--color-blue-600); --code-token-string: var(--color-blue-600); --code-token-function: var(--color-gray-900); --code-token-keyword: var(--color-gray-500); --code-token-constant: var(--color-purple-600); --code-token-parameter: var(--color-gray-900); --code-token-punctuation: var(--color-gray-500); --code-token-comment: var(--color-gray-500); --code-token-link: var(--color-blue-600); color: var(--code-foreground); }
 .code .action { position: absolute; top: var(--space-050); right: var(--space-050); }
 
+/* The page of all tokens */
+.token-table td:first-child { width: 22rem; }
+.page td.token-value code { white-space: normal; }
+.token-note { margin-left: var(--space-050); color: var(--site-ink-2); }
+.swatch { display: inline-block; width: 1.25rem; height: 1.25rem; margin-right: var(--space-050); vertical-align: middle; border: var(--border-width) solid var(--site-rule); border-radius: var(--border-radius-400); }
+.page__body h3 + .table-wrap { margin-top: var(--space-050); }
+
 .tokens { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-050) var(--space-150); margin-top: var(--space-100); font-size: var(--fs-200); }
 .tokens dt { color: var(--site-ink-2); }
 .tokens dd { display: flex; flex-wrap: wrap; gap: var(--space-025) var(--space-050); }

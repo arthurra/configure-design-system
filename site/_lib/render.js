@@ -48,7 +48,7 @@ ${main}
 
 /* ---------- Sidebar ---------- */
 
-const FOUNDATIONS = ["color", "typography", "spacing", "elevation", "motion"];
+const FOUNDATIONS = ["color", "typography", "spacing", "elevation", "motion", "tokens"];
 // Integrations are optional parts, so their group is last.
 const GROUP_LABEL = { overview: "Overview", foundations: "Foundations", components: "Components", forms: "Forms", layouts: "Layouts", utilities: "Utilities", integrations: "Integrations" };
 const GROUPS = ["components", "forms", "layouts", "utilities", "integrations"];
@@ -157,9 +157,33 @@ function textBody(page) {
   return { body, toc };
 }
 
+// The page of all tokens. A color has a swatch, and a size in rem has its size in pixels.
+function tokensBody(page) {
+  const toc = [];
+  const px = (v) => (/^-?[\d.]+rem$/.test(v) ? ` <span class="token-note">${parseFloat(v) * 16}px</span>` : "");
+  const table = (list, color) => `<div class="table-wrap"><table class="token-table"><thead><tr><th scope="col">Token</th><th scope="col">Value</th></tr></thead><tbody>${list.map((t) =>
+    `<tr><td><code>${esc(t.name)}</code></td><td class="token-value">${color ? `<span class="swatch" style="background: var(${t.name})"></span>` : ""}<code>${esc(t.value)}</code>${px(t.value)}</td></tr>`).join("")}</tbody></table></div>`;
+  let body = `<header class="page__head"><h1>${esc(page.title)}</h1></header>
+    <p class="page__summary">${esc(page.summary)}</p>`;
+  for (const g of page.groups) {
+    toc.push({ id: slug(g.title), title: g.title });
+    body += `\n    <h2 id="${slug(g.title)}">${esc(g.title)}</h2>${g.note ? `<p class="prose">${esc(g.note)}</p>` : ""}`;
+    if (g.title !== "Color") { body += table(g.list, false); continue; }
+    // One table for each hue and each role.
+    const families = new Map();
+    for (const t of g.list) { const f = t.name.split("-")[3]; if (!families.has(f)) families.set(f, []); families.get(f).push(t); }
+    for (const [f, list] of families) {
+      const title = f[0].toUpperCase() + f.slice(1);
+      toc.push({ id: `color-${f}`, title, sub: true });
+      body += `<h3 id="color-${f}">${title}</h3>${table(list, true)}`;
+    }
+  }
+  return { body, toc };
+}
+
 export function docPage(page, pages) {
   const root = "../../";
-  const { body, toc } = page.kind === "text" ? textBody(page) : referenceBody(page, root);
+  const { body, toc } = page.kind === "text" ? textBody(page) : page.kind === "tokens" ? tokensBody(page) : referenceBody(page, root);
   const main = `  <div class="docs">
     ${sidebar(pages, root, page.id)}
     <main class="page" id="main">
