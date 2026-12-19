@@ -1,0 +1,23 @@
+<!--
+  @component Margin and padding
+  @group utilities
+  @partials src/utilities/_margin.scss, src/utilities/_padding.scss
+  @source Configure.Client · utilities/_margin.scss, utilities/_padding.scss
+  @summary Classes that give a step of the space scale to the margin or the padding of an element.
+-->
+
+<section data-heading="Names" data-heading-note="The name of a class is u-m (margin) or u-p (padding), a side, and a step of the space scale: u-mb-150. The steps go from 0 to 900. Each class has more weight than the margin or the padding of a component." data-example="Margin and padding" data-description="The alert has u-mb-150, which puts 24px below it. The tile has u-p-200, which gives it a padding of 32px.">
+  <div>
+    <div class="alert alert--info u-mb-150"><i class="alert__icon fa-regular fa-circle-info"></i><p class="alert__text">Your quote was shared with 2 contacts.</p></div>
+    <article class="tile u-p-200"><div><h5>Q-10482</h5><p>Riverside Clinic · 3 items</p></div></article>
+  </div>
+</section>
+
+<section data-heading="Sides" data-heading-note="The sides are t (top), r (right), b (bottom) and l (left). For two sides, x is left and right, and y is top and bottom. With no side, the class sets all four sides." data-example="Padding on different sides" data-description="The blue area is the padding that each class adds.">
+  <div class="flex flex--wrap" style="align-items: flex-start">
+    <div class="u-p-100" style="background: var(--color-info-050); border-radius: var(--border-radius-100)"><div style="background: #fff"><code>u-p-100</code></div></div>
+    <div class="u-px-200" style="background: var(--color-info-050); border-radius: var(--border-radius-100)"><div style="background: #fff"><code>u-px-200</code></div></div>
+    <div class="u-py-100" style="background: var(--color-info-050); border-radius: var(--border-radius-100)"><div style="background: #fff"><code>u-py-100</code></div></div>
+    <div class="u-pt-200" style="background: var(--color-info-050); border-radius: var(--border-radius-100)"><div style="background: #fff"><code>u-pt-200</code></div></div>
+  </div>
+</section>

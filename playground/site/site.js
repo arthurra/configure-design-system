@@ -17,8 +17,8 @@ function parseExample(html) {
   const doc = new DOMParser().parseFromString(`<body>${html}</body>`, "text/html");
   const header = [...doc.body.childNodes].find((n) => n.nodeType === 8)?.textContent ?? "";
   const meta = Object.fromEntries([...header.matchAll(/@(\w+)\s+(.+)/g)].map((m) => [m[1], m[2].trim()]));
-  const sections = [...doc.querySelectorAll("section[data-example]")].map((s) => ({
-    name: s.dataset.example, description: s.dataset.description ?? "", stage: s.dataset.stage ?? "", width: Number(s.dataset.width) || 0, bodyClass: s.dataset.bodyClass ?? "", height: s.dataset.height ?? "", styles: (s.dataset.styles ?? "").split(",").map((x) => x.trim()).filter(Boolean), heading: s.dataset.heading ?? "", headingNote: s.dataset.headingNote ?? "", page: s.dataset.page ?? "", replay: "replay" in s.dataset, html: s.innerHTML,
+  const sections = [...doc.querySelectorAll("section[data-example], section[data-heading]")].map((s) => ({
+    name: s.dataset.example ?? "", only: !s.dataset.example, description: s.dataset.description ?? "", stage: s.dataset.stage ?? "", width: Number(s.dataset.width) || 0, bodyClass: s.dataset.bodyClass ?? "", height: s.dataset.height ?? "", styles: (s.dataset.styles ?? "").split(",").map((x) => x.trim()).filter(Boolean), heading: s.dataset.heading ?? "", headingNote: s.dataset.headingNote ?? "", page: s.dataset.page ?? "", replay: "replay" in s.dataset, html: s.innerHTML,
   }));
   return { meta, sections };
 }
@@ -144,7 +144,7 @@ async function home() {
 
   const count = (id, n) => { const el = document.getElementById(id); if (el) el.textContent = n.toLocaleString("en-US"); };
   count("count-pages", files.length);
-  count("count-examples", parsed.reduce((n, p) => n + p.sections.length, 0));
+  count("count-examples", parsed.reduce((n, p) => n + p.sections.filter((x) => !x.only).length, 0));
   const tokens = await text("dist/configure-tokens.css");
   count("count-tokens", (tokens.match(/^\s*--[\w-]+:/gm) ?? []).length);
 
@@ -314,9 +314,12 @@ async function component() {
     const el = document.createElement("div");
     el.className = "example";
     // data-heading starts a new part of the page before this example.
-    if (s.heading) list.insertAdjacentHTML("beforeend", `<h2 id="${slug(s.heading)}">${esc(s.heading)}</h2>${s.headingNote ? `<p class="prose">${esc(s.headingNote)}</p>` : ""}`);
     // data-page="group/name|Label" adds a link to the page of the component.
     const [pageId, pageLabel] = s.page.split("|");
+    // A section with a heading and no example is a part that only points to a different page.
+    const seeLink = s.only && pageId ? ` See <a href="component.html?c=${esc(pageId)}">${esc(pageLabel ?? pageId)}</a>.` : "";
+    if (s.heading) list.insertAdjacentHTML("beforeend", `<h2 id="${slug(s.heading)}">${esc(s.heading)}</h2>${s.headingNote || seeLink ? `<p class="prose">${esc(s.headingNote)}${seeLink}</p>` : ""}`);
+    if (s.only) continue;
     const pageLink = pageId ? ` <a href="component.html?c=${esc(pageId)}">${esc(pageLabel ?? pageId)} page</a>` : "";
     el.innerHTML = `<h3 id="example-${slug(s.name)}">${esc(s.name)}</h3>${s.description || pageLink ? `<p class="example__note">${esc(s.description)}${pageLink}</p>` : ""}`;
     const frame = mountFrame(s, `Live example: ${s.name}`);

@@ -1,0 +1,33 @@
+<!--
+  @component Color
+  @group utilities
+  @partials src/utilities/_color.scss
+  @source Configure.Client · utilities/_color.scss
+  @summary Classes that give the color of a token to text or to an icon.
+-->
+
+<section data-heading="Text color" data-heading-note="The name of a class is u-color-, the hue or the role, and the step: u-color-success-400. Each color token has a class. The class does not change the color while the pointer is on a link or a button." data-example="Intents" data-description="The intent classes give the color of an intent to text or to an icon.">
+  <div class="flex flex--column flex--gap-050">
+    <p>Northline SQ-120 inline fan <span class="u-color-text-050">· 2 suppliers</span></p>
+    <p class="u-color-success-400"><i class="fa-regular fa-circle-check" aria-hidden="true"></i> In stock</p>
+    <p class="u-color-danger-400"><i class="fa-regular fa-circle-exclamation" aria-hidden="true"></i> Discontinued</p>
+  </div>
+</section>
+
+<section data-example="Muted text" data-description="u-color-text-050 gives muted small text. u-color-text-025 is lighter. Use it for icons and large text only.">
+  <div class="flex flex--column flex--gap-050">
+    <p>Northline SQ-120 inline fan <span class="u-color-text-050">· 2 suppliers</span></p>
+    <h3><i class="fa-regular fa-box u-color-text-025" aria-hidden="true"></i> No items in this order</h3>
+  </div>
+</section>
+
+<section data-example="Roles and hues" data-description="A class of a role follows the role. A class of a hue gives one step of the palette.">
+  <div class="flex flex--wrap">
+    <strong class="u-color-primary-500">primary-500</strong>
+    <strong class="u-color-secondary-400">secondary-400</strong>
+    <strong class="u-color-info-400">info-400</strong>
+    <strong class="u-color-warning-700">warning-700</strong>
+    <strong class="u-color-link-400">link-400</strong>
+    <strong class="u-color-purple-500">purple-500</strong>
+  </div>
+</section>

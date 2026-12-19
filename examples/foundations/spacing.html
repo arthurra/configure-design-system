@@ -2,7 +2,7 @@
   @component Spacing
   @group foundations
   @source Configure.Client tokens/_spacing.scss
-  @partials src/tokens/_spacing.scss, src/utilities/_margin.scss, src/utilities/_padding.scss, src/utilities/_flex.scss, src/utilities/_grid.scss
+  @partials src/tokens/_spacing.scss, src/utilities/_flex.scss, src/utilities/_grid.scss
   @summary One scale of 14 steps sets each margin, padding and gap. The name of a step is its size: --space-100 is 1rem.
 -->
 <section data-heading="Scale" data-heading-note="The scale goes from --space-0 to --space-900. The number in the name is the size in rem, multiplied by 100: --space-050 is 0.5rem and --space-250 is 2.5rem. Do not use a rem or px value for a margin, a padding or a gap. Use a step of the scale." data-example="The 14 steps" data-description="Each row shows the token, its size, and a bar of that width.">
@@ -123,9 +123,4 @@
   </div>
 </section>
 
-<section data-heading="Margin and padding classes" data-heading-note="Each step has a class for margin and a class for padding. The name is u-m or u-p, a side, and the step. The sides are t (top), r (right), b (bottom), l (left), x (left and right) and y (top and bottom). With no side, the class sets all four sides: u-p-100." data-example="Margin and padding" data-description="The alert has u-mb-150, which puts 24px below it. The tile has u-p-200, which gives it a padding of 32px.">
-  <div>
-    <div class="alert alert--info u-mb-150"><i class="alert__icon fa-regular fa-circle-info"></i><p class="alert__text">Your quote was shared with 2 contacts.</p></div>
-    <article class="tile u-p-200"><div><h5>Q-10482</h5><p>Riverside Clinic · 3 items</p></div></article>
-  </div>
-</section>
+<section data-heading="Margin and padding classes" data-heading-note="Each step has a class for margin and a class for padding." data-page="utilities/margin-and-padding|Margin and padding utilities"></section>

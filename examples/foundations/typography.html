@@ -2,7 +2,7 @@
   @component Typography
   @group foundations
   @source Configure.Client tokens/_typography.scss and base/_typography.scss
-  @partials src/tokens/_typography.scss, src/base/_typography.scss, src/base/_font.scss, src/utilities/_text.scss
+  @partials src/tokens/_typography.scss, src/base/_typography.scss, src/base/_font.scss
   @summary Three typefaces, a scale of nine sizes, and six heading styles. The headings alternate between two typefaces.
 -->
 <section data-heading="Typefaces" data-heading-note="The system uses DM Sans, Barlow and DM Mono. src/base/_font.scss loads them from Google Fonts. A fifth token, --ff-icon, names the Font Awesome 6 icon font. The system does not contain that font, so the app loads it." data-example="The four text typefaces" data-description="Each row shows the token, the typeface and its use, and a sample.">
@@ -144,18 +144,4 @@
   </div>
 </section>
 
-<section data-heading="Utility classes" data-heading-note="The text utility classes give a heading style, a weight or an alignment to an element, or cut text that is too long." data-example="Style and weight" data-description="u-text-label gives the style of heading 5. u-text-body gives the style of body text to an element that has a different style.">
-  <div class="flex flex--column flex--gap-050">
-    <p class="u-text-label">Lead time</p>
-    <p class="u-text-bold">3-Ton Condensing Unit, 16 SEER2</p>
-    <p class="u-text-italic">Pricing and availability upon request</p>
-    <h3 class="u-text-body">A heading with the style of body text</h3>
-  </div>
-</section>
-
-<section data-example="Long text" data-description="u-text-truncate cuts text to one line. u-text-truncate--multiline cuts it to three lines. Set --lines for a different number. u-text-nowrap keeps text on one line.">
-  <div style="max-width: 20rem">
-    <p class="u-text-truncate u-mb-100">Northline SQ-120 inline fan with backdraft damper and speed controller</p>
-    <p class="u-text-truncate--multiline" style="--lines: 2">Most in-stock items ship within 2 business days. Made-to-order products ship 4–6 weeks after the purchase order is approved.</p>
-  </div>
-</section>
+<section data-heading="Utility classes" data-heading-note="The text utility classes give a heading style, a weight or an alignment to an element, or cut text that is too long." data-page="utilities/text|Text utilities"></section>

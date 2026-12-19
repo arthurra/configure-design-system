@@ -2,7 +2,7 @@
   @component Color
   @group foundations
   @source Configure.Client tokens/_colors.scss. The merge changed orange-500 and warning-100 for contrast
-  @partials src/tokens/_colors.scss, src/base/_root.scss, src/utilities/_color.scss
+  @partials src/tokens/_colors.scss, src/base/_root.scss
   @summary Seven hues of 12 steps each, and eight roles that give a color a function. Components use the roles.
 -->
 <section data-heading="Palette" data-heading-note="The palette has seven hues. Each hue has 12 steps, from 025 (the lightest) to 900 (the darkest). Gray has one more step, 010. The name of a token is --color-, the hue and the step, for example --color-blue-400." data-example="The seven hues" data-description="Each swatch shows the step and the contrast of the color with white. The text in a swatch is white when white has a contrast of 4.5:1 or more on that color.">
@@ -277,10 +277,4 @@
   </div>
 </section>
 
-<section data-heading="Utility classes" data-heading-note="Each token has a class that sets the color of text: u-color-, the hue or the role, and the step. The class does not change the color while the pointer is on a link or a button." data-example="Text color" data-description="u-color-text-050 gives muted small text. The intent classes give the color of an intent to text or to an icon.">
-  <div class="flex flex--column flex--gap-050">
-    <p>Northline SQ-120 inline fan <span class="u-color-text-050">· 2 suppliers</span></p>
-    <p class="u-color-success-400"><i class="fa-regular fa-circle-check" aria-hidden="true"></i> In stock</p>
-    <p class="u-color-danger-400"><i class="fa-regular fa-circle-exclamation" aria-hidden="true"></i> Discontinued</p>
-  </div>
-</section>
+<section data-heading="Utility classes" data-heading-note="Each token has a class that sets the color of text." data-page="utilities/color|Color utilities"></section>

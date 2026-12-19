@@ -1,0 +1,49 @@
+<!--
+  @component Text
+  @group utilities
+  @partials src/utilities/_text.scss
+  @source Configure.Client · utilities/_text.scss
+  @summary Classes that give a heading style, a weight or an alignment to text, or cut text that is too long.
+-->
+
+<section data-heading="Style" data-heading-note="A style class gives the look of a heading or of body text to an element. The element keeps its function: a paragraph with u-text-h3 is a paragraph." data-example="Heading styles" data-description="u-text-h1 to u-text-h6 give the six heading styles. u-text-label is a second name for u-text-h5.">
+  <div class="flex flex--column flex--gap-050">
+    <p class="u-text-h1">Heading 1 style</p>
+    <p class="u-text-h2">Heading 2 style</p>
+    <p class="u-text-h3">Heading 3 style</p>
+    <p class="u-text-h4">Heading 4 style</p>
+    <p class="u-text-h5">Heading 5 style</p>
+    <p class="u-text-h6">Heading 6 style</p>
+  </div>
+</section>
+
+<section data-example="Style and weight" data-description="The class u-text-label gives the style of heading 5. The classes u-text-bold and u-text-italic set the weight and the slant. The class u-text-body gives the style of body text to a different element.">
+  <div class="flex flex--column flex--gap-050">
+    <p class="u-text-label">Lead time</p>
+    <p class="u-text-bold">3-Ton Condensing Unit, 16 SEER2</p>
+    <p class="u-text-italic">Pricing and availability upon request</p>
+    <h3 class="u-text-body">A heading with the style of body text</h3>
+  </div>
+</section>
+
+<section data-heading="Alignment" data-heading-note="u-text-left, u-text-center and u-text-right align the text of an element. u-text-start is a second name for u-text-left, and u-text-end is a second name for u-text-right." data-example="Left, center and right" data-description="Each paragraph has one of the three classes.">
+  <div>
+    <p class="u-text-left">Ships in 2 business days</p>
+    <p class="u-text-center">Ships in 2 business days</p>
+    <p class="u-text-right">Ships in 2 business days</p>
+  </div>
+</section>
+
+<section data-heading="Long text" data-heading-note="These classes control text that is longer than its container." data-example="Cut text" data-description="u-text-truncate cuts text to one line. u-text-truncate--multiline cuts it to three lines. Set --lines for a different number.">
+  <div style="max-width: 20rem">
+    <p class="u-text-truncate u-mb-100">Northline SQ-120 inline fan with backdraft damper and speed controller</p>
+    <p class="u-text-truncate--multiline" style="--lines: 2">Most in-stock items ship within 2 business days. Made-to-order products ship 4–6 weeks after the purchase order is approved.</p>
+  </div>
+</section>
+
+<section data-example="Lines and words" data-description="u-text-nowrap keeps text on one line. u-word-break breaks a word that is longer than its container.">
+  <div style="max-width: 14rem; border: var(--border); padding: var(--space-050)">
+    <p class="u-text-nowrap u-mb-100">Part number and revision</p>
+    <p class="u-word-break">NL-SQ120-BDD-SC-208230V-REV4-2026</p>
+  </div>
+</section>
