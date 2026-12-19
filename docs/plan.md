@@ -225,7 +225,7 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 - [x] Render the text pages of the Overview group (`examples/overview/*.md`) in the generator (2026-12-18)
 - [ ] Code highlighting with Shiki at build time
 - [ ] Decide when to remove the prototype in `playground/site/`. The docs app replaces it
-- [ ] Search index built at generation time
+- [x] Search index built at generation time (2026-12-18). Pagefind 1.6 makes the index after each Eleventy build (`eleventy.after` in `eleventy.config.js`), from the 70 pages that have `data-pagefind-body`. The home page is not in the index. The search field is in the top bar of each page and uses the Pagefind API with the site's own HTML and tokens, not the Pagefind UI. A result shows the title, the group and an excerpt. Down, Up and Escape work in the results. The script of Pagefind loads when the field first gets the focus. The page filter of the sidebar stays. Not checked on a small screen
 - Removed 2026-12-18: "Provenance line per component, from `@source` plus a new tag linking to a design decision"
 
 ### Stage 4: Overview and home content

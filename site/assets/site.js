@@ -126,3 +126,45 @@ if (sourceList) {
   document.addEventListener("click", (e) => { if (!sourceList.contains(e.target)) sourceList.open = false; });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && sourceList.open) { sourceList.open = false; sourceList.querySelector("summary").focus(); } });
 }
+
+/* ---------- Search ---------- */
+
+// Pagefind makes the index when the site is built. Its script loads the first time that the
+// field gets the focus, so a page that is only read does not load it.
+const search = document.getElementById("search");
+if (search) {
+  const input = search.querySelector("input"), panel = search.querySelector(".search__panel");
+  const status = search.querySelector(".search__status"), list = search.querySelector(".search__list");
+  const escapeHtml = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  let engine = null, turn = 0;
+  const load = () => (engine ??= import(new URL("../pagefind/pagefind.js", import.meta.url).href).then(async (p) => { await p.init(); return p; }));
+  const close = () => { panel.hidden = true; };
+
+  async function run() {
+    const q = input.value.trim(), mine = ++turn;
+    if (!q) { list.innerHTML = ""; status.textContent = ""; return close(); }
+    let found;
+    try { found = await (await load()).debouncedSearch(q, {}, 150); } catch { status.textContent = "Search is not available."; list.innerHTML = ""; panel.hidden = false; return; }
+    // A null result is a search that a newer one replaced.
+    if (found === null || mine !== turn) return;
+    const results = await Promise.all(found.results.slice(0, 8).map((r) => r.data()));
+    if (mine !== turn) return;
+    const n = found.results.length;
+    status.textContent = n === 0 ? `No page has "${q}".` : n === 1 ? "1 page" : n > 8 ? `${n} pages. The first 8 are shown.` : `${n} pages`;
+    // The excerpt is HTML from Pagefind: text that is already escaped, with <mark> on the words.
+    list.innerHTML = results.map((r) => `<li><a href="${escapeHtml(r.url)}"><span class="search__title">${escapeHtml(r.meta.title ?? "")}</span><span class="search__group">${escapeHtml(r.meta.group ?? "")}</span><span class="search__excerpt">${r.excerpt}</span></a></li>`).join("");
+    panel.hidden = false;
+  }
+
+  input.addEventListener("focus", () => { load().catch(() => {}); if (input.value.trim() && list.children.length) panel.hidden = false; });
+  input.addEventListener("input", run);
+  // The Down and Up keys move in the results. Escape closes the list.
+  search.addEventListener("keydown", (e) => {
+    const links = [...list.querySelectorAll("a")], at = links.indexOf(document.activeElement);
+    if (e.key === "Escape" && !panel.hidden) { close(); input.focus(); e.preventDefault(); }
+    else if (e.key === "ArrowDown" && links.length && !panel.hidden) { links[Math.min(at + 1, links.length - 1)].focus(); e.preventDefault(); }
+    else if (e.key === "ArrowUp" && at >= 0) { (at === 0 ? input : links[at - 1]).focus(); e.preventDefault(); }
+  });
+  document.addEventListener("click", (e) => { if (!search.contains(e.target)) close(); });
+  search.addEventListener("focusout", (e) => { if (e.relatedTarget && !search.contains(e.relatedTarget)) close(); });
+}

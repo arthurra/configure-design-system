@@ -27,6 +27,14 @@ export function layout({ root, title, description, current, main, home = false }
   <a class="skip" href="#main">Skip to content</a>
   <header class="bar">
     <a class="bar__name" href="${root || "./"}"${home ? ' aria-current="page"' : ""}>Configure <span>Design System</span></a>
+    <search class="search" id="search">
+      <label class="sr-only" for="search-input">Search the site</label>
+      <input id="search-input" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-controls="search-panel">
+      <div class="search__panel" id="search-panel" hidden>
+        <p class="search__status" id="search-status" role="status"></p>
+        <ul class="search__list" id="search-list"></ul>
+      </div>
+    </search>
     <nav class="bar__nav" aria-label="Site">
       <a href="${href(root, FIRST_PAGE)}"${current && !home ? ' aria-current="true"' : ""}>Components</a>
     </nav>
@@ -45,6 +53,7 @@ ${main}
 
 const FOUNDATIONS = ["color", "typography", "spacing", "elevation", "motion"];
 // Integrations are optional parts, so their group is last.
+const GROUP_LABEL = { overview: "Overview", foundations: "Foundations", components: "Components", forms: "Forms", layouts: "Layouts", utilities: "Utilities", integrations: "Integrations" };
 const GROUPS = ["components", "forms", "layouts", "utilities", "integrations"];
 
 export function sidebar(pages, root, current) {
@@ -121,9 +130,9 @@ function referenceBody(page, root) {
     const pageLink = pageId ? ` <a href="${href(root, pageId)}">${esc(pageLabel ?? pageId)} page</a>` : "";
     // data-replay adds a button that loads the frame again, so that an animation that runs one
     // time can be seen again.
-    examples += `<div class="example">${h3(s.name)}${s.replay ? `<button class="action action--quiet action--sm example__replay" type="button" data-replay>Replay</button>` : ""}${s.description || pageLink ? `<p class="example__note">${esc(s.description)}${pageLink}</p>` : ""}
+    examples += `<div class="example">${h3(s.name)}${s.replay ? `<button class="action action--quiet action--sm example__replay" type="button" data-replay data-pagefind-ignore>Replay</button>` : ""}${s.description || pageLink ? `<p class="example__note">${esc(s.description)}${pageLink}</p>` : ""}
 ${frame(s, root, `Live example: ${s.name}`)}
-<details class="code"><summary>${CHEVRON} Code</summary><div class="code__body"><pre tabindex="0"><code>${esc(dedent(s.html))}</code></pre><button class="action action--quiet action--sm" type="button" data-copy>Copy</button></div></details></div>`;
+<details class="code"><summary data-pagefind-ignore>${CHEVRON} Code</summary><div class="code__body"><pre tabindex="0"><code>${esc(dedent(s.html))}</code></pre><button class="action action--quiet action--sm" type="button" data-copy data-pagefind-ignore>Copy</button></div></details></div>`;
   }
   examples += `</div>`;
 
@@ -134,7 +143,7 @@ ${frame(s, root, `Live example: ${s.name}`)}
 
   const body = `<header class="page__head">
       <h1>${esc(page.title)}</h1>
-      <div class="page__source"><span class="sr-only">Source: </span>${sourceLine(tokens.partials, page.id)}</div>
+      <div class="page__source" data-pagefind-ignore><span class="sr-only">Source: </span>${sourceLine(tokens.partials, page.id)}</div>
     </header>
     <p class="page__summary">${esc(page.summary)}</p>
     ${examples}
@@ -157,7 +166,7 @@ export function docPage(page, pages) {
   const main = `  <div class="docs">
     ${sidebar(pages, root, page.id)}
     <main class="page" id="main">
-      <div class="page__body" id="body">
+      <div class="page__body" id="body" data-pagefind-body data-pagefind-meta="group:${GROUP_LABEL[page.group] ?? page.group}">
     ${body}
       </div>
       <nav class="page__toc" id="toc" aria-label="On this page"><h2>On this page</h2>${toc.map((t) => `<a href="#${t.id}"${t.sub ? ' class="sub"' : ""}>${esc(t.title)}</a>`).join("")}</nav>
