@@ -22,7 +22,7 @@ export default class {
     const main = `  <main class="home" id="main">
     <section class="lead">
       <h1>The design system behind the Configure suite.</h1>
-      <p>I built this system in code across five years of work on Configure. It grew into the tokens and components behind the Configure marketplace and its seller tools, and it let me design in the browser alongside three engineers and ship without a handoff from Figma.</p>
+      <p>One set of design tokens, components and layouts ran the Configure marketplace and its seller tools. I designed the system and built it in code over five years, working in the browser alongside three engineers.</p>
       <div class="lead__actions">
         <a class="action" href="${first}">Browse the components</a>
       </div>
@@ -30,39 +30,39 @@ export default class {
 
     <figure class="specimen" id="specimen">
       ${specimen}
-      <figcaption>This is a list and detail screen, running live from the same source files as the rest of the site.</figcaption>
+      <figcaption>A list and detail screen, running live from the system's stylesheet.</figcaption>
     </figure>
 
     <section class="scale" aria-labelledby="scale-title">
       <div>
-        <h2 id="scale-title">The size of the work</h2>
-        <p>The first two numbers come from the git history of the Configure apps between 2020 and 2025. The other two are counted from this repository each time the site is built.</p>
+        <h2 id="scale-title">The size of the system</h2>
+        <p>The first two numbers come from the Configure apps, 2020 to 2025. The other two are counted from the source each time the site is built, along with the ${n(counts.examples)} live examples on these pages.</p>
       </div>
       <dl class="facts">
         <div><dt>lines of hand-authored CSS and SCSS</dt><dd>About 25,000</dd></div>
         <div><dt>Blazor views and components built on it</dt><dd>About 450</dd></div>
-        <div><dt>components and form elements documented here, with ${n(counts.examples)} live examples</dt><dd>${n(counts.pages)}</dd></div>
+        <div><dt>components and form elements</dt><dd>${n(counts.parts)}</dd></div>
         <div><dt>design tokens, from color to motion</dt><dd>${n(counts.tokens)}</dd></div>
       </dl>
     </section>
 
     <section class="apps" aria-labelledby="apps-title">
       <h2 id="apps-title">The apps it supported</h2>
-      <p class="apps__intro">I was the only designer, working with three engineers, and the apps were built at different times on two different stacks. Sharing one set of styles kept them looking like one product.</p>
+      <p class="apps__intro">The apps were built at different times, on two stacks. One shared stylesheet kept them looking like one product.</p>
       <div class="apps__list">
         <article class="app">
           <div class="screen">Screen to come: the Configure marketplace</div>
           <h3>Configure marketplace</h3>
           <p class="app__stack">Blazor</p>
-          <p>The marketplace started as Atlas, the proof of concept we built with KLH Engineers' development team, and relaunched as Configure in 2023. Storefronts, search and the activity feed were all built from the same components.</p>
+          <p>Storefronts, search and the activity feed, all built from the same components. It started as Atlas, a proof of concept, and relaunched as Configure in 2023.</p>
         </article>
         <article class="app">
           <div class="screen">Screen to come: the seller portal</div>
           <h3>Seller tools</h3>
           <p class="app__stack">Blazor, then Flask</p>
-          <p>The seller portal began in Blazor and moved to Flask in 2024. The Flask app loaded the stylesheet compiled for the marketplace, so both apps kept the same look.</p>
+          <p>The seller portal began in Blazor and moved to Flask in 2024. The Flask app loaded the same compiled stylesheet, so it kept the same look.</p>
         </article>
-        <p class="apps__also">It also ran the Clipboards approvals concept, a 2022 browser prototype built for a founder pitch that never shipped.</p>
+        <p class="apps__also">It also ran the Clipboards approvals concept, a browser prototype from 2022.</p>
       </div>
     </section>
 
@@ -80,6 +80,6 @@ export default class {
       </ul>
     </section>
   </main>`;
-    return layout({ root, title: "Configure Design System", description: "The design system behind the Configure suite: one token foundation in code, shared by Configure's Blazor and Flask apps.", home: true, main });
+    return layout({ root, title: "Configure Design System", description: "The Configure design system: design tokens, components and layouts, written in Sass, behind the Configure marketplace and its seller tools.", home: true, main });
   }
 }

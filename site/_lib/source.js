@@ -173,6 +173,8 @@ async function readSite() {
       pages: numbers.pages,
       examples: numbers.examples,
       tokens: numbers.tokens,
+      // The components and the form elements, which the home page gives as one number.
+      parts: (numbers.components ?? 0) + (numbers.forms ?? 0),
     },
   };
 }
