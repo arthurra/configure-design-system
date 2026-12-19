@@ -6,9 +6,13 @@
   position: absolute !important;
 }
 
+// The key for all four edges is empty in the list of directions. Its class is
+// u-inset-<step>.
 @each $abbv, $directions in $directions-list {
+  $name: if($abbv == "", "inset", $abbv);
+
   @each $scale, $size in $space-scale {
-    .u-#{$abbv}-#{$scale} {
+    .u-#{$name}-#{$scale} {
       @each $direction in $directions {
         #{$direction}: var(--space-#{$scale}) !important;
       }
