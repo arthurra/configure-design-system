@@ -203,6 +203,8 @@ code, kbd, pre { font-family: var(--site-ff-mono); font-weight: 500; font-size: 
 .code summary:focus-visible { outline-offset: -0.125rem; }
 .code__body { position: relative; border-top: var(--border-width) solid var(--site-rule); }
 .code pre { max-height: 24rem; margin: 0; padding: var(--space-100); padding-right: 6rem; overflow: auto; line-height: 1.6; tab-size: 2; scrollbar-width: thin; scrollbar-color: var(--site-rule-strong) transparent; }
+/* The colors of the code. Shiki gives each kind of token one of these properties. */
+.code pre { --code-foreground: var(--color-gray-500); --code-token-string-expression: var(--color-blue-600); --code-token-string: var(--color-blue-600); --code-token-function: var(--color-gray-900); --code-token-keyword: var(--color-gray-500); --code-token-constant: var(--color-purple-600); --code-token-parameter: var(--color-gray-900); --code-token-punctuation: var(--color-gray-500); --code-token-comment: var(--color-gray-500); --code-token-link: var(--color-blue-600); color: var(--code-foreground); }
 .code .action { position: absolute; top: var(--space-050); right: var(--space-050); }
 
 .tokens { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-050) var(--space-150); margin-top: var(--space-100); font-size: var(--fs-200); }

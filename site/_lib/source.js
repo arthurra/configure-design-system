@@ -4,6 +4,7 @@
 
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { highlight } from "./code.js";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 
@@ -98,7 +99,15 @@ async function tokensFor(name, sources, named) {
 
 // Each page has an id, "group/name". A reference page comes from examples/<id>.html, with
 // guidance in examples/<id>.md. A text page comes from examples/overview/<name>.md.
-export async function loadSite() {
+// The page template and the home page each read the site in one build. The source is read one
+// time for the two. A later build, after a file changes, reads it again.
+let site, readAt = 0;
+export function loadSite() {
+  if (!site || Date.now() - readAt > 3000) { readAt = Date.now(); site = readSite(); }
+  return site;
+}
+
+async function readSite() {
   const sources = await walk("src", ".scss");
   const guides = new Set(await walk("examples", ".md"));
   const pages = [];
@@ -106,6 +115,7 @@ export async function loadSite() {
     const id = file.replace(/^examples\//, "").replace(/\.html$/, "");
     const [group, name] = id.split("/");
     const { meta, sections } = parseExample(await read(file));
+    for (const s of sections) if (!s.only) s.code = await highlight(dedent(s.html));
     const guide = parseGuide(guides.has(`examples/${id}.md`) ? await read(`examples/${id}.md`) : null);
     const named = (meta.partials ?? "").split(",").map((x) => x.trim()).filter(Boolean);
     // A foundation page names its partials and has no "Tokens" part: the page is about the tokens.

@@ -1,6 +1,6 @@
 // Writes the HTML of the docs site. The page design is the prototype in playground/site/.
 
-import { esc, slug, dedent } from "./source.js";
+import { esc, slug } from "./source.js";
 
 export const ARROW = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg>`;
 const CHEVRON = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>`;
@@ -132,7 +132,7 @@ function referenceBody(page, root) {
     // time can be seen again.
     examples += `<div class="example">${h3(s.name)}${s.replay ? `<button class="action action--quiet action--sm example__replay" type="button" data-replay data-pagefind-ignore>Replay</button>` : ""}${s.description || pageLink ? `<p class="example__note">${esc(s.description)}${pageLink}</p>` : ""}
 ${frame(s, root, `Live example: ${s.name}`)}
-<details class="code"><summary data-pagefind-ignore>${CHEVRON} Code</summary><div class="code__body"><pre tabindex="0"><code>${esc(dedent(s.html))}</code></pre><button class="action action--quiet action--sm" type="button" data-copy data-pagefind-ignore>Copy</button></div></details></div>`;
+<details class="code"><summary data-pagefind-ignore>${CHEVRON} Code</summary><div class="code__body"><pre tabindex="0"><code>${s.code}</code></pre><button class="action action--quiet action--sm" type="button" data-copy data-pagefind-ignore>Copy</button></div></details></div>`;
   }
   examples += `</div>`;
 
