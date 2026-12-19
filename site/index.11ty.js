@@ -87,6 +87,10 @@ export default class {
           <p>What the system is, what's in it and how it works.</p>
         </li>
         <li>
+          <a href="${href(root, "foundations/color")}">The foundations ${ARROW}</a>
+          <p>Color, type, spacing, elevation and motion, and the ${n(counts.tokens)} design tokens behind them.</p>
+        </li>
+        <li>
           <a href="${first}">The components ${ARROW}</a>
           <p>Every component rendered live, with the markup to copy and the tokens it uses.</p>
         </li>
