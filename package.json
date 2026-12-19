@@ -5,7 +5,11 @@
   "description": "The Configure design system: tokens, base styles, components and layouts shared by the Configure apps, merged into one source.",
   "license": "UNLICENSED",
   "type": "module",
-  "files": ["src", "dist", "assets"],
+  "files": [
+    "src",
+    "dist",
+    "assets"
+  ],
   "style": "dist/configure.css",
   "sass": "src/index.scss",
   "scripts": {
@@ -17,9 +21,12 @@
     "watch": "sass --watch --no-source-map src/index.scss:dist/configure.css",
     "check": "npm run build && node scripts/check-tokens.mjs",
     "check:prose": "node scripts/check-prose.mjs",
-    "playground": "node scripts/serve.mjs"
+    "playground": "node scripts/serve.mjs",
+    "site": "npm run build && eleventy",
+    "site:serve": "eleventy --serve --port 4320"
   },
   "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
     "sass": "^1.80.6"
   }
 }

@@ -73,6 +73,7 @@ A left sidebar grouped as Overview, Foundations, Components, Forms, Layouts and 
 | 2026-12-18 | Aim of the site | The canonical record of the design system, on display. Reference and showcase first, portfolio evidence second. Never a post-mortem or a salvage job. See section 1. This replaces "Audience" and "Relation to the portfolio" of 2026-12-16 where they differ |
 | 2026-12-18 | History is off the site | No "Came from", "Used in" or "Shaped by" lines, no decision numbers, no counts of uses, no "Not used" marks, no "Exceptions" parts, no link to a decisions page. The records stay in `docs/` for our own reference. This replaces the "Used in" part of "Evidence from the apps" (2026-12-17) |
 | 2026-12-18 | Story section | Replaced by a short Overview: what the system is, how it is organized, and the apps it ran. The audit, the merge and the decisions are told in the portfolio case study, not on the site |
+| 2026-12-18 | Generator | Eleventy 3. The site is files in and static pages out, with no interactive part that needs a framework. Astro adds a component format and a bundler for a strength that the site does not use. A build script of our own has no dependency, but it is a tool that only this project has. The example files are read with no HTML parser: each section starts and ends at the start of a line |
 | 2026-12-18 | Sass modernization | Not done. The Sass keeps the syntax that it was written in (global `map-get`, declarations after nested rules), because the source is a record of the system as it was made. A change of syntax gives the same CSS and shows only in the source. The system compiles with Dart Sass 1.80 and does not have to move to Dart Sass 3. In public copy, say that the style and the time are kept, not that each line is as it was: the merge fixed defects and changed some names. Ryan's decision |
 | 2026-12-18 | Where the utility classes are | Each utility class is on a page of the Utilities group, because a reader looks for a utility class there. A foundation page shows the tokens and links to the utility page. Ryan's decision |
 | 2026-12-18 | Fallback icon color | Keep `--color-info-100` on `--color-info-025` (2.0:1), as in the apps. The icon is a quiet placeholder and does not give meaning: the name or the caption is adjacent. Compared with `--color-blue-300` (3.55:1) and `--color-info-400` (4.61:1) in `playground/options-fallback-icon.html`; the two look like solid icons, and no subtle step is 3:1 or more. Ryan's decision |
@@ -217,11 +218,13 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 
 ### Stage 3: Docs app build
 
-- [ ] Choose the generator (Eleventy is the working assumption)
-- [ ] Page templates from the agreed prototype
-- [ ] Component pages generated from `examples/`
-- [ ] Token pages generated from `src/tokens/`
-- [ ] Render the text pages of the Overview group (`examples/overview/*.md`) in the generator. The prototype does this for "How it is built"
+- [x] Choose the generator: Eleventy 3 (2026-12-18). Ryan's decision
+- [x] Page templates from the agreed prototype (2026-12-18). The docs app is in `site/`: `_lib/source.js` reads `examples/` and `src/`, `_lib/render.js` writes the HTML, `pages.11ty.js` makes one page for each example file and text page, `index.11ty.js` is the home page, `assets/` has the stylesheet and the two browser scripts. `npm run site` builds to `_site/`. `npm run site:serve` serves it on port 4320. Each link is relative, so the site works at any address (not tested below the top of a host)
+- [x] Component pages generated from `examples/` (2026-12-18). On 12 pages of different kinds, the headings, the number of examples, the height of each frame, the tokens and the sidebar are the same as in the prototype. The examples are in the HTML at build time, in the `srcdoc` of each frame. The browser script gives each frame its height
+- [ ] Token pages generated from `src/tokens/`. The five foundation pages come from `examples/foundations/` now, written by hand. Decide if a generated list of each token and its value is needed too
+- [x] Render the text pages of the Overview group (`examples/overview/*.md`) in the generator (2026-12-18)
+- [ ] Code highlighting with Shiki at build time
+- [ ] Decide when to remove the prototype in `playground/site/`. The docs app replaces it
 - [ ] Search index built at generation time
 - Removed 2026-12-18: "Provenance line per component, from `@source` plus a new tag linking to a design decision"
 
@@ -266,7 +269,6 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 | Do the color, margin, padding and text utilities each need a page? | Stage 2 | Each has a part on a foundation page. Display, flex, grid, container, position and size have a page since 2026-12-18 |
 | The classes `nav-link` and `nav-list-item` are in the navbar markup of the apps and have no styles. | Stage 2 | The Navbar example leaves them out |
 | Two home page facts to confirm | Stage 4 | "The week I replaced Bootstrap" is from the proof-of-concept case study. "Kept them looking like one product" is an inference drafted for Ryan |
-| Generator: Eleventy or Astro? | Stage 3 | Eleventy unless interactive pieces are needed |
 | Hosting | Stage 5 | GitHub Pages is the obvious fit for a public repo |
 | Do the old apps still run locally, for screenshots? | Stage 4 | Not checked |
 | The résumé and experience profile call 2023 to 2025 work "the Atlas marketplace". Align with "Configure marketplace"? | Stage 6 | Neither file has been changed |

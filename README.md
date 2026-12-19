@@ -22,6 +22,7 @@ assets/images/        background tile
 examples/<group>/     documentation examples (components, forms, layouts, utilities): 30 pages, 104 examples
 playground/           zero-dependency viewer for the examples
 playground/site/      prototype of the docs site: home page and component page
+site/                 the docs site (Eleventy): templates, stylesheet and browser scripts
 scripts/              serve.mjs (playground server), check-tokens.mjs (token lint), build-tokens.mjs (tokens-only CSS), usage-audit.py (how the apps used a component)
 docs/                 plan, conventions, writing rules, site design rules, merge analysis, provenance, legacy artifacts
 ```
@@ -42,10 +43,12 @@ docs/                 plan, conventions, writing rules, site design rules, merge
 ## Develop
 
 ```bash
-npm install          # installs Dart Sass
+npm install          # installs Dart Sass and Eleventy
 npm run build        # core + print + integrations into dist/
 npm run check        # build, then fail on any undefined custom property
 npm run playground   # http://localhost:4310/playground/
+npm run site         # build, then write the docs site to _site/
+npm run site:serve   # the docs site at http://localhost:4320/
 ```
 
 Without npm, any Dart Sass ≥ 1.80 works: `sass --no-source-map src/index.scss dist/configure.css`. The playground server only needs Node.
