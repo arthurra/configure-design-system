@@ -7,4 +7,4 @@
 ## Accessibility
 
 - Give the field for the prompt a label. The label can have the class `u-sr-only`.
-- The title of the message names the sender. Give the avatar image of the user an empty `alt` and `role="presentation"`.
+- The title of the message names the sender. Give each avatar image an empty `alt` and `role="presentation"`.

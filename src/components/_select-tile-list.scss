@@ -121,64 +121,12 @@
     var(--elevation-400), var(--elevation-100), var(--elevation-100);
 }
 
+// An avatar in a tile shows "Add to List" when the pointer is on the tile.
+// select-tile--danger changes it to "Remove".
 .select-tile:hover .avatar::before,
 .select-tile:hover .avatar::after {
   opacity: 1;
   z-index: var(--z-raised);
-}
-
-.select-tile .avatar::before,
-.select-tile .avatar::after {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  text-shadow: 0 1px 2px var(--color-success-700);
-  opacity: 0;
-  transition: opacity var(--transition-duration)
-    var(--transition-timing-function);
-}
-
-.select-tile--add .avatar::before {
-  content: "Add to List";
-  font-weight: 700;
-  padding-top: var(--space-200);
-  /* background-color: var(--color-success-400); */
-  background-color: hsla(155, 58%, 31%, 0.75);
-  border-radius: var(--border-radius-100);
-}
-
-.select-tile--danger .avatar::before {
-  content: "Remove";
-  /* background-color: var(--color-danger-400); */
-  background-color: hsla(358, 63%, 52%, 0.75);
-}
-
-.select-tile--add .avatar::after {
-  content: "\2b";
-  font-family: var(--ff-icon);
-  font-size: 150%;
-  font-weight: bold;
-  padding-bottom: var(--space-100);
-}
-
-.select-tile--danger .avatar::after {
-  content: "\f2ed";
-}
-
-.select-tile--danger:not(.select-tile--disabled):hover,
-.select-tile--danger:not(.select-tile--disabled):active {
-  border-color: var(--color-danger-400);
-}
-
-.select-tile--danger:hover:not(:active) {
-  @include glow-shadow(danger);
-}
-
-.select-tile:hover .avatar::before,
-.select-tile:hover .avatar::after {
-  opacity: 1;
 }
 
 .select-tile .avatar::before,

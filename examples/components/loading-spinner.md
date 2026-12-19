@@ -8,3 +8,4 @@
 ## Accessibility
 
 - Give the container `role="status"` and an `aria-label`, for example "Loading".
+- Give `loading-spinner-grid` `aria-hidden="true"`.

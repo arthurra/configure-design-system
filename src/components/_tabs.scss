@@ -40,10 +40,6 @@
   }
 }
 
-.tab-container--noscroll {
-  overflow: visible;
-}
-
 @include mq(medium) {
   .tab-container {
     position: relative;
@@ -119,4 +115,10 @@
   .tab-link > button {
     padding: var(--space-050);
   }
+}
+
+// After the medium rule above, so that the modifier has its effect on each
+// screen size.
+.tab-container--noscroll {
+  overflow: visible;
 }
