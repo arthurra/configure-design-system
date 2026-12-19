@@ -1,0 +1,231 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="http://localhost:4320/">
+<script src="https://kit.fontawesome.com/ae56b1ba10.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="dist/configure.css">
+<style>html{overflow:hidden}body{margin:0}</style></head>
+<body><header class="navbar">
+    <nav class="nav">
+      <div class="nav-list">
+        <a href="/" class="logo"><img src="assets/images/configure-icon.png" alt="Configure"></a>
+        <ul class="flex u-hide-mobile">
+          <li><a href="/orders">Orders <span class="counter">2</span></a></li>
+          <li><a href="/promotions">Promotions</a></li>
+        </ul>
+      </div>
+      <div class="flex">
+        <div class="menu-button u-hide-mobile">
+        <div class="flex flex--gap-050">
+          <div class="u-text-end">
+            <span>Dana Okafor</span>
+            <br>
+            <small class="u-color-text-050">Buyer</small>
+          </div>
+          <div class="avatar avatar--sm">
+            <img src="" alt="Dana Okafor" data-fallback-icon="user">
+            <span class="counter">2</span>
+          </div>
+        </div>
+        <section class="menu-button__menu">
+          <a href="#" class="menu-button__menu-item"><i class="fa-regular fa-arrow-up-arrow-down fa-rotate-90" aria-hidden="true"></i> Switch to Seller</a>
+          <button class="menu-button__menu-item"><i class="fa-regular fa-user-circle" aria-hidden="true"></i> Profile</button>
+          <button class="menu-button__menu-item"><i class="fa-regular fa-arrow-right-from-bracket" aria-hidden="true"></i> Logout</button>
+        </section>
+      </div>
+        <a href="/cart" class="button button--primary u-hide-mobile"><i class="fa-regular fa-cart-shopping" aria-hidden="true"></i> Cart</a>
+        <a href="/cart" class="button button--primary button--icon button--icon-label-bottom u-show-mobile" aria-label="Cart"><i class="fa-regular fa-cart-shopping" aria-hidden="true"></i></a>
+        <button class="button button--icon button--icon-label-bottom u-show-mobile" aria-label="Menu"><i class="fa-regular fa-bars" aria-hidden="true"></i><span class="counter button__counter">2</span></button>
+      </div>
+    </nav>
+  </header><main class="container">
+  <div class="card">
+    <div class="filter-layout filter-layout--drawer">
+      <div class="filter-layout__overlay"></div>
+      <aside class="filter-layout__sidebar" id="product-filters" aria-label="Filters">
+        <header class="filter-layout__drawer-header">
+          <h2 class="filter-layout__drawer-title">Filters</h2>
+          <button class="button button--icon tooltip--bottom tooltip--end" aria-label="Close filters"><i class="fa-regular fa-xmark" aria-hidden="true"></i></button>
+        </header>
+        <details class="filter-group" open>
+          <summary class="filter-group__title">Category <span class="counter">1</span></summary>
+          <ul class="filter-group__list">
+            <li class="filter-group__list-item">
+              <input type="checkbox" id="cat-fans" checked>
+              <label for="cat-fans"><span class="filter-group__list-item-title">Fans and ventilators</span><span class="filter-group__list-item-counter">38</span></label>
+            </li>
+            <li class="filter-group__list-item">
+              <input type="checkbox" id="cat-heat-pumps">
+              <label for="cat-heat-pumps"><span class="filter-group__list-item-title">Heat pumps</span><span class="filter-group__list-item-counter">24</span></label>
+            </li>
+            <li class="filter-group__list-item">
+              <input type="checkbox" id="cat-air-curtains">
+              <label for="cat-air-curtains"><span class="filter-group__list-item-title">Air curtains</span><span class="filter-group__list-item-counter">9</span></label>
+            </li>
+            <li class="filter-group__list-item">
+              <input type="checkbox" id="cat-diffusers">
+              <label for="cat-diffusers"><span class="filter-group__list-item-title">Diffusers and grilles</span><span class="filter-group__list-item-counter">61</span></label>
+            </li>
+            <li class="filter-group__list-item">
+              <input type="checkbox" id="cat-controls">
+              <label for="cat-controls"><span class="filter-group__list-item-title">Thermostats</span><span class="filter-group__list-item-counter">17</span></label>
+            </li>
+          </ul>
+        </details>
+
+        <details class="filter-group" open>
+          <summary class="filter-group__title">Supplier <span class="counter">2</span></summary>
+          <div class="filter-group__search form-group form-group--has-icon-end">
+            <label for="supplier-search" class="form-group__label u-sr-only">Search suppliers</label>
+            <input type="search" id="supplier-search" class="form-group__input" placeholder="Search suppliers">
+            <span class="form-group__icon form-group__icon--end"><i class="fa-regular fa-magnifying-glass" aria-hidden="true"></i></span>
+          </div>
+          <ul class="filter-group__list">
+            <li class="filter-group__list-item">
+              <input type="checkbox" id="sup-midwest" checked>
+              <label for="sup-midwest"><span class="filter-group__list-item-title">Midwest Mechanical</span><span class="filter-group__list-item-counter">21</span></label>
+            </li>
+            <li class="filter-group__list-item">
+              <input type="checkbox" id="sup-lakeshore" checked>
+              <label for="sup-lakeshore"><span class="filter-group__list-item-title">Lakeshore HVAC</span><span class="filter-group__list-item-counter">14</span></label>
+            </li>
+            <li class="filter-group__list-item">
+              <input type="checkbox" id="sup-northwind">
+              <label for="sup-northwind"><span class="filter-group__list-item-title">Northwind Electric</span><span class="filter-group__list-item-counter">9</span></label>
+            </li>
+            <li class="filter-group__list-item">
+              <input type="checkbox" id="sup-fox-valley">
+              <label for="sup-fox-valley"><span class="filter-group__list-item-title">Fox Valley Controls</span><span class="filter-group__list-item-counter">6</span></label>
+            </li>
+            <li class="filter-group__list-item">
+              <input type="checkbox" id="sup-badger">
+              <label for="sup-badger"><span class="filter-group__list-item-title">Badger State Plumbing</span><span class="filter-group__list-item-counter">4</span></label>
+            </li>
+            <li class="filter-group__list-item">
+              <input type="checkbox" id="sup-great-lakes">
+              <label for="sup-great-lakes"><span class="filter-group__list-item-title">Great Lakes Air Systems</span><span class="filter-group__list-item-counter">3</span></label>
+            </li>
+            <li class="filter-group__list-item">
+              <input type="checkbox" id="sup-prairie">
+              <label for="sup-prairie"><span class="filter-group__list-item-title">Prairie Building Products</span><span class="filter-group__list-item-counter">2</span></label>
+            </li>
+          </ul>
+        </details>
+
+        <details class="filter-group" open>
+          <summary class="filter-group__title">Voltage</summary>
+          <ul class="filter-group__list">
+            <li class="filter-group__list-item">
+              <input type="radio" name="voltage" id="volt-any" checked>
+              <label for="volt-any">Any</label>
+            </li>
+            <li class="filter-group__list-item">
+              <input type="radio" name="voltage" id="volt-115">
+              <label for="volt-115"><span class="filter-group__list-item-title">115V</span><span class="filter-group__list-item-counter">19</span></label>
+            </li>
+            <li class="filter-group__list-item">
+              <input type="radio" name="voltage" id="volt-208">
+              <label for="volt-208"><span class="filter-group__list-item-title">208–230V</span><span class="filter-group__list-item-counter">12</span></label>
+            </li>
+            <li class="filter-group__list-item">
+              <input type="radio" name="voltage" id="volt-277">
+              <label for="volt-277"><span class="filter-group__list-item-title">277V</span><span class="filter-group__list-item-counter">7</span></label>
+            </li>
+          </ul>
+        </details>
+
+        <details class="filter-group">
+          <summary class="filter-group__title">Lead time</summary>
+          <ul class="filter-group__list">
+            <li class="filter-group__list-item">
+              <input type="checkbox" id="lead-stock">
+              <label for="lead-stock"><span class="filter-group__list-item-title">In stock</span><span class="filter-group__list-item-counter">22</span></label>
+            </li>
+            <li class="filter-group__list-item">
+              <input type="checkbox" id="lead-2wk">
+              <label for="lead-2wk"><span class="filter-group__list-item-title">Within 2 weeks</span><span class="filter-group__list-item-counter">11</span></label>
+            </li>
+          </ul>
+        </details>
+        <footer class="filter-layout__drawer-footer">
+          <button class="button button--primary">Show 35 results</button>
+          <button class="button">Clear all</button>
+        </footer>
+      </aside>
+
+      <div class="filter-layout__content">
+        <header class="filter-layout__header">
+          <nav class="filter-layout__breadcrumb" aria-label="Category">
+            <a href="#mechanical">Mechanical</a>
+            <i class="fa-regular fa-angle-right" aria-hidden="true"></i>
+            <span aria-current="page">Fans and ventilators</span>
+          </nav>
+          <div class="flex flex--inline-between">
+            <h2 class="filter-layout__title">Fans and ventilators</h2>
+            <div class="flex">
+              <button class="button button--sm filter-layout__toggle" aria-controls="product-filters" aria-expanded="false">
+                <i class="fa-regular fa-sliders" aria-hidden="true"></i> Filters <span class="counter button__counter">3</span>
+              </button>
+              <button class="button button--sm">Clear all filters</button>
+            </div>
+          </div>
+          <ul class="tag-container" aria-label="Active filters">
+            <li class="tag tag--primary">Fans and ventilators <button class="tag__close" aria-label="Remove filter: Fans and ventilators"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></li>
+            <li class="tag tag--primary">Midwest Mechanical <button class="tag__close" aria-label="Remove filter: Midwest Mechanical"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></li>
+            <li class="tag tag--primary">Lakeshore HVAC <button class="tag__close" aria-label="Remove filter: Lakeshore HVAC"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></li>
+          </ul>
+        </header>
+
+        <div class="filter-layout__body">
+          <p class="u-color-text-050 u-mb-100">35 products</p>
+          <div class="grid grid--responsive">
+            <figure class="product-tile">
+              <img class="product-tile__image" src="" alt="Northline SQ-120 inline fan">
+              <figcaption class="product-tile__caption"><span>Northline SQ-120 inline fan</span><span class="u-color-text-050">2 suppliers</span></figcaption>
+            </figure>
+            <figure class="product-tile">
+              <img class="product-tile__image" src="" alt="AirPro CF-14 cabinet fan">
+              <figcaption class="product-tile__caption"><span>AirPro CF-14 cabinet fan</span><span class="u-color-text-050">1 supplier</span></figcaption>
+            </figure>
+            <figure class="product-tile">
+              <img class="product-tile__image" src="" alt="HVLS fan, 16 ft">
+              <figcaption class="product-tile__caption"><span>HVLS fan, 16 ft</span><span class="u-color-text-050">3 suppliers</span></figcaption>
+            </figure>
+            <figure class="product-tile">
+              <img class="product-tile__image" src="" alt="Roof exhauster RE-9">
+              <figcaption class="product-tile__caption"><span>Roof exhauster RE-9</span><span class="u-color-text-050">2 suppliers</span></figcaption>
+            </figure>
+            <figure class="product-tile">
+              <img class="product-tile__image" src="" alt="Inline fan MF-10">
+              <figcaption class="product-tile__caption"><span>Inline fan MF-10</span><span class="u-color-text-050">2 suppliers</span></figcaption>
+            </figure>
+            <figure class="product-tile">
+              <img class="product-tile__image" src="" alt="Ceiling fan CE-80">
+              <figcaption class="product-tile__caption"><span>Ceiling fan CE-80</span><span class="u-color-text-050">4 suppliers</span></figcaption>
+            </figure>
+            <figure class="product-tile">
+              <img class="product-tile__image" src="" alt="Wall fan WP-24">
+              <figcaption class="product-tile__caption"><span>Wall fan WP-24</span><span class="u-color-text-050">1 supplier</span></figcaption>
+            </figure>
+            <figure class="product-tile">
+              <img class="product-tile__image" src="" alt="Recovery unit HR-30">
+              <figcaption class="product-tile__caption"><span>Recovery unit HR-30</span><span class="u-color-text-050">2 suppliers</span></figcaption>
+            </figure>
+            <figure class="product-tile">
+              <img class="product-tile__image" src="" alt="Utility fan UF-12">
+              <figcaption class="product-tile__caption"><span>Utility fan UF-12</span><span class="u-color-text-050">3 suppliers</span></figcaption>
+            </figure>
+            <figure class="product-tile">
+              <img class="product-tile__image" src="" alt="Kitchen hood fan KH-6">
+              <figcaption class="product-tile__caption"><span>Kitchen hood fan KH-6</span><span class="u-color-text-050">1 supplier</span></figcaption>
+            </figure>
+            <figure class="product-tile">
+              <img class="product-tile__image" src="" alt="Roof ventilator RV-18">
+              <figcaption class="product-tile__caption"><span>Roof ventilator RV-18</span><span class="u-color-text-050">2 suppliers</span></figcaption>
+            </figure>
+            <figure class="product-tile">
+              <img class="product-tile__image" src="" alt="Duct blower DB-8">
+              <figcaption class="product-tile__caption"><span>Duct blower DB-8</span><span class="u-color-text-050">2 suppliers</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></main><script src="site-assets/frame.js"></script></body></html>
