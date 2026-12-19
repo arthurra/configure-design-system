@@ -1,0 +1,469 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!-- The Quote details page of the seller tools: the markup of templates/mocks/quote-details.html in
+     SellerPortal.Python, with sample data in place of the template tokens (2026-12-19) and the stylesheet of
+     the design system. The product images and the logo come from the running Configure.Client app (port 7102):
+     they are not in this repository. -->
+<script src="https://kit.fontawesome.com/ae56b1ba10.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../dist/configure.css">
+<style>html{overflow:hidden}body{margin:0}</style></head>
+<body>
+<header class="navbar">
+  <nav class="nav">
+    <div class="flex">
+      <a href="/" class="logo">
+        <img
+          src="http://localhost:7102/images/logo.png"
+          alt="configure logo"
+        />
+      </a>
+      
+      <a class="u-hide-mobile" href="/orders">Orders</a>
+      <a class="u-hide-mobile" href="/promotions">Promotions</a>
+      
+    </div>
+    
+    <div class="menu-button u-hide-mobile">
+      <div class="flex flex--gap-050">
+        <div class="u-text-end">
+          <span class="u-push-left" id="username"
+            >Dana Okafor</span
+          >
+          <br />
+          <small class="u-color-text-050">Seller</small>
+        </div>
+        <div class="avatar avatar--sm">
+          <img
+            src=""
+            alt="Dana Okafor"
+          />
+        </div>
+      </div>
+      <section class="menu-button__menu">
+        <a href="#" class="menu-button__menu-item">
+          <i class="fa-regular fa-arrow-up-arrow-down fa-rotate-90"></i>
+          Switch to Buyer
+        </a>
+        
+        <a href="/territory" class="menu-button__menu-item">
+          <i class="fa-regular fa-map"></i>
+          Territory
+        </a>
+        <a href="/logout" id="qsLogoutBtn" class="menu-button__menu-item">
+          <i class="fa-regular fa-arrow-right-from-bracket"></i>
+          Logout
+        </a>
+      </section>
+    </div>
+
+    <button
+      class="button button--icon button--icon-label-bottom u-show-mobile"
+      aria-label="Menu"
+      data-selector="navDrawerToggle"
+    >
+      <i class="fa-regular fa-bars"></i>
+    </button>
+    
+
+    <div id="navDrawerContainer" class="nav-drawer-container u-hidden">
+      <div class="nav-drawer-overlay" data-selector="navDrawerToggle"></div>
+      <section class="nav-drawer">
+        <header class="nav-drawer__header">
+          <h2>Menu</h2>
+
+          <button
+            class="button button--icon button--icon-label-bottom"
+            aria-label="Close"
+            data-selector="navDrawerToggle"
+          >
+            <i class="fa-regular fa-xmark"></i>
+          </button>
+        </header>
+
+        <ul class="nav-list nav-list--mobile">
+          <li class="nav-list-item">
+            <a class="nav-link" href="/orders" Match="NavLinkMatch.All"
+              >Orders</a
+            >
+          </li>
+          <li class="nav-list-item">
+            <a class="nav-link" href="/promotions" Match="NavLinkMatch.All"
+              >Promotions</a
+            >
+          </li>
+        </ul>
+        <footer class="nav-drawer__footer">
+          
+          <div class="tile flex--block-center">
+            <div class="avatar avatar--sm">
+              <img src="" alt="dana" />
+            </div>
+
+            <span class="u-text-truncate"
+              >dana</span
+            >
+          </div>
+
+          <a href="/logout" class="button">
+            <i class="fa-regular fa-arrow-right-from-bracket"></i>
+            Logout
+          </a>
+          
+        </footer>
+      </section>
+    </div>
+  </nav>
+</header>
+<main class="container">
+      
+
+<div class="grid grid--gap-200" style="--col: 3; align-items: start">
+  <div class="flex flex--column flex--stretch" style="grid-column: span 2">
+    <section class="card">
+      <div class="card__body flex flex--column u-full-width u-pb-0">
+        <header>
+          <h1 class="card__title">Maple Street Duplex: Cooling Replacement</h1>
+        </header>
+
+        <dl class="flex flex--gap-050 u-text-label u-color-text-025">
+          <dt>Last Updated</dt>
+          <dd>Mar 4, 2025, 10:40 AM</dd>
+        </dl>
+
+        <p>
+          Two condensing units with installation kits and line sets, and the accessories for both air handlers. The prices are valid for 30 days.
+        </p>
+
+        <nav>
+          <ul
+            class="tab-container u-full-width u-mb-025"
+            style="border-bottom: none"
+          >
+            <li class="tab-link">
+              <a href="/mockups/quote-details#products" class="active"
+                >Products</a
+              >
+            </li>
+            <li class="tab-link">
+              <a href="/mockups/quote-details#attachments">Attachments</a>
+            </li>
+            <li class="tab-link">
+              <a href="/mockups/quote-details#discussion">Discussion</a>
+              <span class="counter">2</span>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section class="card" id="products">
+      <div class="card__body">
+        <header class="u-mb-100">
+          <h3 class="card__title">Products</h3>
+        </header>
+
+        <ul class="flex flex--column flex--stretch">
+          <li class="table">
+            <table>
+              <caption class="u-text-start">
+                <h4 class="u-mb-0 u-p-100">Condensing units</h4>
+              </caption>
+              <thead>
+                <tr>
+                  <th>Description</th>
+                  <th>Tag</th>
+                  <th>Lead Time</th>
+                  <th>Quantity</th>
+                  <th class="u-text-end">Line Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="flex flex--nowrap flex--gap-050">
+                      <div class="avatar avatar--square">
+                        <img src="http://localhost:7102/images/ss-demo/ac-condenser.png" alt="" role="presentation" data-fallback-icon="image" />
+                      </div>
+                      <div>
+                        <h6 class="u-mb-025">2.5 Ton 13 SEER Air Conditioner Condenser</h6>
+                        <p class="u-color-text-025 u-text-nowrap" aria-label="Manufacturer"><small>Goodman</small></p>
+                        <p class="u-color-text-025 u-text-nowrap" aria-label="Model Number"><small>GSX130301</small></p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="u-text-nowrap">CU-1, CU-2</td>
+                  <td>7 days</td>
+                  <td>2</td>
+                  <td class="u-text-end">$4,500.00</td>
+                </tr><tr>
+                  <td>
+                    <div class="flex flex--nowrap flex--gap-050">
+                      <div class="avatar avatar--square">
+                        <img src="http://localhost:7102/images/ss-demo/more-products-4.png" alt="" role="presentation" data-fallback-icon="image" />
+                      </div>
+                      <div>
+                        <h6 class="u-mb-025">Air Conditioning Installation Kit</h6>
+                        <p class="u-color-text-025 u-text-nowrap" aria-label="Manufacturer"><small>Goodman</small></p>
+                        <p class="u-color-text-025 u-text-nowrap" aria-label="Model Number"><small>30' 3/8 x 3/4</small></p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="u-text-nowrap">CU-1, CU-2</td>
+                  <td>3 days</td>
+                  <td>2</td>
+                  <td class="u-text-end">$378.00</td>
+                </tr><tr>
+                  <td>
+                    <div class="flex flex--nowrap flex--gap-050">
+                      <div class="avatar avatar--square">
+                        <img src="http://localhost:7102/images/ss-demo/more-products-1.png" alt="" role="presentation" data-fallback-icon="image" />
+                      </div>
+                      <div>
+                        <h6 class="u-mb-025">Insulated Line Set, 30 Feet</h6>
+                        <p class="u-color-text-025 u-text-nowrap" aria-label="Manufacturer"><small>Goodman</small></p>
+                        <p class="u-color-text-025 u-text-nowrap" aria-label="Model Number"><small>3/8" LL x 3/4" SL</small></p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="u-text-nowrap">CU-1, CU-2</td>
+                  <td>3 days</td>
+                  <td>2</td>
+                  <td class="u-text-end">$328.00</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td scope="row" colspan="4">Package Subtotal</td>
+                  <td class="u-text-h4 u-text-italic u-text-end">$5,206.00</td>
+                </tr>
+              </tfoot>
+            </table>
+          </li>
+          <li class="table">
+            <table>
+              <caption class="u-text-start">
+                <h4 class="u-mb-0 u-p-100">Air handler accessories</h4>
+              </caption>
+              <thead>
+                <tr>
+                  <th>Description</th>
+                  <th>Tag</th>
+                  <th>Lead Time</th>
+                  <th>Quantity</th>
+                  <th class="u-text-end">Line Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="flex flex--nowrap flex--gap-050">
+                      <div class="avatar avatar--square">
+                        <img src="http://localhost:7102/images/ss-demo/more-products-2.png" alt="" role="presentation" data-fallback-icon="image" />
+                      </div>
+                      <div>
+                        <h6 class="u-mb-025">Downflow Kit</h6>
+                        <p class="u-color-text-025 u-text-nowrap" aria-label="Manufacturer"><small>Goodman</small></p>
+                        <p class="u-color-text-025 u-text-nowrap" aria-label="Model Number"><small>DFK-B</small></p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="u-text-nowrap">AH-1, AH-2</td>
+                  <td>5 days</td>
+                  <td>2</td>
+                  <td class="u-text-end">$192.00</td>
+                </tr><tr>
+                  <td>
+                    <div class="flex flex--nowrap flex--gap-050">
+                      <div class="avatar avatar--square">
+                        <img src="http://localhost:7102/images/ss-demo/more-products-3.png" alt="" role="presentation" data-fallback-icon="image" />
+                      </div>
+                      <div>
+                        <h6 class="u-mb-025">8 Kilowatt Heater Coil</h6>
+                        <p class="u-color-text-025 u-text-nowrap" aria-label="Manufacturer"><small>Goodman</small></p>
+                        <p class="u-color-text-025 u-text-nowrap" aria-label="Model Number"><small>HKSC08XC</small></p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="u-text-nowrap">AH-1, AH-2</td>
+                  <td>10 days</td>
+                  <td>2</td>
+                  <td class="u-text-end">$284.00</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td scope="row" colspan="4">Package Subtotal</td>
+                  <td class="u-text-h4 u-text-italic u-text-end">$476.00</td>
+                </tr>
+              </tfoot>
+            </table>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="attachments" class="card">
+      <div class="card__body">
+        <header class="u-mb-100">
+          <h3 class="card__title">Attachments</h3>
+        </header>
+
+        <ul class="grid grid--gap-100" style="--col: 3">
+          <li>
+            <a href="#" class="tile tile--link flex--column flex--block-center u-p-100">
+              <i class="fa-regular fa-file-pdf fa-2x u-color-text-025"></i>
+              <span>GSX13-submittal.pdf</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="tile tile--link flex--column flex--block-center u-p-100">
+              <i class="fa-regular fa-file-pdf fa-2x u-color-text-025"></i>
+              <span>Installation-manual.pdf</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="tile tile--link flex--column flex--block-center u-p-100">
+              <i class="fa-regular fa-file-pdf fa-2x u-color-text-025"></i>
+              <span>Warranty-terms.pdf</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="discussion" class="card">
+      <header class="card__header">
+        <h3 class="card__title">Discussion</h3>
+      </header>
+      <div class="card__body">
+        <div class="chat">
+          <div class="chat__message">
+            <div class="avatar avatar--sm u-mt-025">
+              <img src="" alt="" role="presentation" data-fallback-icon="user" />
+            </div>
+            <div class="chat__message-body flex flex--column flex--gap-050">
+              <div class="flex u-mt-100">
+                <p class="chat__message-title">Priya Nair</p>
+                <span class="u-color-text-025">Mar 4, 9:12 AM</span>
+              </div>
+              <p class="chat__message-text">Can both condensers ship together? The crew is on site from the 18th.</p>
+            </div>
+          </div>
+          <div class="chat__message">
+            <div class="avatar avatar--sm u-mt-025">
+              <img src="" alt="" role="presentation" data-fallback-icon="user" />
+            </div>
+            <div class="chat__message-body flex flex--column flex--gap-050">
+              <div class="flex u-mt-100">
+                <p class="chat__message-title">Dana Okafor</p>
+                <span class="u-color-text-025">Mar 4, 10:40 AM</span>
+              </div>
+              <p class="chat__message-text">Yes. Both units are in stock and ship in 7 days. The heater coils follow 3 days later. The updated schedule is attached.</p>
+              <ul class="flex flex--gap-100">
+                <li>
+                  <a href="#" class="tile tile--link">
+                    <i class="fa-regular fa-file u-color-text-025"></i>
+                    <span>Delivery-schedule.pdf</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer
+        class="card__footer grid--inline-stretch"
+        style="background-color: var(--color-gray-010)"
+      >
+        <form id="chatForm" class="flex flex--nowrap">
+          <div class="form-group flex-grow">
+            <label for="comment" class="form-group__label sr-only"
+              >Enter a prompt</label
+            >
+            <input
+              type="text"
+              id="comment"
+              class="form-group__input"
+              style="background-color: #ffffff"
+              placeholder="Add a comment"
+              autocomplete="off"
+            />
+          </div>
+
+          <button class="button button--icon" aria-label="Attach Files">
+            <i class="fa-regular fa-paperclip"></i>
+          </button>
+
+          <button type="submit" class="button button--primary">Send</button>
+        </form>
+      </footer>
+    </section>
+  </div>
+
+  <section class="card u-sticky-t">
+    <div class="card__body flex flex--stretch flex--column">
+      <section id="customer-section">
+        <header class="u-mb-050">
+          <h3 class="card__title">Prepared For</h3>
+        </header>
+        <ul class="flex flex--column flex--stretch">
+          <li class="tile flex--block-center">
+            <i class="fa-regular fa-user-vneck-hair"></i>
+            priya.nair@example.com
+          </li>
+          <li class="tile flex--block-center">
+            <i class="fa-regular fa-user-vneck-hair"></i>
+            m.ortega@example.com
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <header>
+          <h3 class="card__title">Total</h3>
+        </header>
+        <span class="u-text-h2">$5,682.00</span>
+      </section>
+
+      <section class="flex flex--stretch">
+        <button class="button button--success" onclick="">Publish</button>
+        <div class="menu-button">
+          <button class="button u-full-width">
+            More Actions
+            <i class="fa-solid fa-caret-down"></i>
+          </button>
+          <menu class="menu-button__menu u-full-width u-m-0">
+            <li>
+              <button class="menu-button__menu-item" onclick="">
+                <i class="fa-regular fa-pen-to-square"></i>
+                Edit
+              </button>
+            </li>
+            <li>
+              <button class="menu-button__menu-item" onclick="">
+                <i class="fa-regular fa-bullhorn"></i>
+                Convert to Promotion
+              </button>
+            </li>
+            <li>
+              <button class="menu-button__menu-item" onclick="">
+                <i class="fa-regular fa-copy"></i>
+                Duplicate
+              </button>
+            </li>
+            <li>
+              <button
+                class="menu-button__menu-item menu-button__menu-item--danger"
+                onclick=""
+              >
+                <i class="fa-regular fa-trash-can"></i>
+                Archive
+              </button>
+            </li>
+          </menu>
+        </div>
+      </section>
+    </div>
+  </section>
+</div>
+</main>
+</body></html>
