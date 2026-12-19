@@ -195,3 +195,15 @@ for (const shots of document.querySelectorAll(".shots")) {
   track.addEventListener("scroll", show, { passive: true });
   show();
 }
+
+// A table that is wider than its column scrolls sideways. The keyboard can then reach it:
+// the wrapper gets the focus only while it scrolls.
+const wraps = document.querySelectorAll(".table-wrap");
+if (wraps.length) {
+  const set = (w) => {
+    if (w.scrollWidth > w.clientWidth + 1) { w.tabIndex = 0; w.setAttribute("role", "region"); w.setAttribute("aria-label", "Table. Scroll sideways to see all columns."); }
+    else { w.removeAttribute("tabindex"); w.removeAttribute("role"); w.removeAttribute("aria-label"); }
+  };
+  const watch = new ResizeObserver((entries) => entries.forEach((e) => set(e.target)));
+  wraps.forEach((w) => { set(w); watch.observe(w); });
+}

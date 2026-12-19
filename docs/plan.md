@@ -270,8 +270,13 @@ The prototype was in `playground/site/`. It was removed on 2026-12-18, when the 
 
 - [ ] Make the repo public. It exists as a private backup since 2026-12-16: `github.com/arthurra/configure-design-system`, with `main` and `v0.1` pushed
 - [ ] Choose hosting and publish the site
-- [ ] Quality pass on the site's own frame: responsive layout and accessibility
-- [ ] Final check for secrets and licensed assets before the first push
+- [x] Quality pass on the site's own frame: responsive layout and accessibility (2026-12-19). All 73 pages were loaded at 375, 768 and 1280 pixels: no page is wider than the screen. The axe-core rules for WCAG 2.0, 2.1 and 2.2, levels A and AA, were run on the frame of each page at 375 and 1280 pixels. One finding: on a small screen a table scrolls sideways and the keyboard could not reach it (7 pages). `site.js` now gives the wrapper of a table the focus, a role and a label while it scrolls. After the fix the rules have no finding. Not checked: the examples in their frames (they are the components, not the frame), a screen reader, and the keyboard order by hand
+- [ ] Final check for secrets and licensed assets before the repo is public. A first check is done (2026-12-19) on the 280 tracked files and on the git history: no key, token, password, private key, `nuget.config`, font file or Font Awesome file, and no email address but those at `example.com`. Do it again on the day that the repo becomes public. Found, for the decision on what the repo contains:
+  - The six captures in `assets/images/home/` show the Goodman logo and product photos, a photo of a person and a frame of a YouTube video. Ryan chose this (2026-12-19).
+  - `playground/home-promotion-screen.html` has the name "Steve Smith", a link to a manual on `hvacdirect.com` and the address of the YouTube video.
+  - The id of the Font Awesome kit is in `site/_lib/render.js` and in eight playground files. It is public by design, and the kit must be locked to the domain of the site.
+  - `.impeccable/config.json` (settings of a tool), `docs/legacy/Colors.cs` (a file of the first app) and a comment in `src/components/_media-carousel.scss` with the address of a photo on Unsplash.
+  - The examples load their placeholder images from `placehold.co`, and the fonts from Google Fonts. If `placehold.co` does not answer, the examples show the image fallback of the system.
 - [ ] Decide what the public repo contains (section 5), and act on it before the repo is public
 - [ ] The source chip becomes a link to the file on GitHub, if the repo is public
 - [ ] Lock the Font Awesome kit to the site's domain and to localhost
