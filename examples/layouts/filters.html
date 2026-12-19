@@ -2,7 +2,7 @@
   @component Filter layout
   @group layouts
   @source Atlas · layout/_filters.css (layout-container__filters-* rebuilt as standalone blocks)
-  @summary Faceted search: a sidebar of filter groups beside the results. .filter-layout is the shell; .filter-group is one facet (checkboxes for many-of, radios for one-of). Below the medium breakpoint, filter-layout--drawer turns the sidebar into a side panel opened by a Filters button; without the modifier the sidebar stacks above the results.
+  @summary Faceted search: a sidebar of filter groups beside the results. The class .filter-layout is the shell, and .filter-group is one facet (checkboxes for many-of, radios for one-of). Below the medium breakpoint, filter-layout--drawer turns the sidebar into a side panel that a Filters button opens. Without the modifier, the sidebar stacks above the results.
 -->
 <section data-stage="app" data-width="1280" data-example="Product search" data-description="Collapse long groups with &lt;details&gt;. A counter in the title shows how many options in that group are on. Active filters repeat above the results as removable tags. The frame shows a screen 1280px wide at a smaller size.">
   <div class="card">
@@ -236,7 +236,7 @@
   </div>
 </section>
 
-<section data-stage="app" data-example="Tall filter group" data-description="filter-group--lg shows more options before scrolling (about six long names). For any other height, set --filter-group-list-height on the group; none shows every option.">
+<section data-stage="app" data-example="Tall filter group" data-description="filter-group--lg shows more options before scrolling (about six long names). For any other height, set --filter-group-list-height on the group. The value none shows every option.">
   <div class="card" style="max-width: 20rem">
     <details class="filter-group filter-group--lg" open>
       <summary class="filter-group__title">Project</summary>
