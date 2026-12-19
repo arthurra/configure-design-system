@@ -1,13 +1,10 @@
 @use "../tokens" as *;
 @use "../tokens/mixins" as *;
 
-// Base font size
+// Base font size. 100% follows the font size that the user sets in the
+// browser, at each screen width. It is 16px with the default setting.
 html {
   font-size: var(--base-fs);
-
-  @include mq(medium) {
-    font-size: 100%;
-  }
 }
 
 // Background
@@ -61,7 +58,7 @@ main {
 
 // Typogaphy
 :root {
-  --base-fs: 16px;
+  --base-fs: 100%;
 
   @each $scale, $size in $type-scale {
     --fs-#{$scale}: #{$size};
