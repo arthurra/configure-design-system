@@ -1,4 +1,4 @@
-// Writes the HTML of the docs site. docs/site-design.md has the rules of the page design.
+// Writes the HTML of the docs site.
 
 import { esc, slug } from "./source.js";
 

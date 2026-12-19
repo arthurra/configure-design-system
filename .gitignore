@@ -4,3 +4,5 @@ dist/
 .impeccable/hook.cache.json
 .impeccable/config.local.json
 _site/
+.impeccable/
+_records/

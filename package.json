@@ -2,7 +2,7 @@
   "name": "configure-design-system",
   "version": "0.1.0",
   "private": true,
-  "description": "The Configure design system: tokens, base styles, components and layouts shared by the Configure apps, merged into one source.",
+  "description": "The Configure design system: tokens, base styles, components and layouts shared by the Configure apps.",
   "license": "UNLICENSED",
   "type": "module",
   "files": [
@@ -21,7 +21,6 @@
     "watch": "sass --watch --no-source-map src/index.scss:dist/configure.css",
     "check": "npm run build && node scripts/check-tokens.mjs",
     "check:prose": "node scripts/check-prose.mjs",
-    "playground": "node scripts/serve.mjs",
     "site": "npm run build && eleventy",
     "site:serve": "eleventy --serve --port 4320"
   },

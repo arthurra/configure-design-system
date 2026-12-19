@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Checks the reference copy against the rules in docs/writing.md that a script can count.
+// Checks the reference copy against the writing rules that a script can count.
 //
 //   node scripts/check-prose.mjs                 every reference file
-//   node scripts/check-prose.mjs examples/components/tabs.html docs/conventions.md
+//   node scripts/check-prose.mjs examples/components/tabs.html examples/overview/overview.md
 //
 // It reads Markdown files and the @summary and data-description text of the example files.
 // It finds: long sentences, long paragraphs, contractions, semicolons, Latin abbreviations and
@@ -109,7 +109,7 @@ function check(unit) {
 const args = process.argv.slice(2);
 const files = args.length
   ? args.map((a) => join(process.cwd(), a))
-  : [join(root, "docs", "conventions.md"), join(root, "docs", "site-design.md"), ...walk(join(root, "examples"), (p) => /\.(html|md)$/.test(p))];
+  : [...walk(join(root, "examples"), (p) => /\.(html|md)$/.test(p))];
 
 let total = 0, withFindings = 0;
 for (const file of files) {
