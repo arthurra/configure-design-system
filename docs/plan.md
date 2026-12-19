@@ -2,7 +2,7 @@
 
 Where this project is going, what has been decided, and what is left. This file is the single record of the plan. Update it in the same commit as the work it describes: tick the box, add the decision, or move the open question.
 
-Last updated: 2026-12-18 (rewritten for the aim of 2026-12-18, section 1)
+Last updated: 2026-12-19 (the search for app screens, in "Start here next session")
 
 ## Start here next session
 
@@ -12,7 +12,16 @@ What is known:
 
 - The portfolio (`~/src/portfolio/assets/images/case-studies/`) has about 45 Configure images. The Promotions page is the one in use for the seller tools. The others have placeholder text, gray blocks, an older typeface or the Atlas name.
 - The apps have about 85 mockup views (`Atlas/.../Components/Mockups`, `Configure.Client/.../Pages/Mockups`, `Configure/Web/Pages/Mockups`). Three were rendered with `dist/configure.css` and none was good: the Atlas ones need the old layout styles of the app, and Order details has template tokens for its data. The Discover mockups link to logos and photos of other companies, which must not go on a public page.
-- Not tried: running the apps (.NET, a database, private package feeds), and screen grabs that Ryan may have.
+- Not tried: screen grabs that Ryan may have.
+
+Found on 2026-12-19:
+
+- **Configure.Client runs locally.** It is a Blazor WebAssembly app, the private packages are in the local NuGet cache, and a build from September 2025 is in `bin/`. The launch config `configure-client` (in `configure/.claude/launch.json`) serves it at `http://localhost:7102` with `dotnet run --no-build`. The mockup pages are at `/mockups/<name>`. The pages that need the backend do not load: the backend is gone.
+- Of its 17 mockup pages, only **Promotion details** (`/mockups/promotion-details`) has sample data: a product, three suppliers with prices, tags, a promoter, a video and four related products. It is the richest screen found. It shows an error dialog (a call to the Flask backend fails) that must be removed for a capture. It has the Goodman name, logo and product photos, a photo of a person ("Steve Smith") and a YouTube video of another company: Ryan must decide if those can be public or must be replaced.
+- The other 16 mockup pages (cart, quote details, orders, order details, chat, price lists, purchase order form) have the layout and template tokens such as `[order_id]` for the data.
+- **The mock pages of the Flask seller portal render with no app.** `SellerPortal.Python/templates/mocks/*.html` are Jinja templates with a layout and a navbar. With Jinja 2 and a stand-in `session`, and with `dist/configure.css` in place of `site.css`, each page renders correctly: orders, order details, quote details, the quote form with the product assistant, the promotion form, territories, chat. They also have template tokens for the data, so a capture needs sample data written into a copy.
+- The apps have an install screenshot in `wwwroot/screenshot-wide.webp` (1280 by 720). Configure.Client: the Promotion details page with a product photo. SellerPortal.Python: the Orders page with real data, which includes the email addresses of two people. They are too small for the home page, but they show how the real screens looked.
+- The portfolio images were reviewed again: none is better than the two in place. The four screen grabs in `configure/_Resources/screen grabs for prototype/` are from 2022 and show the old sidebar layout and the logos of other companies.
 
 ## 1. Where we want to end up
 
@@ -280,5 +289,5 @@ The prototype was in `playground/site/`. It was removed on 2026-12-18, when the 
 | The classes `nav-link` and `nav-list-item` are in the navbar markup of the apps and have no styles. | Stage 2 | The Navbar example leaves them out |
 | Two home page facts to confirm | Stage 4 | "The week I replaced Bootstrap" is from the proof-of-concept case study. "Kept them looking like one product" is an inference drafted for Ryan |
 | Hosting | Stage 5 | GitHub Pages is the obvious fit for a public repo |
-| Do the old apps still run locally, for screenshots? | Stage 4 | Not checked |
+| Do the old apps still run locally, for screenshots? | Stage 4 | Configure.Client runs, for its mockup pages only (2026-12-19). The Flask mock pages render with no app. The others were not tried |
 | The résumé and experience profile call 2023 to 2025 work "the Atlas marketplace". Align with "Configure marketplace"? | Stage 6 | Neither file has been changed |
