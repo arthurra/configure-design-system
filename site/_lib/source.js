@@ -3,6 +3,7 @@
 
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 import { highlight } from "./code.js";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -111,6 +112,19 @@ const ALL_TOKEN_GROUPS = [
   ["Size", /^--(input|button)-/, "The heights and the border widths that the form elements and the buttons share."],
 ];
 
+// Facts about the source that the home page gives. Each is counted at build time.
+async function measures(sources) {
+  const noComments = (css) => css.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, "");
+  // A reference to a token is a var() in a file that is not a token file.
+  const styles = (await Promise.all(sources.filter((p) => !p.startsWith("src/tokens/")).map((p) => read(p)))).map(noComments).join("\n");
+  const css = await readFile(join(ROOT, "dist/configure.css")).catch(() => Buffer.alloc(0));
+  return {
+    sassFiles: sources.length,
+    tokenRefs: (styles.match(/var\(--/g) ?? []).length,
+    cssKb: Math.round(gzipSync(css).length / 1024),
+  };
+}
+
 /* ---------- The pages of the site ---------- */
 
 // Each page has an id, "group/name". A reference page comes from examples/<id>.html, with
@@ -175,6 +189,8 @@ async function readSite() {
       tokens: numbers.tokens,
       // The components and the form elements, which the home page gives as one number.
       parts: (numbers.components ?? 0) + (numbers.forms ?? 0),
+      layouts: numbers.layouts ?? 0,
+      ...(await measures(sources)),
     },
   };
 }

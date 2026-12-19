@@ -107,6 +107,8 @@ code, kbd, pre { font-family: var(--site-ff-mono); font-weight: 500; font-size: 
 .lead p strong { font-weight: 500; color: var(--site-ink); }
 .lead__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-100) var(--space-150); margin-top: var(--space-200); }
 
+.lead p.lead__credit { margin-top: var(--space-100); font-size: var(--fs-300); }
+
 .specimen { padding-block: 0 var(--space-400); }
 .specimen figcaption { margin-top: var(--space-050); color: var(--site-ink-2); font-size: var(--fs-200); }
 
@@ -116,6 +118,13 @@ code, kbd, pre { font-family: var(--site-ff-mono); font-weight: 500; font-size: 
 .facts > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-block: var(--space-100) var(--space-150); border-top: var(--border-width) solid var(--site-ink); }
 .facts dt { color: var(--site-ink-2); font-size: var(--fs-200); line-height: 1.45; }
 .facts dd { font-size: var(--fs-500); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+
+.qualities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-300); }
+/* Each part has three rows (title, text, numbers) that it shares with its neighbors, so the numbers start on one line. */
+.quality { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; }
+.quality > p { margin-top: var(--space-100); color: var(--site-ink-2); }
+.quality .facts { margin-top: var(--space-200); align-self: start; }
+.facts--stack { grid-template-columns: minmax(0, 1fr); }
 
 .apps__intro { max-width: var(--site-measure); margin-top: var(--space-100); color: var(--site-ink-2); }
 .apps__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-300) var(--space-200); margin-top: var(--space-200); }
@@ -241,7 +250,7 @@ code, kbd, pre { font-family: var(--site-ff-mono); font-weight: 500; font-size: 
   .lead { padding-block: var(--space-300) var(--space-200); }
   .lead h1 { font-size: var(--fs-600); letter-spacing: -0.03em; }
   .specimen { padding-block: 0 var(--space-300); }
-  .scale, .apps__list, .next__list { grid-template-columns: minmax(0, 1fr); }
+  .scale, .qualities, .apps__list, .next__list { grid-template-columns: minmax(0, 1fr); }
   .scale { gap: var(--space-150); }
   .next__list { gap: var(--space-100); }
   .foot { padding-inline: var(--space-100); }

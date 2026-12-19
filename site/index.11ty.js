@@ -21,8 +21,9 @@ export default class {
     const specimen = frame({ ...found, html: found.html.replace(/\s+aria-current="[^"]*"/g, "") }, root, `Live example: ${titleOf(SPECIMEN[0])}, ${SPECIMEN[1]}`);
     const main = `  <main class="home" id="main">
     <section class="lead">
-      <h1>The design system behind the Configure suite.</h1>
-      <p>One set of design tokens, components and layouts ran the Configure marketplace and its seller tools. I designed the system and built it in code over five years, working in the browser alongside three engineers.</p>
+      <h1>The Configure design system</h1>
+      <p>Configure is a construction procurement marketplace: a buyer platform, supplier storefronts and seller tools. This is the design system that all of it was built on. It is written in Sass and ships as one stylesheet.</p>
+      <p class="lead__credit">Designed and built by Ryan Arthur, 2020 to 2025.</p>
       <div class="lead__actions">
         <a class="action" href="${first}">Browse the components</a>
       </div>
@@ -30,20 +31,34 @@ export default class {
 
     <figure class="specimen" id="specimen">
       ${specimen}
-      <figcaption>A list and detail screen, running live from the system's stylesheet.</figcaption>
+      <figcaption>One of ${n(counts.examples)} live examples on this site. Each one runs from the system's stylesheet.</figcaption>
     </figure>
 
-    <section class="scale" aria-labelledby="scale-title">
-      <div>
-        <h2 id="scale-title">The size of the system</h2>
-        <p>The first two numbers come from the Configure apps, 2020 to 2025. The other two are counted from the source each time the site is built, along with the ${n(counts.examples)} live examples on these pages.</p>
+    <section class="qualities" aria-label="What the system is good at">
+      <div class="quality">
+        <h2>Flexible</h2>
+        <p>No framework is required. A component is semantic HTML with BEM class names, so it works wherever the stylesheet loads. The same compiled CSS ran a Blazor app and a Flask app.</p>
+        <dl class="facts facts--stack">
+          <div><dt>stacks, Blazor and Flask, on one stylesheet</dt><dd>2</dd></div>
+          <div><dt>the whole system, compressed</dt><dd>${n(counts.cssKb)} KB</dd></div>
+        </dl>
       </div>
-      <dl class="facts">
-        <div><dt>lines of hand-authored CSS and SCSS</dt><dd>About 25,000</dd></div>
-        <div><dt>Blazor views and components built on it</dt><dd>About 450</dd></div>
-        <div><dt>components and form elements</dt><dd>${n(counts.parts)}</dd></div>
-        <div><dt>design tokens, from color to motion</dt><dd>${n(counts.tokens)}</dd></div>
-      </dl>
+      <div class="quality">
+        <h2>Scalable</h2>
+        <p>A small set of parts covers a large product. These components and form elements were enough to build about 450 views across the suite, with one designer and three engineers.</p>
+        <dl class="facts facts--stack">
+          <div><dt>components and form elements</dt><dd>${n(counts.parts)}</dd></div>
+          <div><dt>views and components built from them in the apps</dt><dd>About 450</dd></div>
+        </dl>
+      </div>
+      <div class="quality">
+        <h2>Maintainable</h2>
+        <p>Design tokens hold the colors, type, spacing, elevation and motion. The styles take their values from the tokens, so a change to one token reaches every part that uses it. The source is ${n(counts.sassFiles)} small Sass files.</p>
+        <dl class="facts facts--stack">
+          <div><dt>design tokens</dt><dd>${n(counts.tokens)}</dd></div>
+          <div><dt>references to a token in the styles</dt><dd>${n(counts.tokenRefs)}</dd></div>
+        </dl>
+      </div>
     </section>
 
     <section class="apps" aria-labelledby="apps-title">
@@ -80,6 +95,6 @@ export default class {
       </ul>
     </section>
   </main>`;
-    return layout({ root, title: "Configure Design System", description: "The Configure design system: design tokens, components and layouts, written in Sass, behind the Configure marketplace and its seller tools.", home: true, main });
+    return layout({ root, title: "Configure Design System", description: `The Configure design system: ${counts.tokens} design tokens, ${counts.parts} components and form elements and ${counts.layouts} page layouts, written in Sass and shipped as one stylesheet.`, home: true, main });
   }
 }
