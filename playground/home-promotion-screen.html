@@ -1,6 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <!-- The Promotion details page of the Configure marketplace, as Configure.Client renders it at
      /mockups/promotion-details (captured 2026-12-19), with the stylesheet of the design system.
+     It adds the media carousel with the product photo of the app (ac-condenser.png). The app has the
+     carousel in this place, but this build does not render it.
      The images and the video are of other companies and come from the running app (port 7102): they are not in this repository. -->
 <script src="https://kit.fontawesome.com/ae56b1ba10.js" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="../dist/configure.css">
@@ -46,6 +48,10 @@
                             <h6 class="u-color-text-025">Model #:
 
                                 <span>GSX130301</span></h6></div></div>
+ <div class="media-carousel"><figure class="media-carousel__media-container"><img src="http://localhost:7102/images/ss-demo/ac-condenser.png" alt="2.5 ton Goodman air conditioner condenser"></figure>
+ <button class="media-carousel__button media-carousel__button--prev" aria-label="Previous image"><i class="fa-solid fa-angle-left" aria-hidden="true"></i></button>
+ <button class="media-carousel__button media-carousel__button--next" aria-label="Next image"><i class="fa-solid fa-angle-right" aria-hidden="true"></i></button>
+ <div class="media-carousel__paginator"><div class="marker marker--active"></div><div class="marker"></div><div class="marker"></div></div></div>
 
                     
 

@@ -64,7 +64,7 @@ export default class {
       <p class="apps__intro">The apps were built at different times, on two stacks. One shared stylesheet kept them looking like one product.</p>
       <div class="apps__list">
         <article class="app">
-          <img class="screen screen--shot" src="assets/images/home/marketplace-promotion.png" width="1600" height="900" loading="lazy" alt="A promotion page in the marketplace: the navbar, a card for the promoter with a video, the product with its description and tags, and a list of three suppliers with prices and a Checkout button.">
+          <img class="screen screen--shot" src="assets/images/home/marketplace-promotion.png" width="1600" height="900" loading="lazy" alt="A promotion page in the marketplace: the navbar, a card for the promoter with a video, the product with its photo and description, and a list of three suppliers with prices and a Checkout button.">
           <h3>Configure marketplace</h3>
           <p class="app__stack">Blazor</p>
           <p>Storefronts, search and the activity feed, all built from the same components. It started as Atlas, a proof of concept, and relaunched as Configure in 2023.</p>
