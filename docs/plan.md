@@ -211,7 +211,7 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 - [ ] Decide if the color, margin, padding and text utilities each need a page. Each has a part on a foundation page now
 - [x] Clean the system where a page would show an inconsistency (2026-12-18). Each question is closed, and the decisions table in section 2 has the result of each: the tokens that no rule uses, the spaces, shadows and times that are not tokens, the base font size, `u-inset-`, `u-mobile-full-width`, the flex alignment classes, the fallback icon color. The 17px between a card title and tabs stays
 - [ ] Modernize Sass: `sass:map` instead of global `map-get`, and fix the mixed-declaration warnings ahead of Dart Sass 3
-- [ ] Replace the invented `ridgelinemech.com` addresses in examples with `example.com`, in case the domain is real
+- [x] Replace the invented `ridgelinemech.com` addresses in examples with `example.com`, in case the domain is real (2026-12-18)
 
 ### Stage 3: Docs app build
 
