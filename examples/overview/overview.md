@@ -1,13 +1,15 @@
 ---
 title: Overview
-summary: Configure's design system is one set of tokens, components and layouts, written in Sass and shared by every app in the suite. This site is where all of it is on display.
+summary: This is the design system I built in code for Configure, a construction procurement startup. One set of tokens, components and layouts ran every app in the suite, and this site shows all of it.
 ---
 
 ## What it is
 
-I built this system in code while I designed Configure, a marketplace and the tools its sellers use. It started the week I replaced Bootstrap in the first prototype and grew, over five years, into the foundation for every screen we shipped.
+Configure is a construction procurement startup. I was the only designer, working with three engineers, and from 2020 to 2025 I wrote the production UI with the .NET team. This is the design system I built to do that work.
 
-The system is CSS. A component is a class name on plain HTML, so it works the same way in any app that loads the stylesheet. That's how one system came to run apps on two different stacks, Blazor and Flask, and kept them looking like one product.
+It started the week I replaced Bootstrap in the first prototype. Over five years it grew into an SCSS token foundation and the components behind the buyer, seller and marketplace products.
+
+The system is CSS. A component is a class name on plain HTML, so it works the same way in any app that loads the stylesheet. That's how it ran apps on two stacks, Blazor and Flask, and kept them looking like one product.
 
 ## How it's organized
 
@@ -16,17 +18,19 @@ The system has four layers, and each one builds on the layer before it.
 | Layer | What's in it |
 |---|---|
 | [Foundations](foundations/color) | The {{tokens}} design tokens for color, type, space, elevation and motion. Every other part of the system takes its values from these. |
-| [Components](components/button) and [forms](forms/form-group) | {{components}} components and {{forms}} form elements, from buttons and cards to the comparison table and the chat. |
+| [Components](components/button) and [forms](forms/form-group) | {{components}} components and {{forms}} form elements, from buttons and cards to the comparison table and the assistant chat. |
 | [Layouts](layouts/navbar) | The page shells that the apps are built in: the navbar, the static and golden layouts, and the filter layout for search. |
 | [Utilities](utilities/flex) | Small classes that do one job, for spacing, alignment and text. |
 
 Each page on this site shows one part of the system with live examples, the markup to copy, and the tokens it uses. There are {{examples}} examples in all, and every one runs live from the system's own stylesheet.
 
-## What it made possible
+## How I worked with it
 
-Because everything takes its values from the tokens, a change in one place reaches every component that depends on it. Adjusting a color or a step of the spacing scale is one edit, and the whole suite stays consistent.
+I designed in the browser with the real components and committed the front end with the engineers as I went. There was no handoff from design to what shipped, because the mockup and the product were made of the same parts.
 
-It also changed how we worked. I designed in the browser, with the real components, alongside three engineers. A new screen was mostly a matter of putting existing parts together, so we could ship it without a handoff from a design file.
+Every value comes from a token. When I changed a color or a step of the spacing scale, I changed it once and every component that used it followed. That's what kept three products consistent with one designer.
+
+Most new screens were existing parts put together. When a screen needed something new, I built it as a component so the next screen could use it too.
 
 ## The apps it supported
 
