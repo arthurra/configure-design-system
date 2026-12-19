@@ -4,6 +4,8 @@ The design system behind Configure, a construction procurement marketplace. It h
 
 Designed and built by Ryan Arthur, 2020 to 2025.
 
+Documentation: https://arthurra.github.io/configure-design-system/
+
 ## What is in it
 
 - **Tokens** for color, type, spacing, radius, elevation, motion and layers, as CSS custom properties.

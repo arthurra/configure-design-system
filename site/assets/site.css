@@ -179,6 +179,8 @@ code, kbd, pre { font-family: var(--site-ff-mono); font-weight: 500; font-size: 
 /* The source chip. It is centered on the title, and it has the same height on each page. */
 .page__source { font-size: var(--fs-200); line-height: 1; color: var(--site-ink-2); }
 .page__source code { display: inline-flex; align-items: center; gap: var(--space-050); padding: var(--space-025) var(--space-050); line-height: 1.25; white-space: nowrap; }
+.page__source a { text-decoration: none; border-radius: var(--border-radius-400); }
+.page__source a:hover code { color: var(--site-ink); }
 .sources { position: relative; }
 .sources summary { display: block; list-style: none; cursor: pointer; border-radius: var(--border-radius-400); }
 .sources summary::-webkit-details-marker { display: none; }

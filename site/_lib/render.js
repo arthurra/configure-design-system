@@ -97,14 +97,18 @@ export function frame(section, root, label) {
 
 /* ---------- Reference page ---------- */
 
+// The repository of the source. Each source chip is a link to its file or folder there.
+const REPO = "https://github.com/arthurra/configure-design-system";
+const file = (path, text = path) => `<a href="${REPO}/${path.endsWith("/") ? "tree" : "blob"}/main/${path}"><code>${text}</code></a>`;
+
 // A component with many partials in one folder shows the folder and a count.
 function sourceLine(partials, id) {
-  if (!partials.length) return `<code>examples/${id}.html</code>`;
+  if (!partials.length) return file(`examples/${id}.html`);
   const dir = partials[0].slice(0, partials[0].lastIndexOf("/") + 1);
-  if (partials.length > 3 && partials.every((p) => p.startsWith(dir))) return `<code>${dir} · ${partials.length} files</code>`;
-  if (partials.length === 1) return `<code>${partials[0]}</code>`;
+  if (partials.length > 3 && partials.every((p) => p.startsWith(dir))) return file(dir, `${dir} · ${partials.length} files`);
+  if (partials.length === 1) return file(partials[0]);
   // Several files: one chip that opens the list, so the header has the same height on each page.
-  return `<details class="sources"><summary><code>${partials.length} source files</code></summary><ul>${partials.map((p) => `<li><code>${p}</code></li>`).join("")}</ul></details>`;
+  return `<details class="sources"><summary><code>${partials.length} source files</code></summary><ul>${partials.map((p) => `<li>${file(p)}</li>`).join("")}</ul></details>`;
 }
 
 function referenceBody(page, root) {

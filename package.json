@@ -4,6 +4,8 @@
   "private": true,
   "description": "The Configure design system: tokens, base styles, components and layouts shared by the Configure apps.",
   "license": "MIT",
+  "repository": "github:arthurra/configure-design-system",
+  "homepage": "https://arthurra.github.io/configure-design-system/",
   "type": "module",
   "files": [
     "src",
