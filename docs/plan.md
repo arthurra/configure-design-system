@@ -209,7 +209,7 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
   - Chat example: each avatar image has an empty `alt` and `role="presentation"`, because the title of the message names the sender
 - [x] Footer rows of a table have one height (2026-12-18). The seller app removed the bottom padding of each footer row but the last, and its rule to remove the line between them did not win here, so the rows looked cut. The two rules are removed: a footer row has the padding and the line of the other rows
 - [ ] Decide if the color, margin, padding and text utilities each need a page. Each has a part on a foundation page now
-- [ ] Clean the system where a page would show an inconsistency (2026-12-18). The open questions in section 5 list them: the tokens that no rule uses, the spaces, shadows and times that are not tokens, and the base font size. Each is Ryan's decision, one at a time
+- [x] Clean the system where a page would show an inconsistency (2026-12-18). Each question is closed, and the decisions table in section 2 has the result of each: the tokens that no rule uses, the spaces, shadows and times that are not tokens, the base font size, `u-inset-`, `u-mobile-full-width`, the flex alignment classes, the fallback icon color. The 17px between a card title and tabs stays
 - [ ] Modernize Sass: `sass:map` instead of global `map-get`, and fix the mixed-declaration warnings ahead of Dart Sass 3
 - [ ] Replace the invented `ridgelinemech.com` addresses in examples with `example.com`, in case the domain is real
 
@@ -267,5 +267,4 @@ To view: `npm run playground`, then open `http://localhost:4310/playground/site/
 | Generator: Eleventy or Astro? | Stage 3 | Eleventy unless interactive pieces are needed |
 | Hosting | Stage 5 | GitHub Pages is the obvious fit for a public repo |
 | Do the old apps still run locally, for screenshots? | Stage 4 | Not checked |
-| Is 17px enough between a card title and tabs in a card header? | Stage 2 | Changed from 9px on 2026-12-18 |
 | The résumé and experience profile call 2023 to 2025 work "the Atlas marketplace". Align with "Configure marketplace"? | Stage 6 | Neither file has been changed |
