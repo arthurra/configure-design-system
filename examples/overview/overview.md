@@ -22,7 +22,9 @@ Each page shows one part of the system running live, with the markup to copy and
 
 ## How it works
 
-Everything is plain CSS. A component is a class name on ordinary HTML, so it works in any app that loads the stylesheet. The marketplace ran on Blazor and the seller portal later moved to Flask, and both used the same styles.
+The source is Sass, and it compiles to one CSS file. A component is semantic HTML with class names in the BEM style: `card` for the block, `card__body` for a part of it, and `card--selected` for a variation.
+
+Any app that loads the compiled CSS can use the components. The marketplace ran on Blazor and the seller portal later moved to Flask, and both used the same stylesheet.
 
 Components don't hard-code a color or a space. They take their values from the tokens, so changing a token changes every component that uses it.
 
